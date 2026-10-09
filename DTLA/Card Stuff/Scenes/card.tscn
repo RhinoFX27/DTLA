@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://belvm77225t2m"]
+
+[ext_resource type="Texture2D" uid="uid://1c5sqgjvusus" path="res://Card Stuff/Sprites/card_placeholder_dtla.png" id="1_kikvd"]
+[ext_resource type="Script" uid="uid://bbxq81ibqj15q" path="res://Card Stuff/Scripts/Card.gd" id="1_rjlel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(250, 350)
+
+[node name="Card" type="Node2D" unique_id=1330402057]
+position = Vector2(150, 890)
+script = ExtResource("1_rjlel")
+
+[node name="Card Image" type="Sprite2D" parent="." unique_id=709732044]
+texture = ExtResource("1_kikvd")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1989800350]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1086079419]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

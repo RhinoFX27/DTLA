@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bqnce5iuwrog2"]
+
+[ext_resource type="Texture2D" uid="uid://c5ttjp8fb6apy" path="res://Card Stuff/Sprites/card_back_placeholder_dtla.png" id="1_ukesx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(250, 350)
+
+[node name="Deck" type="Node2D" unique_id=47746410]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1187710945]
+z_index = -2
+texture = ExtResource("1_ukesx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2104023123]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=648317800]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=357458175]
+modulate = Color(0, 0, 0, 1)
+z_index = -2
+offset_left = -125.0
+offset_top = -40.0
+scale = Vector2(2, 2)
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
