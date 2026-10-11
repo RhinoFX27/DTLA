@@ -8,3 +8,11 @@ res://Card Stuff/CPU Deck/deck_cpu.tscn
 res://Card Stuff/CPU Deck/Scenes/card_grid.tscn
 res://Card Stuff/CPU Deck/Scripts/card_grid.gd
 res://Card Stuff/CPU Deck/Scenes/rough_game_board.tscn
+res://Card Stuff/Player Deck/Scripts/Deck.gd
+res://Card Stuff/Player Deck/Scenes/Main.tscn
+res://Card Stuff/Player Deck/Scripts/CardSlot.gd
+res://Card Stuff/Player Deck/Scripts/InputManager.gd
+res://Card Stuff/CPU Deck/Scripts/rough_game_board.gd
+res://Card Stuff/Player Deck/Scripts/CardManager.gd
+res://Card Stuff/Player Deck/Scenes/card.tscn
+res://Card Stuff/Player Deck/Scenes/deck.tscn

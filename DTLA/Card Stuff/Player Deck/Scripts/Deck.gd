@@ -1,6 +1,6 @@
 extends Node2D
 
-const CARD_SCENE_PATH = "res://Card Stuff/Scenes/card.tscn"
+const CARD_SCENE_PATH = "res://Card Stuff/Player Deck/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
 
 var player_deck = ["Draw 2", "Shift Card", "Add Number", "Subtract Number", "Multiply Number"]
@@ -9,7 +9,7 @@ var card_database_reference
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$RichTextLabel.text = str(player_deck.size())
-	card_database_reference = preload("res://Card Stuff/Scripts/CardDatabase.gd")
+	card_database_reference = preload("res://Card Stuff/Player Deck/Scripts/CardDatabase.gd")
 
 func draw_card():
 	var card_drawn = player_deck[0]
@@ -27,7 +27,7 @@ func draw_card():
 	new_card.get_node("Name").text = str(card_database_reference.CARDS[card_drawn][0])
 	new_card.get_node("EffectToolTip").text = str(card_database_reference.CARDS[card_drawn][1])
 	new_card.get_node("CardImage").texture = load(card_image_path)
-	$"../Card Manager".add_child(new_card)
-	new_card.name = "Card"
+	$"../CardManager".add_child(new_card)
+	new_card.name = str(card_database_reference.CARDS[card_drawn][0])
 	$"../PlayerHand".add_card_to_hand(new_card, CARD_DRAW_SPEED)
 	new_card.get_node("AnimationPlayer").play("card_flip")

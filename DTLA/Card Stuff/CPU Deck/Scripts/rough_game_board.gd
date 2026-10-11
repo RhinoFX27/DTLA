@@ -107,7 +107,7 @@ func create_debug_card_sprite(card: DeckCard) -> Sprite2D:
 	return sprite
 
 func play_card_grid(index: int, movement: String):
-	var card = $Deck.play_top_card()
+	var card = $BlackjackDeck.play_top_card()
 	var card_sprite : Sprite2D  = create_debug_card_sprite(card)
 	clear_draw_card()
 	

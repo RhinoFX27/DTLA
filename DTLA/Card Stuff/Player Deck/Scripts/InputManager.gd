@@ -10,7 +10,7 @@ var card_manager_reference
 var deck_reference
 
 func _ready() -> void:
-	card_manager_reference = $"../Card Manager"
+	card_manager_reference = $"../CardManager"
 	deck_reference = $"../Deck"
 
 func _input(event):

@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://dmcyyiftwmncg"]
 
 [ext_resource type="Script" uid="uid://cb5gon4u4056x" path="res://Card Stuff/CPU Deck/Scripts/rough_game_board.gd" id="1_j8403"]
-[ext_resource type="PackedScene" uid="uid://gmjxp2uigtrd" path="res://Card Stuff/Player Deck/Scenes/deck.tscn" id="2_rfmha"]
+[ext_resource type="PackedScene" uid="uid://djrp3okpg63g6" path="res://Card Stuff/CPU Deck/Scenes/deck_cpu.tscn" id="2_rfmha"]
 [ext_resource type="PackedScene" uid="uid://cwfcd1v3boilk" path="res://Card Stuff/CPU Deck/Scenes/card_grid.tscn" id="3_gw57f"]
+[ext_resource type="PackedScene" uid="uid://cqow47bch5ocs" path="res://Card Stuff/Player Deck/Scenes/Main.tscn" id="4_gw57f"]
 
 [node name="RoughGameBoard" type="Node2D" unique_id=1964841516]
 script = ExtResource("1_j8403")
 
-[node name="Deck" parent="." unique_id=618299972 instance=ExtResource("2_rfmha")]
+[node name="BlackjackDeck" parent="." unique_id=618299972 instance=ExtResource("2_rfmha")]
 
 [node name="DrawCardStart" type="Node2D" parent="." unique_id=1755734576]
 position = Vector2(75, 75)
@@ -131,9 +132,9 @@ offset_right = 1039.0
 offset_bottom = 34.0
 text = "Target Index: 0"
 
+[node name="Main" parent="." unique_id=1689550969 instance=ExtResource("4_gw57f")]
+
 [connection signal="pressed" from="DiscardButton" to="." method="clear_draw_card"]
-[connection signal="pressed" from="DiscardButton" to="Deck" method="discard_top_card"]
-[connection signal="pressed" from="ReshuffleButton" to="Deck" method="reshuffle_discard_pile"]
 [connection signal="pressed" from="Down1" to="." method="_on_down_1_pressed"]
 [connection signal="pressed" from="Down2" to="." method="_on_down_2_pressed"]
 [connection signal="pressed" from="Down3" to="." method="_on_down_3_pressed"]
