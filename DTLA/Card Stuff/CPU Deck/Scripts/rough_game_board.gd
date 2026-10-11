@@ -18,7 +18,7 @@ func _ready() -> void:
 	)
 	
 	$DrawButton.pressed.connect(func():
-		var card : DeckCard = $Deck.draw_top_card()
+		var card : DeckCard = $BlackjackDeck.draw_top_card()
 		var sprite = create_debug_card_sprite(card)
 		clear_draw_card()
 		$DrawCardStart.add_child(sprite)
