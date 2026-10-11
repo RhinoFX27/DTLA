@@ -5,7 +5,6 @@ var target_index : int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	
 	$ClearPlayAreaButton.pressed.connect(func():
 		$CardGrid.clear_grid()
 		score = 0
@@ -38,6 +37,16 @@ func _ready() -> void:
 		$CardGrid.decrease_card_at_index(target_index, 1)
 		update_card_sprite_at_target_index()
 	)
+	
+	$DiscardButton.pressed.connect(func():
+		$BlackjackDeck.discard_top_card()
+		clear_draw_card()
+	)
+	
+	$ReshuffleButton.pressed.connect(func():
+		$BlackjackDeck.reshuffle_discard_pile()
+	)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

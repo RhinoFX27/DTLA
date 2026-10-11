@@ -134,7 +134,6 @@ text = "Target Index: 0"
 
 [node name="Main" parent="." unique_id=1689550969 instance=ExtResource("4_gw57f")]
 
-[connection signal="pressed" from="DiscardButton" to="." method="clear_draw_card"]
 [connection signal="pressed" from="Down1" to="." method="_on_down_1_pressed"]
 [connection signal="pressed" from="Down2" to="." method="_on_down_2_pressed"]
 [connection signal="pressed" from="Down3" to="." method="_on_down_3_pressed"]
