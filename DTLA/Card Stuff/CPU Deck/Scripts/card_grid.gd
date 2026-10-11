@@ -1,0 +1,186 @@
+class_name CardGrid
+extends Node2D
+
+enum Style {
+	Basic3x3,
+	Donut
+}
+
+const GRID_PLACE = preload("res://Card Stuff/CPU Deck/Scenes/grid_place.tscn")
+
+@export var grid_spacing_x = 40
+@export var grid_spacing_y = 60
+@export var top_left_grid_start : Vector2
+@export var style: Style = Style.Basic3x3
+
+var gridArray : Array[GridPlace] = []
+var gridConnectionList : Array[Array] = []
+var boardSums : Array[int] = []
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$TopLeftGridSpot.global_position = top_left_grid_start
+	generateGrid()
+	set_label_pos()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func set_label_pos():
+	$Labels/Label1.global_position = $TopLeftGridSpot.global_position + Vector2(grid_spacing_x * 2.7, 0)
+	$Labels/Label2.global_position = $Labels/Label1.global_position + Vector2(0, grid_spacing_y)
+	$Labels/Label3.global_position = $Labels/Label2.global_position + Vector2(0, grid_spacing_y)
+	$Labels/Label4.global_position = $TopLeftGridSpot.global_position + Vector2(0, grid_spacing_y * 2.7)
+	$Labels/Label5.global_position = $Labels/Label4.global_position + Vector2(grid_spacing_x, 0)
+	$Labels/Label6.global_position = $Labels/Label5.global_position + Vector2(grid_spacing_x, 0)
+
+func play_col(col: int, card : DeckCard) -> GridPlace:
+	return make_play(col-1, card, "slide_down")
+
+func play_row(row: int, card: DeckCard):
+	return make_play((row-1)*3, card, "slide_right")
+
+
+func make_play(grid_index: int, card: DeckCard, movement: String) -> GridPlace:
+	var grid_place = gridArray[grid_index]
+	grid_place.call(movement, card)
+	calculate_board()
+	return grid_place
+
+func score_board() -> int:
+	var scores = scoreBlackJacks()
+	print("Scored", scores, " BlackJacks")
+	return scores
+
+func clear_grid():
+	for grid in gridArray:
+		grid.clear()
+	calculate_board()
+
+func increase_card_at_index(index: int, amount: int = 1):
+	index = clamp(index, 0, len(gridArray) - 1)
+	if gridArray[index].card:
+		gridArray[index].card.increase_value(amount)
+	calculate_board()
+
+func decrease_card_at_index(index: int, amount: int = 1):
+	index = clamp(index, 0, len(gridArray) - 1)
+	if gridArray[index].card:
+		gridArray[index].card.decrease_value(amount)
+	calculate_board()
+
+func change_card_suit_at_index(index: int, to_suit: DeckCard.Suit):
+	index = clamp(index, 0, len(gridArray) - 1)
+	if gridArray[index].card:
+		gridArray[index].card.suit = to_suit
+	calculate_board()
+
+## Usage varies, be careful (more info needs to be added)
+func apply_effect_to_all_cards(effect: String = "", condition: String = "", args : Array = []):
+	var formatted_condition = condition.to_lower()
+	if effect == "":
+		return
+	if condition == "":
+		for i in range(len(gridArray)):
+			call(effect, i, args)
+			
+	if formatted_condition == "hearts":
+		for i in range(len(gridArray)):
+			if gridArray[i].card.suit == DeckCard.Suit.HEARTS:
+				call(effect, i, args)
+	elif formatted_condition == "diamonds":
+		for i in range(len(gridArray)):
+			if gridArray[i].card.suit == DeckCard.Suit.DIAMONDS:
+				call(effect, i, args)
+	else:
+		print("not implemented all effect yet")
+
+## WARNING : Doesn't handle edge case of multiple aces in line (OR DOES IT LOL?)
+func calculate_board():
+	boardSums = []
+	for connection in gridConnectionList:
+		var sum = 0
+		var had_ace : bool = false
+		for place in connection:
+			var grid_place = gridArray[place]
+			var card = grid_place.card
+			if card:
+				if card.value == 1:
+					had_ace = true
+				sum += min(card.value, 10)
+		if had_ace and sum <= 11:
+			sum += 10
+		boardSums.append(sum)
+	set_labels()
+
+func set_labels():
+	for i in range(0, len(gridConnectionList)):
+		var label : Label = $Labels.get_child(i)
+		label.text = str(boardSums[i])
+		if boardSums[i] > 21:
+			label.self_modulate = Color.RED
+		elif boardSums[i] == 21:
+			label.self_modulate = Color.GREEN
+		else:
+			label.self_modulate = Color.WHITE
+
+func scoreBlackJacks() -> int:
+	var scored_indices = []
+	for i in range(len(boardSums)):
+		if boardSums[i] == 21:
+			scored_indices.append(i)
+	
+	for index in scored_indices:
+		for grid_index in gridConnectionList[index]:
+			gridArray[grid_index].clear()
+			print(grid_index)
+	
+	calculate_board()
+	return len(scored_indices)
+
+func generateGrid():
+	gridArray = []
+	gridConnectionList = []
+	match style:
+		Style.Basic3x3:
+			generateGrid3x3()
+		_:
+			print("generating this type of grid is not implemented yet")
+
+func generateGrid3x3():
+	for i in range(0, 9):
+		gridArray.append(GRID_PLACE.instantiate())
+	
+	for i in range(0, 3):
+		for j in range (0, 3):
+			var individual_position = Vector2(j * grid_spacing_x, i * grid_spacing_y)
+			gridArray[i * 3 + j].position = $TopLeftGridSpot.position + individual_position
+	
+	gridArray[0].connection_right = gridArray[1]
+	gridArray[1].connection_right = gridArray[2]
+	gridArray[3].connection_right = gridArray[4]
+	gridArray[4].connection_right = gridArray[5]
+	gridArray[6].connection_right = gridArray[7]
+	gridArray[7].connection_right = gridArray[8]
+	
+	gridArray[0].connection_down = gridArray[3]
+	gridArray[1].connection_down = gridArray[4]
+	gridArray[2].connection_down = gridArray[5]
+	gridArray[3].connection_down = gridArray[6]
+	gridArray[4].connection_down = gridArray[7]
+	gridArray[5].connection_down = gridArray[8]
+	
+	gridConnectionList = [
+		[0,1,2],
+		[3,4,5],
+		[6,7,8],
+		[0,3,6],
+		[1,4,7],
+		[2,5,8]
+	]
+	
+	for grid in gridArray:
+		add_child(grid)

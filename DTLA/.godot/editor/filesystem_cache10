@@ -1,20 +1,30 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1791668555
+::res://::1791753613
 icon.svg::CompressedTexture2D::1790880795757653::1791600372::1791600413::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://Card Stuff/::1791600372
-::res://Card Stuff/Scenes/::1791667665
-card.tscn::PackedScene::2691182431359828078::1791667665::0::1::::<><><>0<>0<><>::uid://1c5sqgjvusus::::res://Card Stuff/Sprites/card_placeholder_dtla.png<>uid://bbxq81ibqj15q::::res://Card Stuff/Scripts/Card.gd<>uid://c5ttjp8fb6apy::::res://Card Stuff/Sprites/card_back_placeholder_dtla.png
-card_slot.tscn::PackedScene::3154827690486615726::1791600372::0::1::::<><><>0<>0<><>::uid://br717400hnrva::::res://Card Stuff/Sprites/CardSlot.png
-deck.tscn::PackedScene::3536409258863280903::1791600372::0::1::::<><><>0<>0<><>::uid://c5ttjp8fb6apy::::res://Card Stuff/Sprites/card_back_placeholder_dtla.png
-Main.tscn::PackedScene::5926153398409090926::1791601254::0::1::::<><><>0<>0<><>::uid://opeho03bp384::::res://Card Stuff/Scripts/CardManager.gd<>uid://bk7hs0d4f4h1g::::res://Card Stuff/Scenes/card_slot.tscn<>uid://cooj2vxf2awq6::::res://Card Stuff/Scripts/CardSlot.gd<>uid://bxa5q0dckpr4e::::res://Card Stuff/Scripts/PlayerHand.gd<>uid://bqnce5iuwrog2::::res://Card Stuff/Scenes/deck.tscn<>uid://clcgxrgdst6vv::::res://Card Stuff/Scripts/Deck.gd<>uid://par5tqnp814l::::res://Card Stuff/Scripts/InputManager.gd
-::res://Card Stuff/Scripts/::1791667380
+::res://Card Stuff/::1791753613
+deck.tscn::PackedScene::5875539659496889636::1791752908::0::1::::<><><>0<>0<><>::
+::res://Card Stuff/CPU Deck/::1791753547
+::res://Card Stuff/CPU Deck/Scenes/::1791753547
+card_grid.tscn::PackedScene::6327446006882545632::1791753528::0::1::::<><><>0<>0<><>::uid://4nbk4lrdxcpm::::res://Card Stuff/CPU Deck/card_grid.gd
+deck_cpu.tscn::PackedScene::7827017574227191443::1791753524::0::1::::<><><>0<>0<><>::uid://brm1w51asfyac::::res://Card Stuff/CPU Deck/Scripts/deck_cpu.gd
+grid_place.tscn::PackedScene::8506820872232902714::1791753533::0::1::::<><><>0<>0<><>::uid://ceqsyd0ps04ar::::res://Card Stuff/CPU Deck/Scripts/grid_place.gd<>uid://4q335xxs2p::::res://icon.svg
+rough_game_board.tscn::PackedScene::8007157425927906398::1791753615::0::1::::<><><>0<>0<><>::uid://cb5gon4u4056x::::res://Card Stuff/CPU Deck/Scripts/rough_game_board.gd<>uid://gmjxp2uigtrd::::res://Card Stuff/Scenes/deck.tscn<>uid://cwfcd1v3boilk::::res://Card Stuff/CPU Deck/Scenes/card_grid.tscn
+::res://Card Stuff/CPU Deck/Scripts/::1791753590
+card_grid.gd::GDScript::2062393492184852442::1791753590::0::1::::CardGrid<>Node2D<><>0<>0<><>::
+deck_card.gd::GDScript::3121257590625588759::1791752817::0::1::::DeckCard<>Resource<><>0<>0<><>::
+deck_cpu.gd::GDScript::3606023103755902122::1791752934::0::1::::<>Node2D<><>0<>0<><>::
+grid_place.gd::GDScript::5087762747823564301::1791752803::0::1::::GridPlace<>Node2D<><>0<>0<><>::
+rough_game_board.gd::GDScript::4905351575268655621::1791753392::0::1::::<>Node2D<><>0<>0<><>::
+::res://Card Stuff/Player Deck/::1791753613
+::res://Card Stuff/Player Deck/Scripts/::1791752901
 Card.gd::GDScript::2505121996790373980::1791600372::0::1::::<>Node2D<><>0<>0<><>::
-CardDatabase.gd::GDScript::4753062372602997428::1791666737::0::1::::<>RefCounted<><>0<>0<><>::
+CardDatabase.gd::GDScript::4753062372602997428::1791668558::0::1::::<>RefCounted<><>0<>0<><>::
 CardManager.gd::GDScript::1013865620992913847::1791600372::0::1::::<>Node2D<><>0<>0<><>::
 CardSlot.gd::GDScript::5784982275029961511::1791600372::0::1::::<>Node2D<><>0<>0<><>::
 Deck.gd::GDScript::5549453680456011891::1791667380::0::1::::<>Node2D<><>0<>0<><>::
 InputManager.gd::GDScript::1053919440537219557::1791600372::0::1::::<>Node2D<><>0<>0<><>::
 PlayerHand.gd::GDScript::4002615487676329402::1791601065::0::1::::<>Node2D<><>0<>0<><>::
+::res://Card Stuff/Scenes/::1791753613
 ::res://Card Stuff/Sprites/::1791668555
 add_placeholder_dtla.png::CompressedTexture2D::6450277645043867944::1791668284::1791668430::1::::<><><>0<>0<>af7323755124d024cc20a215a6c86a8d<>res://.godot/imported/add_placeholder_dtla.png-3cd019b171e986fb0f987fd3094f376b.ctex::
 CardSlot.png::CompressedTexture2D::3647328463829484998::1791600372::1791600413::1::::<><><>0<>0<>e169b89bbc482074402cfa1e7839e376<>res://.godot/imported/CardSlot.png-1e4638b52aaf8a627384350a53ea52b4.ctex::

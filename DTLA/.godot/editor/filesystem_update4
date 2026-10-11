@@ -1,3 +1,10 @@
+res://Card Stuff/Scenes/Main.tscn
+res://Card Stuff/Scenes/deck.tscn
+res://Card Stuff/Scenes/Deck.tscn
 res://Card Stuff/Scenes/card.tscn
-res://Card Stuff/Scripts/CardDatabase.gd
-res://Card Stuff/Scripts/Deck.gd
+res://Card Stuff/CPU Deck/card_grid.gd
+res://Card Stuff/CPU Deck/grid_place.tscn
+res://Card Stuff/CPU Deck/deck_cpu.tscn
+res://Card Stuff/CPU Deck/Scenes/card_grid.tscn
+res://Card Stuff/CPU Deck/Scripts/card_grid.gd
+res://Card Stuff/CPU Deck/Scenes/rough_game_board.tscn

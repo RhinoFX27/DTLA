@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dmcyyiftwmncg"]
+
+[ext_resource type="Script" uid="uid://cb5gon4u4056x" path="res://Card Stuff/CPU Deck/Scripts/rough_game_board.gd" id="1_j8403"]
+[ext_resource type="PackedScene" uid="uid://gmjxp2uigtrd" path="res://Card Stuff/Player Deck/Scenes/deck.tscn" id="2_rfmha"]
+[ext_resource type="PackedScene" uid="uid://cwfcd1v3boilk" path="res://Card Stuff/CPU Deck/Scenes/card_grid.tscn" id="3_gw57f"]
+
+[node name="RoughGameBoard" type="Node2D" unique_id=1964841516]
+script = ExtResource("1_j8403")
+
+[node name="Deck" parent="." unique_id=618299972 instance=ExtResource("2_rfmha")]
+
+[node name="DrawCardStart" type="Node2D" parent="." unique_id=1755734576]
+position = Vector2(75, 75)
+
+[node name="CardGrid" parent="." unique_id=1924083969 instance=ExtResource("3_gw57f")]
+grid_spacing_x = 150
+grid_spacing_y = 150
+top_left_grid_start = Vector2(300, 100)
+
+[node name="DrawButton" type="Button" parent="." unique_id=115383161]
+offset_left = 14.0
+offset_top = 572.0
+offset_right = 100.0
+offset_bottom = 627.0
+text = "Draw"
+
+[node name="DiscardButton" type="Button" parent="." unique_id=860076116]
+offset_left = 111.0
+offset_top = 572.0
+offset_right = 202.0
+offset_bottom = 627.0
+text = "Discard
+"
+
+[node name="ReshuffleButton" type="Button" parent="." unique_id=271799399]
+offset_left = 214.0
+offset_top = 572.0
+offset_right = 311.0
+offset_bottom = 627.0
+text = "Reshuffle"
+
+[node name="ScoreBlackJackButton" type="Button" parent="." unique_id=1883207491]
+offset_left = 326.0
+offset_top = 572.0
+offset_right = 464.0
+offset_bottom = 627.0
+text = "Score BlackJack"
+
+[node name="IncreaseButton" type="Button" parent="." unique_id=2038268480]
+offset_left = 1007.0
+offset_top = 101.0
+offset_right = 1094.0
+offset_bottom = 133.0
+text = "Increase"
+
+[node name="DecreaseButton" type="Button" parent="." unique_id=1010514589]
+offset_left = 1007.0
+offset_top = 137.0
+offset_right = 1094.0
+offset_bottom = 168.0
+text = "Decrease"
+
+[node name="IndexChangeButton" type="Button" parent="." unique_id=1744572665]
+offset_left = 996.0
+offset_top = 42.0
+offset_right = 1105.0
+offset_bottom = 84.0
+text = "IndexChange"
+
+[node name="ClearPlayAreaButton" type="Button" parent="." unique_id=1120318643]
+offset_left = 1005.0
+offset_top = 569.0
+offset_right = 1143.0
+offset_bottom = 624.0
+text = "Clear Play Area
+"
+
+[node name="Down1" type="Button" parent="." unique_id=451135231]
+offset_left = 295.0
+offset_top = 4.0
+offset_right = 313.0
+offset_bottom = 35.0
+text = "V"
+
+[node name="Down2" type="Button" parent="." unique_id=832644784]
+offset_left = 466.0
+offset_top = 6.0
+offset_right = 484.0
+offset_bottom = 37.0
+text = "V"
+
+[node name="Down3" type="Button" parent="." unique_id=617273280]
+offset_left = 635.0
+offset_top = 6.0
+offset_right = 653.0
+offset_bottom = 37.0
+text = "V"
+
+[node name="Right1" type="Button" parent="." unique_id=341069949]
+offset_left = 211.0
+offset_top = 80.0
+offset_right = 229.0
+offset_bottom = 111.0
+text = ">"
+
+[node name="Right2" type="Button" parent="." unique_id=1505689308]
+offset_left = 212.0
+offset_top = 261.0
+offset_right = 230.0
+offset_bottom = 292.0
+text = ">"
+
+[node name="Right3" type="Button" parent="." unique_id=933031416]
+offset_left = 213.0
+offset_top = 423.0
+offset_right = 231.0
+offset_bottom = 454.0
+text = ">"
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=967270493]
+offset_left = 1006.0
+offset_top = 531.0
+offset_right = 1146.0
+offset_bottom = 560.0
+text = "Score: 0"
+
+[node name="IndexTargetLabel" type="Label" parent="." unique_id=531463203]
+offset_left = 999.0
+offset_top = 11.0
+offset_right = 1039.0
+offset_bottom = 34.0
+text = "Target Index: 0"
+
+[connection signal="pressed" from="DiscardButton" to="." method="clear_draw_card"]
+[connection signal="pressed" from="DiscardButton" to="Deck" method="discard_top_card"]
+[connection signal="pressed" from="ReshuffleButton" to="Deck" method="reshuffle_discard_pile"]
+[connection signal="pressed" from="Down1" to="." method="_on_down_1_pressed"]
+[connection signal="pressed" from="Down2" to="." method="_on_down_2_pressed"]
+[connection signal="pressed" from="Down3" to="." method="_on_down_3_pressed"]
+[connection signal="pressed" from="Right1" to="." method="_on_right_1_pressed"]
+[connection signal="pressed" from="Right2" to="." method="_on_right_2_pressed"]
+[connection signal="pressed" from="Right3" to="." method="_on_right_3_pressed"]

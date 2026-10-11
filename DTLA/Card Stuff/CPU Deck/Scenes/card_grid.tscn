@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cwfcd1v3boilk"]
+
+[ext_resource type="Script" uid="uid://4nbk4lrdxcpm" path="res://Card Stuff/CPU Deck/Scripts/card_grid.gd" id="1_ftl6s"]
+
+[node name="CardGrid" type="Node2D" unique_id=1924083969]
+script = ExtResource("1_ftl6s")
+grid_spacing_x = 120
+grid_spacing_y = 120
+top_left_grid_start = Vector2(100, 150)
+
+[node name="TopLeftGridSpot" type="Marker2D" parent="." unique_id=524584490]
+
+[node name="Labels" type="Node" parent="." unique_id=251291295]
+
+[node name="Label1" type="Label" parent="Labels" unique_id=1554992897]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Labels" unique_id=2063636263]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label3" type="Label" parent="Labels" unique_id=1410260371]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label4" type="Label" parent="Labels" unique_id=1504535398]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label5" type="Label" parent="Labels" unique_id=931174902]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label6" type="Label" parent="Labels" unique_id=266495331]
+offset_right = 40.0
+offset_bottom = 23.0

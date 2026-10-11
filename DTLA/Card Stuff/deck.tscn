@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cpyfjrn42rd1m"]
+
+[ext_resource type="Script" uid="uid://u4rkve3kjpda" path="res://deck.gd" id="1_nxs2u"]
+
+[node name="Deck" type="Node2D" unique_id=618299972]
+script = ExtResource("1_nxs2u")
+
+[node name="CardPileLocation" type="Node2D" parent="." unique_id=1490633935]
+position = Vector2(80, 80)
