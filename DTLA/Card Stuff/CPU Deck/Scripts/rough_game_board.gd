@@ -25,16 +25,17 @@ func _ready() -> void:
 	
 	$IndexChangeButton.pressed.connect(func():
 		target_index = (target_index + 1) % 9
+		update_target_index_label()
 	)
 	
 	
 	$IncreaseButton.pressed.connect(func():
-		$CardGrid.increase_card_at_index(target_index, 1)
+		$CardGrid.increase_card(target_index, 1)
 		update_card_sprite_at_target_index()
 	)
 	
 	$DecreaseButton.pressed.connect(func():
-		$CardGrid.decrease_card_at_index(target_index, 1)
+		$CardGrid.decrease_card(target_index, 1)
 		update_card_sprite_at_target_index()
 	)
 	
@@ -46,6 +47,52 @@ func _ready() -> void:
 	$ReshuffleButton.pressed.connect(func():
 		$BlackjackDeck.reshuffle_discard_pile()
 	)
+	
+	$Change_all_hearts_to_spades_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("change_card_suit", "hearts", [DeckCard.Suit.SPADES])
+		update_all_card_sprites()
+	)
+	
+	$Change_all_spades_to_diamonds_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("change_card_suit", "spades", [DeckCard.Suit.DIAMONDS])
+		update_all_card_sprites()
+	)
+	
+	$Change_all_diamonds_to_clubs_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("change_card_suit", "diamonds", [DeckCard.Suit.CLUBS])
+		update_all_card_sprites()
+	)
+	
+	$Change_all_clubs_to_hearts_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("change_card_suit", "clubs", [DeckCard.Suit.HEARTS])
+		update_all_card_sprites()
+	)
+	
+	$Increment_hearts_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("increase_card", "hearts", [3])
+		update_all_card_sprites()
+	)
+	
+	$Decrement_spades_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("decrease_card", "spades", [2])
+		update_all_card_sprites()
+	)
+	
+	$fours_to_diamonds_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("change_card_suit", "4", [DeckCard.Suit.DIAMONDS])
+		update_all_card_sprites()
+	)
+	
+	$eights_to_aces_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("change_card_value", "8", [1])
+		update_all_card_sprites()
+	)
+	
+	$Increase_non_hearts_button.pressed.connect(func():
+		$CardGrid.apply_effect_to_all_cards("increase_card", "", [1])
+		$CardGrid.apply_effect_to_all_cards("decrease_card", "hearts", [1])
+		update_all_card_sprites()
+	)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -56,11 +103,17 @@ func update_score_label():
 	$ScoreLabel.text = "Score: " + str(score)
 
 func update_target_index_label():
-	$IndexTargetLabel.text = "Index: " + str(target_index)
+	$IndexTargetLabel.text = "Target Index: " + str(target_index)
 
 func clear_draw_card():
 	if $DrawCardStart.get_child_count() >= 1:
 			$DrawCardStart.get_child(0).queue_free()
+
+func update_all_card_sprites():
+	for i in range(9):
+		var grid_place = $CardGrid.gridArray[i]
+		if grid_place.card:
+			update_sprite(grid_place.card_sprite, grid_place.card)
 
 func update_card_sprite_at_target_index():
 	var grid_place = $CardGrid.gridArray[target_index]

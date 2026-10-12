@@ -61,6 +61,69 @@ offset_right = 1094.0
 offset_bottom = 168.0
 text = "Decrease"
 
+[node name="Change_all_hearts_to_spades_button" type="Button" parent="." unique_id=417612772]
+offset_left = 1007.0
+offset_top = 175.0
+offset_right = 1145.0
+offset_bottom = 206.0
+text = "Hearts -> Spades"
+
+[node name="Change_all_spades_to_diamonds_button" type="Button" parent="." unique_id=164121183]
+offset_left = 1007.0
+offset_top = 213.0
+offset_right = 1145.0
+offset_bottom = 244.0
+text = "Spades -> Diamonds"
+
+[node name="Change_all_diamonds_to_clubs_button" type="Button" parent="." unique_id=1156584296]
+offset_left = 1008.0
+offset_top = 250.0
+offset_right = 1173.0
+offset_bottom = 281.0
+text = "Diamonds -> Clubs"
+
+[node name="Change_all_clubs_to_hearts_button" type="Button" parent="." unique_id=1340019426]
+offset_left = 1008.0
+offset_top = 292.0
+offset_right = 1173.0
+offset_bottom = 323.0
+text = "Clubs -> Hearts"
+
+[node name="Increment_hearts_button" type="Button" parent="." unique_id=936554083]
+offset_left = 1008.0
+offset_top = 332.0
+offset_right = 1173.0
+offset_bottom = 363.0
+text = "Increment Hearts"
+
+[node name="Decrement_spades_button" type="Button" parent="." unique_id=2020617352]
+offset_left = 1008.0
+offset_top = 369.0
+offset_right = 1173.0
+offset_bottom = 400.0
+text = "Decrement Spades"
+
+[node name="fours_to_diamonds_button" type="Button" parent="." unique_id=1567500526]
+offset_left = 1008.0
+offset_top = 406.0
+offset_right = 1173.0
+offset_bottom = 437.0
+text = "4s to Diamonds"
+
+[node name="eights_to_aces_button" type="Button" parent="." unique_id=1101802321]
+offset_left = 1008.0
+offset_top = 446.0
+offset_right = 1173.0
+offset_bottom = 477.0
+text = "8s to Aces"
+
+[node name="Increase_non_hearts_button" type="Button" parent="." unique_id=544427504]
+offset_left = 1008.0
+offset_top = 482.0
+offset_right = 1173.0
+offset_bottom = 513.0
+text = "Increase non hearts"
+
 [node name="IndexChangeButton" type="Button" parent="." unique_id=1744572665]
 offset_left = 996.0
 offset_top = 42.0

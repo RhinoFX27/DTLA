@@ -60,41 +60,102 @@ func clear_grid():
 		grid.clear()
 	calculate_board()
 
-func increase_card_at_index(index: int, amount: int = 1):
+func increase_card(index: int = 1, amount: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.increase_value(amount)
 	calculate_board()
 
-func decrease_card_at_index(index: int, amount: int = 1):
+func decrease_card(index: int = 1, amount: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.decrease_value(amount)
 	calculate_board()
 
-func change_card_suit_at_index(index: int, to_suit: DeckCard.Suit):
+func change_card_value(index: int = 1, value: int = 1):
+	index = clamp(index, 0, len(gridArray) - 1)
+	if gridArray[index].card:
+		gridArray[index].card.value = value
+	calculate_board()
+
+func change_card_suit(index: int = 1, to_suit: DeckCard.Suit = DeckCard.Suit.HEARTS):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.suit = to_suit
 	calculate_board()
 
-## Usage varies, be careful (more info needs to be added)
+## The effect should be the function name that you want to call on all[br]
+## matching cards such as "decrease_card"[br]
+## the condition should be a string name of one of the suits, "hearts" or "spades"[br]
+## or the value of the card, "1", "5", "8", "aces", "queens"
+## the args parameter should be an array of the arguments that would have been passed into the
+## function that would be called on each card[br][br]
+## Usage: apply_effect_to_all_cards("change_card_suit_at_index", "diamonds", [DeckCard.Suit.SPADES])[br]
+## Changes all diamond cards on the board to spades.
 func apply_effect_to_all_cards(effect: String = "", condition: String = "", args : Array = []):
 	var formatted_condition = condition.to_lower()
+	var formatted_value = formatted_condition.to_int()
 	if effect == "":
 		return
 	if condition == "":
-		for i in range(len(gridArray)):
-			call(effect, i, args)
-			
+		for i in range(len(gridArray)): 
+			if gridArray[i].card == null:
+				continue
+			callv(effect, [i] + args)
 	if formatted_condition == "hearts":
 		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
 			if gridArray[i].card.suit == DeckCard.Suit.HEARTS:
-				call(effect, i, args)
+				callv(effect, [i] + args)
 	elif formatted_condition == "diamonds":
 		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
 			if gridArray[i].card.suit == DeckCard.Suit.DIAMONDS:
-				call(effect, i, args)
+				callv(effect, [i] + args)
+	elif formatted_condition == "spades":
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.suit == DeckCard.Suit.SPADES:
+				callv(effect, [i] + args)
+	elif formatted_condition == "clubs":
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.suit == DeckCard.Suit.CLUBS:
+				callv(effect, [i] + args)
+	elif formatted_condition == "aces":
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.value == 1:
+				callv(effect, [i] + args)
+	elif formatted_condition == "jacks":
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.value == 11:
+				callv(effect, [i] + args)
+	elif formatted_condition == "queens":
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.value == 12:
+				callv(effect, [i] + args)
+	elif formatted_condition == "kings":
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.value == 13:
+				callv(effect, [i] + args)
+	elif formatted_value >= 1 and formatted_value <= 13:
+		for i in range(len(gridArray)):
+			if gridArray[i].card == null:
+				continue
+			if gridArray[i].card.value == formatted_value:
+				callv(effect, [i] + args)
 	else:
 		print("not implemented all effect yet")
 

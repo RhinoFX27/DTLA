@@ -19,7 +19,7 @@ func increase_value(amount: int):
 func decrease_value(amount: int):
 	value = (value - amount)
 	if value <= 0:
-		value = 13 - value
+		value = max(13 - abs(value), 1)
 
 
 func get_card_name() -> String:
