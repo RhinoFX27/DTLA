@@ -1,7 +1,7 @@
 class_name DeckCard
 extends Resource
 
-enum Suit {HEARTS, DIAMONDS, CLUBS, SPADES }
+enum Suit {HEARTS, DIAMONDS, CLUBS, SPADES, MIXED}
 const minValue = 1
 const maxValue = 13
 
@@ -45,5 +45,6 @@ func card_suit_to_name(_suit: DeckCard.Suit = suit) -> String:
 		Suit.DIAMONDS: suit_str = "Diamonds"
 		Suit.CLUBS: suit_str = "Clubs"
 		Suit.SPADES: suit_str = "Spades"
+		Suit.MIXED: suit_str = "Mixed"
 		_: suit_str = "Oddities"
 	return suit_str

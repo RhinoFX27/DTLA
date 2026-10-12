@@ -111,7 +111,7 @@ func print_all_cards():
 
 func generateDeckFull52() -> Array[DeckCard]:
 	var deck : Array[DeckCard] = []
-	for suit in DeckCard.Suit.values():
+	for suit in [DeckCard.Suit.HEARTS, DeckCard.Suit.DIAMONDS, DeckCard.Suit.CLUBS, DeckCard.Suit.SPADES]:
 		for value in range(DeckCard.minValue, DeckCard.maxValue + 1):
 			deck.append(DeckCard.new(suit as DeckCard.Suit, value))
 	return deck

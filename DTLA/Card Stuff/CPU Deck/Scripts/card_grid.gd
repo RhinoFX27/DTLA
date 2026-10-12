@@ -12,10 +12,18 @@ const GRID_PLACE = preload("res://Card Stuff/CPU Deck/Scenes/grid_place.tscn")
 @export var grid_spacing_y = 60
 @export var top_left_grid_start : Vector2
 @export var style: Style = Style.Basic3x3
+@export var score_per_blackjack_type : Dictionary[DeckCard.Suit, int]= {
+	DeckCard.Suit.HEARTS: 10,
+	DeckCard.Suit.DIAMONDS: 100,
+	DeckCard.Suit.SPADES: 1000,
+	DeckCard.Suit.CLUBS: 10000,
+	DeckCard.Suit.MIXED: 1
+}
 
 var gridArray : Array[GridPlace] = []
 var gridConnectionList : Array[Array] = []
 var boardSums : Array[int] = []
+var boardConnectionSuits : Array[DeckCard.Suit] = []
 
 
 # Called when the node enters the scene tree for the first time.
@@ -36,6 +44,13 @@ func set_label_pos():
 	$Labels/Label4.global_position = $TopLeftGridSpot.global_position + Vector2(0, grid_spacing_y * 2.7)
 	$Labels/Label5.global_position = $Labels/Label4.global_position + Vector2(grid_spacing_x, 0)
 	$Labels/Label6.global_position = $Labels/Label5.global_position + Vector2(grid_spacing_x, 0)
+	
+	$ConnectionSymbols/Symbol1.global_position = $Labels/Label1.global_position + Vector2(40, 0)
+	$ConnectionSymbols/Symbol2.global_position = $Labels/Label2.global_position + Vector2(40, 0)
+	$ConnectionSymbols/Symbol3.global_position = $Labels/Label3.global_position + Vector2(40, 0)
+	$ConnectionSymbols/Symbol4.global_position = $Labels/Label4.global_position + Vector2(0, 40)
+	$ConnectionSymbols/Symbol5.global_position = $Labels/Label5.global_position + Vector2(0, 40)
+	$ConnectionSymbols/Symbol6.global_position = $Labels/Label6.global_position + Vector2(0, 40)
 
 func play_col(col: int, card : DeckCard) -> GridPlace:
 	return make_play(col-1, card, "slide_down")
@@ -51,9 +66,13 @@ func make_play(grid_index: int, card: DeckCard, movement: String) -> GridPlace:
 	return grid_place
 
 func score_board() -> int:
+	var score = 0
 	var scores = scoreBlackJacks()
-	print("Scored", scores, " BlackJacks")
-	return scores
+	for key in scores.keys():
+		score += score_per_blackjack_type[key] * scores[key]
+	print(score)
+	
+	return score
 
 func clear_grid():
 	for grid in gridArray:
@@ -162,7 +181,9 @@ func apply_effect_to_all_cards(effect: String = "", condition: String = "", args
 ## WARNING : Doesn't handle edge case of multiple aces in line (OR DOES IT LOL?)
 func calculate_board():
 	boardSums = []
+	boardConnectionSuits = []
 	for connection in gridConnectionList:
+		var suit_types : Array[DeckCard.Suit]
 		var sum = 0
 		var had_ace : bool = false
 		for place in connection:
@@ -172,9 +193,20 @@ func calculate_board():
 				if card.value == 1:
 					had_ace = true
 				sum += min(card.value, 10)
+				suit_types.append(card.suit)
+				
 		if had_ace and sum <= 11:
 			sum += 10
 		boardSums.append(sum)
+		
+		var running_suit : DeckCard.Suit = DeckCard.Suit.MIXED
+		if len(suit_types):
+			running_suit = suit_types[0]
+		for suit in suit_types:
+			if running_suit != suit:
+				running_suit = DeckCard.Suit.MIXED
+				break
+		boardConnectionSuits.append(running_suit)
 	set_labels()
 
 func set_labels():
@@ -187,20 +219,54 @@ func set_labels():
 			label.self_modulate = Color.GREEN
 		else:
 			label.self_modulate = Color.WHITE
+	
+	for i in range(0, len(boardConnectionSuits)):
+		var card = DeckCard.new()
+		var connection_symbol : Sprite2D = $ConnectionSymbols.get_child(i)
+		card.suit = boardConnectionSuits[i]
 
-func scoreBlackJacks() -> int:
+		connection_symbol.show()
+		match card.suit:
+			DeckCard.Suit.MIXED:
+				connection_symbol.hide()
+				connection_symbol.self_modulate = Color.WHITE
+			DeckCard.Suit.HEARTS:
+				connection_symbol.self_modulate = Color(0.964, 0.319, 0.467, 1.0)
+			DeckCard.Suit.DIAMONDS:
+				connection_symbol.self_modulate = Color(1.0, 0.0, 0.0, 1.0)
+			DeckCard.Suit.CLUBS:
+				connection_symbol.self_modulate = Color(0.0, 0.0, 0.58, 1.0)
+			DeckCard.Suit.SPADES:
+				connection_symbol.self_modulate = Color(0.178, 0.001, 0.317, 1.0)
+			_:
+				connection_symbol.self_modulate = Color(0.0, 0.671, 0.422, 1.0)
+
+func scoreBlackJacks() -> Dictionary[DeckCard.Suit, int]:
+	var scoring_dict : Dictionary[DeckCard.Suit, int] = {
+		DeckCard.Suit.HEARTS: 0,
+		DeckCard.Suit.DIAMONDS: 0,
+		DeckCard.Suit.SPADES: 0,
+		DeckCard.Suit.CLUBS: 0,
+		DeckCard.Suit.MIXED: 0
+	}
 	var scored_indices = []
 	for i in range(len(boardSums)):
 		if boardSums[i] == 21:
 			scored_indices.append(i)
 	
 	for index in scored_indices:
+		var scoring_suit: DeckCard.Suit = boardConnectionSuits[index]
+		scoring_dict[scoring_suit] += 1
+		if scoring_suit == DeckCard.Suit.MIXED:
+			print("Regular scoring blackjack")
+		else:
+			print("Special Blackjack! Type: ", DeckCard.new(scoring_suit).card_suit_to_name())
 		for grid_index in gridConnectionList[index]:
 			gridArray[grid_index].clear()
-			print(grid_index)
 	
+	print(scoring_dict)
 	calculate_board()
-	return len(scored_indices)
+	return scoring_dict
 
 func generateGrid():
 	gridArray = []
