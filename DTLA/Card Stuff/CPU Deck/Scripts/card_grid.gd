@@ -79,19 +79,19 @@ func clear_grid():
 		grid.clear()
 	calculate_board()
 
-func increase_card(index: int = 1, amount: int = 1):
+func increase_card(index: int = 0, amount: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.increase_value(amount)
 	calculate_board()
 
-func decrease_card(index: int = 1, amount: int = 1):
+func decrease_card(index: int = 0, amount: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.decrease_value(amount)
 	calculate_board()
 
-func change_card_value(index: int = 1, value: int = 1):
+func change_card_value(index: int = 0, value: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.value = value

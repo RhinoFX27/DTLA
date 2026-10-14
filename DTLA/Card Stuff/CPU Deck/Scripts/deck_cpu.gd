@@ -26,9 +26,6 @@ enum FILL_TYPES {
 func _ready() -> void:
 	setFill()
 
-## Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#pass
 
 func draw_top_card() -> DeckCard:
 	if cards.is_empty():

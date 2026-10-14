@@ -9,7 +9,12 @@ const maxValue = 13
 ## 1 for Ace, 11, 12, 13 for J, Q, K
 @export var value : int = 1
 
+var id: int= 0
+static var next_id: int = 0
+
 func _init(p_suit : Suit = Suit.SPADES, p_value : int = 1) -> void:
+	id = next_id
+	next_id += 1
 	suit = p_suit
 	value = p_value
 
@@ -48,3 +53,43 @@ func card_suit_to_name(_suit: DeckCard.Suit = suit) -> String:
 		Suit.MIXED: suit_str = "Mixed"
 		_: suit_str = "Oddities"
 	return suit_str
+
+func is_even() -> bool:
+	if value > 10:
+		return false
+	return value % 2 == 0
+
+func is_odd() -> bool:
+	if value > 10:
+		return false
+	return value % 2 == 1
+
+func is_royal() -> bool:
+	return value > 10
+
+func is_value(_value: int = 1) -> bool:
+	return value == _value
+
+func is_suit(_suit: DeckCard.Suit) -> bool:
+	return suit == _suit
+
+func is_less_than(_value: int) -> bool:
+	return value < _value
+
+func is_greater_than(_value: int) -> bool:
+	return value > _value
+
+func is_less_than_card(other: DeckCard) -> bool:
+	return value < other.value
+
+func is_greater_than_card(other: DeckCard) -> bool:
+	return value > other.value
+
+func is_equal_value_to_card(other: DeckCard) -> bool:
+	return value == other.value
+
+func is_same_suit_to_card(other: DeckCard) -> bool:
+	return suit == other.suit
+
+func identical_to(other: DeckCard) -> bool:
+	return self.is_equal_value_to_card(other) and self.is_same_suit_to_card(other)
