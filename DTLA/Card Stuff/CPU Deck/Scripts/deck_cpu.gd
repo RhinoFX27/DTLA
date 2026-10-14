@@ -3,6 +3,7 @@ extends Node2D
 var cards : Array[DeckCard] = []
 var discard_pile : Array[DeckCard] = []
 var top_card : DeckCard = null
+var drawn_cards : Array[DeckCard] = []
 @export var fill_type : FILL_TYPES
 
 
@@ -26,6 +27,18 @@ enum FILL_TYPES {
 func _ready() -> void:
 	setFill()
 
+func draw_cards(amount : int = 1) -> Array[DeckCard]:
+	var drawn : Array[DeckCard] = []
+	for i in range(amount):
+		if cards.is_empty():
+			reshuffle_discard_pile()
+		var next_card = cards.pop_back()
+		if top_card == null:
+			top_card = cards.pop_back()
+		print("Drew a card: ", next_card.get_card_name())
+		drawn_cards.push_front(next_card)
+		drawn.push_front(next_card)
+	return drawn
 
 func draw_top_card() -> DeckCard:
 	if cards.is_empty():
