@@ -30,10 +30,16 @@ func finish_drag():
 	var card_slot_found = raycast_check_for_card_slot()
 	if card_slot_found and not card_slot_found.card_in_slot:
 		# Card dropped in empty card slot
-		player_hand_reference.remove_card_from_hand(card_being_dragged)
 		card_being_dragged.position = card_slot_found.position
 		card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
 		card_slot_found.card_in_slot = true
+		if card_being_dragged.ability_script.is_inside_tree():
+			print("in tree")
+		else:
+			print("not")
+		card_being_dragged.ability_script.trigger_ability()
+		
+		player_hand_reference.remove_card_from_hand(card_being_dragged)
 	else:
 		player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	card_being_dragged = null
@@ -49,7 +55,7 @@ func on_left_click_released():
 func on_hovered_over_card(card):
 	if !is_hovering_on_card:
 		is_hovering_on_card = true
-		highlight_card(card, true)
+		highlight_card(card, true) # Double check this
 
 func on_hovered_off_card(card):
 	highlight_card(card, false)

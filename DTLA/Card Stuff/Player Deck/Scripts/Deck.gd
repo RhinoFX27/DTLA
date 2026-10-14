@@ -24,6 +24,9 @@ func draw_card():
 	var card_scene = preload(CARD_SCENE_PATH)
 	var new_card = card_scene.instantiate()
 	var card_image_path = str(card_database_reference.CARDS[card_drawn][2])
+	var card_ability_script_path = str(card_database_reference.CARDS[card_drawn][3])
+	if card_ability_script_path:
+		new_card.ability_script = load(card_ability_script_path).new()
 	new_card.get_node("Name").text = str(card_database_reference.CARDS[card_drawn][0])
 	new_card.get_node("EffectToolTip").text = str(card_database_reference.CARDS[card_drawn][1])
 	new_card.get_node("CardImage").texture = load(card_image_path)
