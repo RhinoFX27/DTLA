@@ -25,6 +25,27 @@ offset_right = 100.0
 offset_bottom = 627.0
 text = "Draw"
 
+[node name="ArbitraryIdButton" type="Button" parent="." unique_id=197497600]
+offset_left = 14.0
+offset_top = 632.0
+offset_right = 100.0
+offset_bottom = 687.0
+text = "Play card Id 49"
+
+[node name="DiscardDrawnButton" type="Button" parent="." unique_id=1618997701]
+offset_left = 143.0
+offset_top = 632.0
+offset_right = 263.0
+offset_bottom = 687.0
+text = "Discard Drawn"
+
+[node name="BottomDeckButton" type="Button" parent="." unique_id=600290191]
+offset_left = 273.0
+offset_top = 632.0
+offset_right = 395.0
+offset_bottom = 687.0
+text = "Bottom Deck Drawn"
+
 [node name="DiscardButton" type="Button" parent="." unique_id=860076116]
 offset_left = 111.0
 offset_top = 572.0
