@@ -1,12 +1,13 @@
 class_name enamy
 extends Node
 const Deck := preload("res://Card Stuff/CPU Deck/Scripts/deck_card.gd")
-var cards:Array[Deck]=[]
+const charm := preload("res://keycha/battlecharms.gd")
 const resstance := preload("res://emay/resstance.gd")
 const weakness := preload("res://emay/weakness.gd")
 var weak: weakness=weakness.new()
 var rest: resstance=resstance.new()
 var health:int 
+var battle : charm =charm.new() 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,8 +27,12 @@ func damge(_list:Array[Deck]):
 	while(i<_list.size()):
 		if(weak.check_weak(_list[i])):
 			dp = dp + (avgdp*2)
+		else:if(battle.check_buff(_list[i])):
+			dp=dp+battle.appy_buff(dp)
 		else :if(rest.check_rest(_list[i])):
 			dp=dp+(avgdp/2) 
+		else:if(battle.check_debuff(_list[i])):
+			dp=dp+battle.appy_debuff(dp)
 		else:
 			dp=dp+avgdp
 		i=i+1

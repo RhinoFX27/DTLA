@@ -13,15 +13,11 @@ func set_weak(_list:Array[Deck]):
 		cards.push_back(_list[i])
 		i=i+1
 
-func check_weak(_list) ->bool:
-	var i:int
-	i=0
-	var found : bool
-	found = false
-	while(cards.size()>i && found != true):
-		if(cards[i] == _list):
-			found = true
-		i=i+1
+func check_weak(_list:Deck) ->bool:
+	var found:bool
+	found=false
+	if(cards.has(_list)):
+		found=true
 	return found
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
