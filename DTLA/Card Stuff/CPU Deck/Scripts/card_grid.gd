@@ -63,6 +63,7 @@ func make_play(grid_index: int, card: DeckCard, movement: String) -> GridPlace:
 	var grid_place = gridArray[grid_index]
 	grid_place.call(movement, card)
 	calculate_board()
+	
 	return grid_place
 
 func score_board() -> int:
@@ -79,19 +80,19 @@ func clear_grid():
 		grid.clear()
 	calculate_board()
 
-func increase_card(index: int = 1, amount: int = 1):
+func increase_card(index: int = 0, amount: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.increase_value(amount)
 	calculate_board()
 
-func decrease_card(index: int = 1, amount: int = 1):
+func decrease_card(index: int = 0, amount: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.decrease_value(amount)
 	calculate_board()
 
-func change_card_value(index: int = 1, value: int = 1):
+func change_card_value(index: int = 0, value: int = 1):
 	index = clamp(index, 0, len(gridArray) - 1)
 	if gridArray[index].card:
 		gridArray[index].card.value = value
@@ -241,6 +242,29 @@ func set_labels():
 			_:
 				connection_symbol.self_modulate = Color(0.0, 0.671, 0.422, 1.0)
 
+
+## Returns an list, where each element is a list of cards in a blackJack line
+func get_BlackJack_lines() -> Array[Array]:
+	var lines : Array[Array] = []
+	
+	var scored_indices = []
+	for i in range(len(boardSums)):
+		if boardSums[i] == 21:
+			scored_indices.append(i)
+	
+	for index in scored_indices:
+		var line_cards : Array[DeckCard] = []
+		for grid_index in gridConnectionList[index]:
+			if gridArray[grid_index].card:
+				line_cards.append(gridArray[grid_index].card)
+		
+		lines.append(line_cards)
+	return lines
+
+
+## Actually clears the board of blackjack cards and recalculates the lines[br]
+## Call get_BlackJack_lines() before this function to get the info of the blackjacks[br]
+## This retruns a dict that matches each suit type to how many unique BlackJacks were scored
 func scoreBlackJacks() -> Dictionary[DeckCard.Suit, int]:
 	var scoring_dict : Dictionary[DeckCard.Suit, int] = {
 		DeckCard.Suit.HEARTS: 0,

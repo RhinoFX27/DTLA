@@ -3,6 +3,7 @@ extends Node2D
 var cards : Array[DeckCard] = []
 var discard_pile : Array[DeckCard] = []
 var top_card : DeckCard = null
+var drawn_cards : Array[DeckCard] = []
 @export var fill_type : FILL_TYPES
 
 
@@ -26,33 +27,99 @@ enum FILL_TYPES {
 func _ready() -> void:
 	setFill()
 
-## Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#pass
+func draw_cards(amount : int = 1) -> Array[DeckCard]:
+	var drawn : Array[DeckCard] = []
+	for i in range(amount):
+		if cards.is_empty():
+			reshuffle_discard_pile()
+		var next_card = cards.pop_back()
+		if next_card == null:
+			print("No more cards to draw (Both deck and discard are empty)")
+			return drawn
+		if top_card == null:
+			top_card = next_card
+		print("Drew a card: ", next_card.get_card_name())
+		drawn_cards.push_front(next_card)
+		drawn.push_front(next_card)
+	return drawn
 
 func draw_top_card() -> DeckCard:
-	if cards.is_empty():
-		reshuffle_discard_pile()
-	if top_card == null:
-		top_card = cards.pop_back()
-	print("Drew a card: ", top_card.get_card_name())
+	draw_cards(1)
 	return top_card
 
 func play_top_card() -> DeckCard:
 	if top_card == null:
 		draw_top_card()
-	var temp = top_card
-	discard_pile.append(top_card)
-	top_card = null
-	print("Played a card: ", temp.get_card_name())
-	return temp
+	return play_card_id(top_card.id)
+	#if top_card == null:
+		#draw_top_card()
+	#var temp = top_card
+	#discard_pile.append(top_card)
+	#drawn_cards.erase(temp)
+	#if drawn_cards.is_empty():
+		#top_card = null
+	#else:
+		#top_card = drawn_cards.back()
+	#print("Played a card: ", temp.get_card_name())
+	#return temp
 
-func discard_top_card():
+func discard_top_card() -> DeckCard:
 	if top_card == null:
 		draw_top_card()
+	var temp = top_card
 	discard_pile.append(top_card)
-	print("Discarded a card: ", top_card.get_card_name())
+	drawn_cards.erase(temp)
+	if drawn_cards.is_empty():
+		top_card = null
+		top_card = draw_top_card()
+	else:
+		top_card = drawn_cards.back()
+	print("Discarded a card: ", temp.get_card_name())
+	#top_card = draw_top_card()
+	return temp
+
+func discard_all_drawn() -> Array[DeckCard]:
+	if top_card == null:
+		draw_top_card()
 	top_card = null
+	var discarding = drawn_cards.duplicate()
+	discard_pile.append_array(drawn_cards)
+	drawn_cards = []
+	top_card = draw_top_card()
+	return discarding
+
+func bottom_deck_all_drawn():
+	var placing = drawn_cards.duplicate()
+	placing.append_array(cards)
+	cards = placing
+	
+	drawn_cards = []
+	top_card = null
+	top_card = draw_top_card()
+
+func play_card_id(_id: int) -> DeckCard:
+	var play_index = drawn_cards.find_custom(func(card :DeckCard):
+		return card.id == _id
+	)
+	if play_index == -1:
+		print("no card with that id in drawn")
+		return null
+	print("Playing card with id: ", _id)
+	var temp = drawn_cards[play_index]
+	if temp == top_card:
+		drawn_cards.erase(top_card)
+		if not drawn_cards.is_empty():
+			top_card = drawn_cards.back()
+		else:
+			top_card = null
+	else:
+		drawn_cards.erase(temp)
+	discard_pile.append(temp)
+	
+	if drawn_cards.is_empty():
+		draw_top_card()
+	
+	return temp
 
 func reshuffle_discard_pile():
 	cards.append_array(discard_pile)

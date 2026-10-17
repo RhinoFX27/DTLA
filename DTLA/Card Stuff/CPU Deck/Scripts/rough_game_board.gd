@@ -2,6 +2,9 @@ extends Node2D
 
 var score : int = 0
 var target_index : int = 0
+var mouse_over_card_id = 0
+var mouse_over_card : DeckCard = null
+var mouse_over_texture : TextureRect = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -17,10 +20,22 @@ func _ready() -> void:
 	)
 	
 	$DrawButton.pressed.connect(func():
-		var card : DeckCard = $BlackjackDeck.draw_top_card()
-		var sprite = create_debug_card_sprite(card)
-		clear_draw_card()
-		$DrawCardStart.add_child(sprite)
+		var cards : Array[DeckCard] = $BlackjackDeck.draw_cards()
+		for card in cards:
+			var sprite = create_debug_card_sprite(card)
+			sprite.name = "Card_Sprite_" + str(card.id)
+			sprite.position += Vector2(0, $DrawCardStart.get_child_count() * 150)
+			$DrawCardStart.add_child(sprite)
+			sprite.z_index = -$DrawCardStart.get_child_count()
+	)
+	
+	$ArbitraryIdButton.pressed.connect(func():
+		var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+		if card:
+			clear_draw_card(card.id)
+			play_card_grid(3, "play_col", card)
+		else:
+			print("no card moused over")
 	)
 	
 	$IndexChangeButton.pressed.connect(func():
@@ -40,8 +55,8 @@ func _ready() -> void:
 	)
 	
 	$DiscardButton.pressed.connect(func():
-		$BlackjackDeck.discard_top_card()
-		clear_draw_card()
+		var card = $BlackjackDeck.discard_top_card()
+		clear_draw_card(card.id)
 	)
 	
 	$ReshuffleButton.pressed.connect(func():
@@ -93,11 +108,24 @@ func _ready() -> void:
 		$CardGrid.apply_effect_to_all_cards("decrease_card", "hearts", [1])
 		update_all_card_sprites()
 	)
+	
+	$DiscardDrawnButton.pressed.connect(func():
+		var discarded = $BlackjackDeck.discard_all_drawn()
+		for d : DeckCard in discarded:
+			print(d.get_card_name(), " ", d.id)
+		clear_all_drawn_card()
+	)
+	
+	$BottomDeckButton.pressed.connect(func():
+		$BlackjackDeck.bottom_deck_all_drawn()
+		$BlackjackDeck.print_all_cards()
+		clear_all_drawn_card()
+	)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _input(event):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			pass
 
 func update_score_label():
 	$ScoreLabel.text = "Score: " + str(score)
@@ -105,9 +133,38 @@ func update_score_label():
 func update_target_index_label():
 	$IndexTargetLabel.text = "Target Index: " + str(target_index)
 
-func clear_draw_card():
-	if $DrawCardStart.get_child_count() >= 1:
-			$DrawCardStart.get_child(0).queue_free()
+func clear_draw_card(id: int):
+	var removal = null
+	for child in $DrawCardStart.get_children():
+		if child.name == "Card_Sprite_" + str(id):
+			child.queue_free()
+			removal = child
+			break
+	if removal:
+		$DrawCardStart.remove_child(removal)
+	update_drawn_card_sprite()
+
+func update_drawn_card_sprite():
+	if $DrawCardStart.get_child_count() == 0 and $BlackjackDeck.top_card != null:
+		var sprite = create_debug_card_sprite($BlackjackDeck.top_card)
+		sprite.name = "Card_Sprite_" + str($BlackjackDeck.top_card.id)
+		#sprite.position -= Vector2($DrawCardStart.get_child_count() * 5, 0)
+		sprite.position += Vector2(0, $DrawCardStart.get_child_count() * 150)
+		$DrawCardStart.add_child(sprite)
+		sprite.z_index = -$DrawCardStart.get_child_count()
+	
+	for card_i in range($DrawCardStart.get_child_count()):
+		var sprite : Sprite2D = $DrawCardStart.get_child(card_i)
+		#sprite.global_position = $DrawCardStart.global_position - Vector2(5 * card_i, 0)
+		sprite.global_position = $DrawCardStart.global_position + Vector2(0, 150*card_i)
+		sprite.z_index = -card_i
+
+func clear_all_drawn_card():
+	for child in $DrawCardStart.get_children():
+		child.queue_free()
+	for child in $DrawCardStart.get_children():
+		$DrawCardStart.remove_child(child)
+	update_drawn_card_sprite()
 
 func update_all_card_sprites():
 	for i in range(9):
@@ -156,22 +213,32 @@ func create_debug_card_sprite(card: DeckCard) -> Sprite2D:
 		_:
 			sprite.self_modulate = Color(0.0, 0.671, 0.422, 1.0)
 	
+	var t = create_texture_rect()
+	
 	var label_value = Label.new()
 	label_value.text = str(card.card_value_to_name())
 	var label_suit = Label.new()
 	label_suit.text = str(card.card_suit_to_name())
 	sprite.add_child(label_value)
 	sprite.add_child(label_suit)
+	sprite.add_child(t)
 	label_value.position = sprite.position - Vector2(50, 50)
 	label_suit.position = sprite.position - Vector2(50, 30)
+	t.global_position = sprite.global_position - Vector2(130, 130)
+	t.set_anchors_preset(Control.PRESET_CENTER)
 	label_value.modulate = Color.WHITE
 	label_suit.modulate = Color.WHITE
+	
+	sprite.name = "Grid_Card_Sprite_" + str(card.id)
+	
 	return sprite
 
-func play_card_grid(index: int, movement: String):
-	var card = $BlackjackDeck.play_top_card()
+func play_card_grid(index: int, movement: String, in_card: DeckCard = null):
+	var card = in_card
+	if in_card == null:
+		card = $BlackjackDeck.play_top_card()
 	var card_sprite : Sprite2D  = create_debug_card_sprite(card)
-	clear_draw_card()
+	clear_draw_card(card.id)
 	
 	var first_grid = $CardGrid.call(movement, index, card)
 	first_grid.card_sprite = card_sprite
@@ -182,21 +249,65 @@ func play_card_grid(index: int, movement: String):
 	tween.tween_property(card_sprite, "global_position", first_grid.global_position, 1.0)
 
 
-
 func _on_down_1_pressed() -> void:
-	play_card_grid(1, "play_col")
+	var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+	if card:
+		play_card_grid(1, "play_col", card)
+	else:
+		play_card_grid(1, "play_col")
 
 func _on_down_2_pressed() -> void:
-	play_card_grid(2, "play_col")
+	var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+	if card:
+		play_card_grid(2, "play_col", card)
+	else:
+		play_card_grid(2, "play_col")
 
 func _on_down_3_pressed() -> void:
-	play_card_grid(3, "play_col")
+	var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+	if card:
+		play_card_grid(3, "play_col", card)
+	else:
+		play_card_grid(3, "play_col")
 
 func _on_right_1_pressed() -> void:
-	play_card_grid(1, "play_row")
+	var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+	if card:
+		play_card_grid(1, "play_row", card)
+	else:
+		play_card_grid(1, "play_row")
 
 func _on_right_2_pressed() -> void:
-	play_card_grid(2, "play_row")
+	var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+	if card:
+		play_card_grid(2, "play_row", card)
+	else:
+		play_card_grid(2, "play_row")
 
 func _on_right_3_pressed() -> void:
-	play_card_grid(3, "play_row")
+	var card : DeckCard = $BlackjackDeck.play_card_id(mouse_over_card_id)
+	if card:
+		play_card_grid(3, "play_row", card)
+	else:
+		play_card_grid(3, "play_row")
+
+
+func create_texture_rect() -> TextureRect:
+	var t = TextureRect.new()
+	t.texture = load("res://icon.svg")
+	t.self_modulate = Color(0,0,0, 0.05)
+	t.set_anchors_preset(Control.PRESET_CENTER)
+	t.mouse_entered.connect(func():
+		if t.get_parent().name.substr(0,12) != "Card_Sprite_":
+			return
+		
+		t.self_modulate = Color(1.0, 1.0, 1.0, 0.729)
+		mouse_over_card_id = int(t.get_parent().name.substr(12))
+		if mouse_over_texture and mouse_over_texture != t:
+			mouse_over_texture.self_modulate = Color(0,0,0, 0.05)
+		mouse_over_texture = t
+		$ArbitraryIdButton.text = "Play card Id " + str(mouse_over_card_id)
+		print("moused over ", t.get_parent().name)
+	)
+
+	return t
