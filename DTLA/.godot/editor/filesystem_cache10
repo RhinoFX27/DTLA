@@ -1,48 +1,58 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1791932432
-icon.svg::CompressedTexture2D::1790880795757653::1791918380::1791918454::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://Card Stuff/::1791918380
-::res://Card Stuff/CPU Deck/::1791918380
-::res://Card Stuff/CPU Deck/Scenes/::1791931569
-card_grid.tscn::PackedScene::6327446006882545632::1791918380::0::1::::<><><>0<>0<><>::uid://4nbk4lrdxcpm::::res://Card Stuff/CPU Deck/Scripts/card_grid.gd<>uid://4q335xxs2p::::res://icon.svg
-deck_cpu.tscn::PackedScene::7827017574227191443::1791918380::0::1::::<><><>0<>0<><>::uid://brm1w51asfyac::::res://Card Stuff/CPU Deck/Scripts/deck_cpu.gd
-grid_place.tscn::PackedScene::8506820872232902714::1791918380::0::1::::<><><>0<>0<><>::uid://ceqsyd0ps04ar::::res://Card Stuff/CPU Deck/Scripts/grid_place.gd<>uid://4q335xxs2p::::res://icon.svg
-rough_game_board.tscn::PackedScene::8007157425927906398::1791931569::0::1::::<><><>0<>0<><>::uid://cb5gon4u4056x::::res://Card Stuff/CPU Deck/Scripts/rough_game_board.gd<>uid://djrp3okpg63g6::::res://Card Stuff/CPU Deck/Scenes/deck_cpu.tscn<>uid://cwfcd1v3boilk::::res://Card Stuff/CPU Deck/Scenes/card_grid.tscn<>uid://cqow47bch5ocs::::res://Card Stuff/Player Deck/Scenes/Main.tscn
-::res://Card Stuff/CPU Deck/Scripts/::1791918380
-card_grid.gd::GDScript::2062393492184852442::1791918380::0::1::::CardGrid<>Node2D<><>0<>0<><>::
-deck_card.gd::GDScript::3121257590625588759::1791918380::0::1::::DeckCard<>Resource<><>0<>0<><>::
-deck_cpu.gd::GDScript::3606023103755902122::1791918380::0::1::::<>Node2D<><>0<>0<><>::
-grid_place.gd::GDScript::5087762747823564301::1791918380::0::1::::GridPlace<>Node2D<><>0<>0<><>::
-rough_game_board.gd::GDScript::4905351575268655621::1791918380::0::1::::<>Node2D<><>0<>0<><>::
-::res://Card Stuff/Player Deck/::1791918380
-::res://Card Stuff/Player Deck/Scenes/::1791918380
-card.tscn::PackedScene::2691182431359828078::1791918380::0::1::::<><><>0<>0<><>::uid://1c5sqgjvusus::::res://Card Stuff/Sprites/card_placeholder_dtla.png<>uid://bbxq81ibqj15q::::res://Card Stuff/Player Deck/Scripts/Card.gd<>uid://c5ttjp8fb6apy::::res://Card Stuff/Sprites/card_back_placeholder_dtla.png
-card_slot.tscn::PackedScene::3154827690486615726::1791918380::0::1::::<><><>0<>0<><>::uid://br717400hnrva::::res://Card Stuff/Sprites/CardSlot.png
-deck.tscn::PackedScene::446493951551251329::1791918380::0::1::::<><><>0<>0<><>::uid://clcgxrgdst6vv::::res://Card Stuff/Player Deck/Scripts/Deck.gd<>uid://c5ttjp8fb6apy::::res://Card Stuff/Sprites/card_back_placeholder_dtla.png
-Main.tscn::PackedScene::5926153398409090926::1791918380::0::1::::<><><>0<>0<><>::uid://opeho03bp384::::res://Card Stuff/Player Deck/Scripts/CardManager.gd<>uid://bk7hs0d4f4h1g::::res://Card Stuff/Player Deck/Scenes/card_slot.tscn<>uid://cooj2vxf2awq6::::res://Card Stuff/Player Deck/Scripts/CardSlot.gd<>uid://bxa5q0dckpr4e::::res://Card Stuff/Player Deck/Scripts/PlayerHand.gd<>uid://gmjxp2uigtrd::::res://Card Stuff/Player Deck/Scenes/deck.tscn<>uid://par5tqnp814l::::res://Card Stuff/Player Deck/Scripts/InputManager.gd
-::res://Card Stuff/Player Deck/Scripts/::1791931711
-Card.gd::GDScript::2505121996790373980::1791931139::0::1::::<>Node2D<><>0<>0<><>::
-CardDatabase.gd::GDScript::4753062372602997428::1791931569::0::1::::<>RefCounted<><>0<>0<><>::
-CardManager.gd::GDScript::1013865620992913847::1791931402::0::1::::<>Node2D<><>0<>0<><>::
-CardSlot.gd::GDScript::5784982275029961511::1791918380::0::1::::<>Node2D<><>0<>0<><>::
-Deck.gd::GDScript::5549453680456011891::1791931711::0::1::::<>Node2D<><>0<>0<><>::
-InputManager.gd::GDScript::1053919440537219557::1791918380::0::1::::<>Node2D<><>0<>0<><>::
-PlayerHand.gd::GDScript::4002615487676329402::1791918380::0::1::::<>Node2D<><>0<>0<><>::
-::res://Card Stuff/Player Deck/Scripts/CardEffects/::1791931140
-AddNumber.gd::GDScript::455945592918576793::1791931139::0::1::::<>Node<><>0<>0<><>::
-DrawTwo.gd::GDScript::2600889454253183696::1791931139::0::1::::<>Node<><>0<>0<><>::
-MultiplyNumber.gd::GDScript::8979470235954997505::1791931139::0::1::::<>Node<><>0<>0<><>::
-ShiftCard.gd::GDScript::1528422270319633624::1791931139::0::1::::<>Node<><>0<>0<><>::
-SubtractNumber.gd::GDScript::4238991226025063663::1791931140::0::1::::<>Node<><>0<>0<><>::
-::res://Card Stuff/Sprites/::1791918454
-add_placeholder_dtla.png::CompressedTexture2D::6450277645043867944::1791918380::1791918454::1::::<><><>0<>0<>af7323755124d024cc20a215a6c86a8d<>res://.godot/imported/add_placeholder_dtla.png-3cd019b171e986fb0f987fd3094f376b.ctex::
-CardSlot.png::CompressedTexture2D::3647328463829484998::1791918380::1791918454::1::::<><><>0<>0<>e169b89bbc482074402cfa1e7839e376<>res://.godot/imported/CardSlot.png-1e4638b52aaf8a627384350a53ea52b4.ctex::
-card_back_placeholder_dtla.png::CompressedTexture2D::6918900387920546558::1791918380::1791918454::1::::<><><>0<>0<>e30f60bf0baa2166f2e7e8569c2bea24<>res://.godot/imported/card_back_placeholder_dtla.png-922ad7516c76838832e601ad41cc8927.ctex::
-card_placeholder_dtla.png::CompressedTexture2D::1830893194250461842::1791918380::1791918454::1::::<><><>0<>0<>c50b7a399214252cb39c0f52ce1eb810<>res://.godot/imported/card_placeholder_dtla.png-946658c951548ef326ffd5944dfdcad8.ctex::
-draw_two_placeholder_dtla.png::CompressedTexture2D::1031123830848448786::1791918380::1791918454::1::::<><><>0<>0<>70998233098be27920fda8d14e5e9bf7<>res://.godot/imported/draw_two_placeholder_dtla.png-ceef4de86369e0d4aa466d34208dc1bb.ctex::
-multiply_placeholder_dtla.png::CompressedTexture2D::3997421960975766708::1791918380::1791918454::1::::<><><>0<>0<>ec56f5d999dc5015c5ddea8e418cad9a<>res://.godot/imported/multiply_placeholder_dtla.png-3f162f66f1c720e23a8775f923ffd123.ctex::
-shift_placeholder_dtla.png::CompressedTexture2D::5302401704094639170::1791918380::1791918454::1::::<><><>0<>0<>686a43b9f251e0b4480dbc87f1916f70<>res://.godot/imported/shift_placeholder_dtla.png-3b4474e23162990ebaab26e1b2702291.ctex::
-subtract_placeholder_dtla.png::CompressedTexture2D::4924288934797718122::1791918380::1791918454::1::::<><><>0<>0<>99df6cc09d359f2e30317a6db2a3bdfb<>res://.godot/imported/subtract_placeholder_dtla.png-db163fdc46cd653fbc6a3b43fb3051e2.ctex::
-::res://Text Box Stuff/::1791918380
-thetext.gd::GDScript::6437649192564576391::1791918380::0::1::::<>CanvasLayer<><>0<>0<><>::
-thetext.tscn::PackedScene::4258281675555815412::1791918380::0::1::::<><><>0<>0<><>::
+::res://::1792546145
+icon.svg::CompressedTexture2D::1790880795757653::1791588309::1792000506::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://Card Stuff/::1791906759
+::res://Card Stuff/CPU Deck/::1791906804
+::res://Card Stuff/CPU Deck/Scenes/::1792257833
+card_grid.tscn::PackedScene::6327446006882545632::1792000500::0::1::::<><><>0<>0<><>::uid://4nbk4lrdxcpm::::res://Card Stuff/CPU Deck/Scripts/card_grid.gd<>uid://4q335xxs2p::::res://icon.svg
+deck_cpu.tscn::PackedScene::7827017574227191443::1791906759::0::1::::<><><>0<>0<><>::uid://brm1w51asfyac::::res://Card Stuff/CPU Deck/Scripts/deck_cpu.gd
+grid_place.tscn::PackedScene::8506820872232902714::1791906759::0::1::::<><><>0<>0<><>::uid://ceqsyd0ps04ar::::res://Card Stuff/CPU Deck/Scripts/grid_place.gd<>uid://4q335xxs2p::::res://icon.svg
+rough_game_board.tscn::PackedScene::8007157425927906398::1792257833::0::1::::<><><>0<>0<><>::uid://cb5gon4u4056x::::res://Card Stuff/CPU Deck/Scripts/rough_game_board.gd<>uid://djrp3okpg63g6::::res://Card Stuff/CPU Deck/Scenes/deck_cpu.tscn<>uid://cwfcd1v3boilk::::res://Card Stuff/CPU Deck/Scenes/card_grid.tscn<>uid://cqow47bch5ocs::::res://Card Stuff/Player Deck/Scenes/Main.tscn
+::res://Card Stuff/CPU Deck/Scripts/::1792257833
+card_grid.gd::GDScript::2062393492184852442::1792257833::0::1::::CardGrid<>Node2D<><>0<>0<><>::
+deck_card.gd::GDScript::3121257590625588759::1792257833::0::1::::DeckCard<>Resource<><>0<>0<><>::
+deck_cpu.gd::GDScript::3606023103755902122::1792257833::0::1::::<>Node2D<><>0<>0<><>::
+grid_place.gd::GDScript::5087762747823564301::1791906759::0::1::::GridPlace<>Node2D<><>0<>0<><>::
+rough_game_board.gd::GDScript::4905351575268655621::1792257833::0::1::::<>Node2D<><>0<>0<><>::
+::res://Card Stuff/Player Deck/::1791906804
+::res://Card Stuff/Player Deck/Scenes/::1792257739
+card.tscn::PackedScene::2691182431359828078::1792257739::0::1::::<><><>0<>0<><>::uid://1c5sqgjvusus::::res://Card Stuff/Sprites/card_placeholder_dtla.png<>uid://bbxq81ibqj15q::::res://Card Stuff/Player Deck/Scripts/Card.gd<>uid://c5ttjp8fb6apy::::res://Card Stuff/Sprites/card_back_placeholder_dtla.png
+card_slot.tscn::PackedScene::3154827690486615726::1791906759::0::1::::<><><>0<>0<><>::uid://br717400hnrva::::res://Card Stuff/Sprites/CardSlot.png
+deck.tscn::PackedScene::446493951551251329::1791906759::0::1::::<><><>0<>0<><>::uid://clcgxrgdst6vv::::res://Card Stuff/Player Deck/Scripts/Deck.gd<>uid://c5ttjp8fb6apy::::res://Card Stuff/Sprites/card_back_placeholder_dtla.png
+Main.tscn::PackedScene::5926153398409090926::1792000497::0::1::::<><><>0<>0<><>::uid://opeho03bp384::::res://Card Stuff/Player Deck/Scripts/CardManager.gd<>uid://bk7hs0d4f4h1g::::res://Card Stuff/Player Deck/Scenes/card_slot.tscn<>uid://cooj2vxf2awq6::::res://Card Stuff/Player Deck/Scripts/CardSlot.gd<>uid://bxa5q0dckpr4e::::res://Card Stuff/Player Deck/Scripts/PlayerHand.gd<>uid://gmjxp2uigtrd::::res://Card Stuff/Player Deck/Scenes/deck.tscn<>uid://par5tqnp814l::::res://Card Stuff/Player Deck/Scripts/InputManager.gd
+::res://Card Stuff/Player Deck/Scripts/::1792000500
+Card.gd::GDScript::2505121996790373980::1792000500::0::1::::<>Node2D<><>0<>0<><>::
+CardDatabase.gd::GDScript::4753062372602997428::1792000500::0::1::::<>RefCounted<><>0<>0<><>::
+CardManager.gd::GDScript::1013865620992913847::1792000500::0::1::::<>Node2D<><>0<>0<><>::
+CardSlot.gd::GDScript::5784982275029961511::1791906759::0::1::::<>Node2D<><>0<>0<><>::
+Deck.gd::GDScript::5549453680456011891::1792000500::0::1::::<>Node2D<><>0<>0<><>::
+InputManager.gd::GDScript::1053919440537219557::1791906759::0::1::::<>Node2D<><>0<>0<><>::
+PlayerHand.gd::GDScript::4002615487676329402::1791906759::0::1::::<>Node2D<><>0<>0<><>::
+::res://Card Stuff/Player Deck/Scripts/CardEffects/::1792000532
+AddNumber.gd::GDScript::455945592918576793::1792000500::0::1::::<>Node<><>0<>0<><>::
+DrawTwo.gd::GDScript::2600889454253183696::1792000500::0::1::::<>Node<><>0<>0<><>::
+MultiplyNumber.gd::GDScript::8979470235954997505::1792000500::0::1::::<>Node<><>0<>0<><>::
+ShiftCard.gd::GDScript::1528422270319633624::1792000500::0::1::::<>Node<><>0<>0<><>::
+SubtractNumber.gd::GDScript::4238991226025063663::1792000500::0::1::::<>Node<><>0<>0<><>::
+::res://Card Stuff/Scenes/::1791906759
+::res://Card Stuff/Scripts/::1791906759
+::res://Card Stuff/Sprites/::1792000506
+add_placeholder_dtla.png::CompressedTexture2D::6450277645043867944::1791906759::1792000506::1::::<><><>0<>0<>af7323755124d024cc20a215a6c86a8d<>res://.godot/imported/add_placeholder_dtla.png-3cd019b171e986fb0f987fd3094f376b.ctex::
+CardSlot.png::CompressedTexture2D::3647328463829484998::1791588309::1792000506::1::::<><><>0<>0<>e169b89bbc482074402cfa1e7839e376<>res://.godot/imported/CardSlot.png-1e4638b52aaf8a627384350a53ea52b4.ctex::
+card_back_placeholder_dtla.png::CompressedTexture2D::6918900387920546558::1791588309::1792000506::1::::<><><>0<>0<>e30f60bf0baa2166f2e7e8569c2bea24<>res://.godot/imported/card_back_placeholder_dtla.png-922ad7516c76838832e601ad41cc8927.ctex::
+card_placeholder_dtla.png::CompressedTexture2D::1830893194250461842::1791588309::1792000506::1::::<><><>0<>0<>c50b7a399214252cb39c0f52ce1eb810<>res://.godot/imported/card_placeholder_dtla.png-946658c951548ef326ffd5944dfdcad8.ctex::
+draw_two_placeholder_dtla.png::CompressedTexture2D::1031123830848448786::1791906759::1792000506::1::::<><><>0<>0<>70998233098be27920fda8d14e5e9bf7<>res://.godot/imported/draw_two_placeholder_dtla.png-ceef4de86369e0d4aa466d34208dc1bb.ctex::
+multiply_placeholder_dtla.png::CompressedTexture2D::3997421960975766708::1791906759::1792000506::1::::<><><>0<>0<>ec56f5d999dc5015c5ddea8e418cad9a<>res://.godot/imported/multiply_placeholder_dtla.png-3f162f66f1c720e23a8775f923ffd123.ctex::
+shift_placeholder_dtla.png::CompressedTexture2D::5302401704094639170::1791906759::1792000506::1::::<><><>0<>0<>686a43b9f251e0b4480dbc87f1916f70<>res://.godot/imported/shift_placeholder_dtla.png-3b4474e23162990ebaab26e1b2702291.ctex::
+subtract_placeholder_dtla.png::CompressedTexture2D::4924288934797718122::1791906759::1792000506::1::::<><><>0<>0<>99df6cc09d359f2e30317a6db2a3bdfb<>res://.godot/imported/subtract_placeholder_dtla.png-db163fdc46cd653fbc6a3b43fb3051e2.ctex::
+::res://emay/::1792119581
+enamy.gd::GDScript::2041303822537630464::1792119581::0::1::::enamy<>Node<><>0<>0<><>::
+resstance.gd::GDScript::4402407928229480678::1792115763::0::1::::resstance<>Node<><>0<>0<><>::
+weakness.gd::GDScript::5597542887565916023::1792115736::0::1::::weakness<>Node<><>0<>0<><>::
+::res://keycha/::1792119363
+bassdeckcharm.gd::GDScript::7429283093959416449::1792119363::0::1::::bassdeckcharms<>charms<><>0<>0<><>::
+battlecharms.gd::GDScript::4716406510701150234::1792118874::0::1::::battlecharms<>charms<><>0<>0<><>::
+charms.gd::GDScript::5064272197917412212::1792117864::0::1::::charms<>Node<><>0<>0<><>::
+::res://Text Box Stuff/::1791823157
+thetext.gd::GDScript::6437649192564576391::1791823157::0::1::::<>CanvasLayer<><>0<>0<><>::
+thetext.tscn::PackedScene::4258281675555815412::1791823157::0::1::::<><><>0<>0<><>::

@@ -46,6 +46,7 @@ func damge(_list:Array[Deck]):
 			if(_list[0].card_value_to_name()==_list[1].card_value_to_name()&&_list[0].card_value_to_name()==_list[2].card_value_to_name()):
 				dp=dp*4
 	health = health-dp
+	#if (line[0].card_suit == line[1].card_suit == line[2].card_suit)
 
 func check_dead()->bool:
 	if(health <= 0):

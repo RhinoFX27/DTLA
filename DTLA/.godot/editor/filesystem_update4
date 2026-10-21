@@ -1,6 +1,2 @@
-res://Card Stuff/Player Deck/Scripts/InputManager.gd
-res://Card Stuff/Player Deck/Scripts/CardManager.gd
-res://Card Stuff/Player Deck/Scripts/CardEffects/AddNumber.gd
-res://Card Stuff/CPU Deck/Scenes/rough_game_board.tscn
-res://Card Stuff/CPU Deck/Scenes/card_grid.tscn
-res://Card Stuff/CPU Deck/Scenes/grid_place.tscn
+res://Text Box Stuff/thetext.tscn
+res://emay/enamy.gd

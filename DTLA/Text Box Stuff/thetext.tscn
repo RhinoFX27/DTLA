@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b1w0jojk10yqm"]
 
+[ext_resource type="Script" uid="uid://cxype20m7nnfb" path="res://Text Box Stuff/thetext.gd" id="1_n7quk"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xh6vw"]
 bg_color = Color(0.00019873495, 6.923496e-08, 0.00207681, 1)
 border_width_left = 12
@@ -9,6 +11,7 @@ border_width_bottom = 12
 border_color = Color(0.5093098, 0.000498057, 0.5838128, 1)
 
 [node name="thetext" type="CanvasLayer" unique_id=1396218501]
+script = ExtResource("1_n7quk")
 
 [node name="theconcaner" type="MarginContainer" parent="." unique_id=1250675469]
 anchors_preset = -1
