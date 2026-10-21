@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var dude =$theconcaner/Panel/HBoxContainer2/name
 var text_tween:Tween
 var text_que=[]
+var list_dudes=[]
 enum State{
 	ready,
 	reading,
@@ -18,10 +19,10 @@ var current_state=State.ready
 func _ready() -> void:
 	print("starting state to: State.ready")
 	Hide_textbox()
-	Que_text("hello 2 ")
-	Que_text("hello 1 ")
-	Que_text("hello 3 ")
-	Que_text("hello 4 ")
+	input_text("hello 2 ","tom")
+	input_text("hello 1 ","tom")
+	input_text("hello 3 ","mich")
+	input_text("hello 4 ","vy")
 	pass # Replace with function body.
 
 func Hide_textbox():
@@ -54,7 +55,8 @@ func new_text():
 
 func show_textbox():
 	start.text="*"
-	dude.text="tom"
+	var next_dude=list_dudes.pop_front()
+	dude.text=next_dude
 	concander.show()
 
 func change_state(next_state):
@@ -83,8 +85,9 @@ func  _process(_delta: float) -> void:
 			if (Input.is_action_just_pressed("ui_accept")):
 				change_state(State.ready)
 				Hide_textbox()
-func Que_text(next_text):
+func input_text(next_text,dude_text):
 	text_que.push_back(next_text)
+	list_dudes.push_back(dude_text)
 
 
 
