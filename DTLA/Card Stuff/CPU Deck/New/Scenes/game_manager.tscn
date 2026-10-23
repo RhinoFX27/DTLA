@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://khqdkiqvai4"]
 
-[ext_resource type="Script" uid="uid://barpd5p632dnc" path="res://Card Stuff/CPU Deck/New/Scripts/game_manager.gd" id="1_ppfgk"]
+[ext_resource type="Script" uid="uid://58xbwv6xhvlo" path="res://Card Stuff/CPU Deck/New/Scripts/game_manager.gd" id="1_ppfgk"]
 [ext_resource type="PackedScene" uid="uid://rvxmuff0h46s" path="res://Card Stuff/CPU Deck/New/Scenes/cpu_deck.tscn" id="2_tp4qk"]
 [ext_resource type="PackedScene" uid="uid://bk7hs0d4f4h1g" path="res://Card Stuff/Player Deck/Scenes/card_slot.tscn" id="3_hv0bp"]
 [ext_resource type="PackedScene" uid="uid://gmjxp2uigtrd" path="res://Card Stuff/Player Deck/Scenes/deck.tscn" id="4_7im0h"]
 [ext_resource type="Script" uid="uid://par5tqnp814l" path="res://Card Stuff/Player Deck/Scripts/InputManager.gd" id="5_5sf7t"]
 [ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/PlayerHand.gd" id="6_twmhn"]
 [ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/CardManager.gd" id="7_jro45"]
-[ext_resource type="PackedScene" uid="uid://cbwylrh74r760" path="res://Card Stuff/CPU Deck/New/Scenes/effect_card_slot.tscn" id="8_5sf7t"]
 
 [node name="Main_v2" type="Node2D" unique_id=1840444863]
 script = ExtResource("1_ppfgk")
@@ -250,10 +249,6 @@ position = Vector2(96, 960)
 
 [node name="PlayerHand" type="Node2D" parent="Player Objects" unique_id=597607399]
 script = ExtResource("6_twmhn")
-
-[node name="EffectCardSlot" parent="Player Objects" unique_id=1381130399 instance=ExtResource("8_5sf7t")]
-position = Vector2(1024, 344)
-scale = Vector2(0.5, 0.5)
 
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]
 [connection signal="pressed" from="Buttons/Column2" to="." method="_on_column_2_pressed"]

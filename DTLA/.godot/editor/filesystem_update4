@@ -1,11 +1,15 @@
-<<<<<<< Updated upstream
-res://Text Box Stuff/thetext.tscn
-res://emay/enamy.gd
-=======
-res://Card Stuff/CPU Deck/New/Scenes/cpu_card.tscn
-res://Card Stuff/Player Deck/Scripts/CardDatabase.gd
-res://Card Stuff/CPU Deck/New/Scenes/cpu_deck.tscn
-res://Card Stuff/CPU Deck/New/Scenes/game_manager.tscn
-res://Card Stuff/CPU Deck/New/Scripts/cpu_deck.gd
 res://Card Stuff/CPU Deck/New/Scripts/game_manager.gd
->>>>>>> Stashed changes
+res://Card Stuff/CPU Deck/New/Scenes/game_manager.tscn
+res://Card Stuff/CPU Deck/New/Scenes/cpu_card.tscn
+res://Card Stuff/CPU Deck/New/Scripts/cpu_card.gd
+res://Card Stuff/Player Deck/Scripts/CardDatabase.gd
+res://Card Stuff/CPU Deck/New/Scripts/cpu_deck.gd
+res://Card Stuff/Player Deck/Scripts/InputManager.gd
+res://Card Stuff/Player Deck/Scripts/Deck.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/AddNumber.gd
+res://Card Stuff/Player Deck/Scripts/CardManager.gd
+res://Card Stuff/Player Deck/Scenes/card.tscn
+res://Card Stuff/Player Deck/Scripts/Card.gd
+res://Card Stuff/Player Deck/Scripts/CardSlot.gd
+res://Card Stuff/Player Deck/Scripts/PlayerHand.gd
+res://emay/enamy.gd
