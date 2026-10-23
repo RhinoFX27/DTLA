@@ -1,2 +1,11 @@
+<<<<<<< Updated upstream
 res://Text Box Stuff/thetext.tscn
 res://emay/enamy.gd
+=======
+res://Card Stuff/CPU Deck/New/Scenes/cpu_card.tscn
+res://Card Stuff/Player Deck/Scripts/CardDatabase.gd
+res://Card Stuff/CPU Deck/New/Scenes/cpu_deck.tscn
+res://Card Stuff/CPU Deck/New/Scenes/game_manager.tscn
+res://Card Stuff/CPU Deck/New/Scripts/cpu_deck.gd
+res://Card Stuff/CPU Deck/New/Scripts/game_manager.gd
+>>>>>>> Stashed changes
