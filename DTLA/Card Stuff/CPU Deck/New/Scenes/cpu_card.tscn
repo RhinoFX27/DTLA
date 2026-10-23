@@ -162,6 +162,7 @@ offset_right = 112.0
 offset_bottom = 160.0
 text = "Name Area"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=754031884]
 libraries/ = SubResource("AnimationLibrary_cmq3b")
