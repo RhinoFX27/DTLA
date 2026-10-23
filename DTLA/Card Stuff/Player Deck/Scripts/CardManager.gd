@@ -12,7 +12,7 @@ var player_hand_reference
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
-	player_hand_reference = $"../PlayerHand"
+	player_hand_reference = $"../Player Objects/PlayerHand"
 	$"../InputManager".connect("left_mouse_button_released", on_left_click_released)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,24 +22,20 @@ func _process(delta: float) -> void:
 		card_being_dragged.position = Vector2(clamp(mouse_pos.x, 0, screen_size.x), clamp(mouse_pos.y, 0, screen_size.y))
 
 func start_drag(card):
-	card.scale = Vector2(1, 1)
+	card.scale = Vector2(0.5, 0.5)
 	card_being_dragged = card
 
 func finish_drag():
-	card_being_dragged.scale = Vector2(1.05, 1.05)
+	card_being_dragged.scale = Vector2(0.55, 0.55)
 	var card_slot_found = raycast_check_for_card_slot()
-	if card_slot_found and not card_slot_found.card_in_slot:
+	if card_slot_found and  card_slot_found.card_in_slot:
 		# Card dropped in empty card slot
 		card_being_dragged.position = card_slot_found.position
 		card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
-		card_slot_found.card_in_slot = true
-		if card_being_dragged.ability_script.is_inside_tree():
-			print("in tree")
-		else:
-			print("not")
-		card_being_dragged.ability_script.trigger_ability()
-		
+		card_being_dragged.ability_script.trigger_ability(card_slot_found.card_in_slot_info)
 		player_hand_reference.remove_card_from_hand(card_being_dragged)
+		card_being_dragged.queue_free()
+		$"..".update_score()
 	else:
 		player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	card_being_dragged = null
@@ -68,10 +64,10 @@ func on_hovered_off_card(card):
 
 func highlight_card(card, hovered):
 	if hovered:
-		card.scale = Vector2(1.05, 1.05)
+		card.scale = Vector2(0.55, 0.55)
 		card.z_index = 2
 	else:
-		card.scale = Vector2(1, 1)
+		card.scale = Vector2(0.5, 0.5)
 		card.z_index = 1
 
 # Checks to see if card is clicked on.

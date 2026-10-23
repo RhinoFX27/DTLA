@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d14gxdbfwft3e"]
 
-[ext_resource type="Script" uid="uid://bwck62rmsw63d" path="res://Card Stuff/CPU Deck/New/Scripts/cpu_card.gd" id="1_f4bua"]
-[ext_resource type="Texture2D" uid="uid://1c5sqgjvusus" path="res://Card Stuff/Sprites/card_placeholder_dtla.png" id="2_562hs"]
+[ext_resource type="Script" uid="uid://dgyiu0d2k5bm1" path="res://Card Stuff/CPU Deck/New/Scripts/cpu_card.gd" id="1_f4bua"]
 [ext_resource type="Texture2D" uid="uid://c000x6xpddcn2" path="res://Card Stuff/Sprites/dtla_cardback.png" id="3_f4bua"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -146,11 +145,10 @@ script = ExtResource("1_f4bua")
 
 [node name="CardImage" type="Sprite2D" parent="." unique_id=709732044]
 z_index = -1
-texture = ExtResource("2_562hs")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1989800350]
-collision_layer = 129
-collision_mask = 129
+collision_layer = 8
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1086079419]
 position = Vector2(-1, 1)
@@ -158,13 +156,12 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Rank" type="RichTextLabel" parent="." unique_id=365972291]
 modulate = Color(0, 0, 0, 0)
-offset_left = -115.0
-offset_top = -154.0
-offset_right = 114.0
-offset_bottom = -126.0
+offset_left = -112.0
+offset_top = -160.0
+offset_right = 112.0
+offset_bottom = 160.0
 text = "Name Area"
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=754031884]
 libraries/ = SubResource("AnimationLibrary_cmq3b")

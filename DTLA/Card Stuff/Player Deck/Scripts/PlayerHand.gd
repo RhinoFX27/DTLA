@@ -1,6 +1,6 @@
 extends Node2D
 
-const CARD_WIDTH = 300
+const CARD_WIDTH = 150
 const HAND_Y_POSITION = 890
 const DEFAULT_CARD_MOVE_SPEED = 0.1
 
@@ -36,6 +36,7 @@ func animate_card_to_position(card, new_position, speed):
 
 func remove_card_from_hand(card):
 	if card in player_hand:
+		$"../PlayerDeck".player_discard.append(card)
 		player_hand.erase(card)
 		update_hand_position(DEFAULT_CARD_MOVE_SPEED)
 
