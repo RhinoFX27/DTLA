@@ -1,0 +1,9 @@
+[
+	{"name": "Cabrini", "side": "left", "line": "Alright look..."},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "I know these monsters are scary, but we can do this."},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "Together, at least. We only stand a chance together."},
+	{"name": "NPC", "side": "right", "line": "You make a convincing argument. I didn't want to leave... I was just scared."},
+	{"name": "Cabrini", "side": "left", "line": "I'm scared too."},
+	{"name": "NPC", "side": "right", "line": "Hah! The Mighty Cabrini is scared?"},
+	{"name": "NPC", "side": "right", "line": "You sure know how to put on a brave face. Lets do this then."}
+]

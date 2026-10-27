@@ -1,0 +1,8 @@
+[
+	{"name": "Cabrini", "side": "left", "mood": "sad", "line": "This place is insane."},
+	{"name": "Cabrini", "side": "left", "line": "Literally... There are tentacles everywhere"},
+	{"name": "NPC", "side": "right", "line": "I think we should get out of here!"},
+	{"name": "Cabrini", "side": "left", "line": "We need to help our neighbors first."},
+	{"name": "NPC", "side": "right", "line": "You're right..."},
+	{"name": "NPC", "side": "right", "line": "Good luck with that!"}
+]

@@ -6,21 +6,23 @@ extends CanvasLayer
 
 # Preload your character textures here
 var textures = {
-	"Cabrini": preload("res://Text Box Stuff/cabrini_testing_image.png"),
-	"NPC": preload("res://Text Box Stuff/npc1_testing_image.png")
+	"Cabrini": {
+		"neutral": preload("res://Text Box Stuff/cabrini_testing_image.png"),
+		"angry": preload("res://Text Box Stuff/cabrini_angry_testing_image.png")
+	},
+	
+	"NPC": {
+		"neutral": preload("res://Text Box Stuff/npc1_testing_image.png"),
+		"angry": preload("res://Text Box Stuff/npc1_angry_testing_image.png")
+	},
+	
+	"Monster": {
+		"neutral": preload("res://Text Box Stuff/monster_testing_image.png"),
+		"angry": preload("res://Text Box Stuff/monster_angry_testing_image.png")
+	}
 }
 
-# The dialogue timeline. 
-# 'side' determines which portrait slot ("left", "right", or "none" for inner thoughts)
-var dialogue_timeline: Array[Dictionary] = [
-	{"name": "Cabrini", "side": "left", "line": "This place is insane."},
-	{"name": "Cabrini", "side": "left", "line": "Literally... There are tentacles everywhere"},
-	{"name": "NPC", "side": "right", "line": "I think we should get out of here!"},
-	{"name": "Cabrini", "side": "left", "line": "We need to help our neighbors first."},
-	{"name": "NPC", "side": "right", "line": "You're right..."},
-	{"name": "NPC", "side": "right", "line": "Good luck with that!"}
-]
-
+var dialogue_timeline: Array = []
 var current_line_index: int = 0
 var portrait_tween: Tween
 
@@ -29,16 +31,31 @@ func _ready() -> void:
 	textbox_ui.text_line_completed.connect(_on_textbox_finished_line)
 	hide_dialogue_system()
 
-# Call this function from your main game (e.g., when touching an NPC or trigger box)
-func start_dialogue() -> void:
-	current_line_index = 0
-	print("PRESSED")
+
+func load_dialogue_from_file(file_path: String) -> void:
+	if not FileAccess.file_exists(file_path):
+		push_error("Dialogue file not found: " + file_path)
+		return
 	
-	# 1. Freeze the game world under this scene
+	var file = FileAccess.open(file_path, FileAccess.READ)
+	var json_string = file.get_as_text()
+	file.close()
+	
+	var parsed_data = JSON.parse_string(json_string)
+	if parsed_data is Array:
+		dialogue_timeline = parsed_data
+	else:
+		push_error("Failed to parse JSON file array. Check the format")
+
+# Call this function from your main game (e.g., when touching an NPC or trigger box)
+func start_dialogue(file_path: String) -> void:
+	load_dialogue_from_file(file_path)
+	
+	current_line_index = 0
 	get_tree().paused = true
 	
 	# 2. Reset and display portraits
-	left_portrait.modulate = Color(1, 1, 1, 0) # Start hidden/invisible
+	left_portrait.modulate = Color(1, 1, 1, 0) 
 	right_portrait.modulate = Color(1, 1, 1, 0)
 	left_portrait.show()
 	right_portrait.show()
@@ -54,12 +71,23 @@ func advance_dialogue() -> void:
 		# Update UI text
 		textbox_ui.Que_text(current_data["name"], current_data["line"])
 		
+		# get mood value, falls back to "neutral"
+		var speaker_mood = current_data.get("mood", "neutral")
+		
 		# Animate the portraits based on who is speaking
-		update_portraits(current_data["name"], current_data["side"])
+		update_portraits(current_data["name"], current_data["side"], speaker_mood)
 	else:
 		end_dialogue()
 
-func update_portraits(speaker_name: String, active_side: String) -> void:
+# Helper function to get matching expression if it exists, fallsback to neutral
+func get_expression_texture(char_name: String, mood_type: String) -> Texture2D:
+	if textures.has(char_name) and textures[char_name].has(mood_type):
+		return textures[char_name][mood_type]
+	elif textures.has(char_name) and textures[char_name].has("neutral"):
+		return textures[char_name]["neutral"] # Fallback expression
+	return null
+
+func update_portraits(speaker_name: String, active_side: String, speaker_mood: String) -> void:
 	# Clean up any lingering animations from the previous line
 	if portrait_tween and portrait_tween.is_valid():
 		portrait_tween.kill()
@@ -67,9 +95,11 @@ func update_portraits(speaker_name: String, active_side: String) -> void:
 	# Create a parallel tween to animate focus changes simultaneously
 	portrait_tween = create_tween().set_parallel(true)
 	
+	
+	
 	# Setup Left Portrait configuration
 	if active_side == "left":
-		left_portrait.texture = textures[speaker_name]
+		left_portrait.texture = get_expression_texture(speaker_name, speaker_mood)
 		# Active speaker: Full opacity (1.0), slightly scaled up
 		portrait_tween.tween_property(left_portrait, "modulate", Color(1, 1, 1, 1), 0.2)
 		portrait_tween.tween_property(left_portrait, "scale", Vector2(1.1, 1.1), 0.2)
@@ -83,7 +113,7 @@ func update_portraits(speaker_name: String, active_side: String) -> void:
 
 	# Setup Right Portrait configuration
 	if active_side == "right":
-		right_portrait.texture = textures[speaker_name]
+		right_portrait.texture = get_expression_texture(speaker_name, speaker_mood)
 		# Active speaker: Full opacity (1.0), slightly scaled up
 		portrait_tween.tween_property(right_portrait, "modulate", Color(1, 1, 1, 1), 0.2)
 		portrait_tween.tween_property(right_portrait, "scale", Vector2(1.1, 1.1), 0.2)
