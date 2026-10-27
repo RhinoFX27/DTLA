@@ -99,6 +99,8 @@ func Que_text(speaker_name: String, next_text: String):
 	if current_state == State.inactive:
 		change_state(State.ready)
 
+func set_inactive():
+	change_state(State.inactive)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

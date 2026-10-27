@@ -158,4 +158,5 @@ func hide_dialogue_system() -> void:
 	right_portrait.hide()
 	left_portrait.texture = null
 	right_portrait.texture = null
+	textbox_ui.set_inactive()
 	textbox_ui.Hide_textbox()
