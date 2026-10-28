@@ -2,7 +2,7 @@ extends Node
 
 @export_file("*.tscn") var menu_scene_path: String = "res://main_menu/Main_Menu.tscn"
 
-@onready var fight_scene = $Main_v2
+@onready var fight_scene = $Card
 @onready var dialogue_player = $DialoguePlayer
 
 var playing_dialogue: bool = false

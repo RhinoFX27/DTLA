@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://djrp3okpg63g6"]
-
-[ext_resource type="Script" uid="uid://brm1w51asfyac" path="res://Card Stuff/CPU Deck/Scripts/deck_cpu.gd" id="1_nxs2u"]
-
-[node name="Deck" type="Node2D" unique_id=618299972]
-script = ExtResource("1_nxs2u")
-
-[node name="CardPileLocation" type="Node2D" parent="." unique_id=1490633935]
-position = Vector2(80, 80)

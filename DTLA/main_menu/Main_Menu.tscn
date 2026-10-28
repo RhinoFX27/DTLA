@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6ph3ivcjiii2"]
 
-[ext_resource type="Script" uid="uid://cpnn8xgfqetj2" path="res://main_menu/main_menu.gd" id="1_0xv22"]
+[ext_resource type="Script" uid="uid://b6366w8rn8vhc" path="res://main_menu/main_menu.gd" id="1_0xv22"]
 [ext_resource type="Texture2D" uid="uid://b75wakkg0rlqb" path="res://main_menu/main screen.png" id="1_u26l4"]
 [ext_resource type="Texture2D" uid="uid://cbqqlls76gmuo" path="res://main_menu/tentacle.png" id="2_xqx3j"]
 [ext_resource type="Script" uid="uid://sordui4b82b" path="res://main_menu/tentacle.gd" id="3_cyst1"]
@@ -122,3 +122,5 @@ animation_time = 5.0
 
 [node name="VignetteSprite" type="Sprite2D" parent="Vignette" unique_id=1273770727]
 texture = ExtResource("13_0xv22")
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

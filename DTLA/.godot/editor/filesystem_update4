@@ -1,1 +1,7 @@
-res://Card Stuff/CPU Deck/New/Scenes/cpu_card.tscn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Card Stuff/Player Deck/Scripts/CardEffects/AddNumber.gd
+res://Card Stuff/Player Deck/Scripts/CardDatabase.gd
+res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn
+res://Map Stuff/test_layout_1.tscn
+res://main_menu/main_menu.gd
+res://main_menu/Main_Menu.tscn

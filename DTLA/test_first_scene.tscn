@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cm788tao2ndbh" path="res://test_first_scene.gd" id="1_1ryln"]
 [ext_resource type="PackedScene" uid="uid://dgt738r2xvt1w" path="res://Text Box Stuff/dialogue_player.tscn" id="1_tc88v"]
-[ext_resource type="PackedScene" uid="uid://khqdkiqvai4" path="res://Card Stuff/CPU Deck/New/Scenes/game_manager.tscn" id="2_0d8f3"]
+[ext_resource type="PackedScene" uid="uid://khqdkiqvai4" path="res://Card Stuff/CPU Deck/Scenes/game_manager.tscn" id="2_0d8f3"]
 
 [node name="TestFirstScene" type="Node2D" unique_id=1471795023]
 script = ExtResource("1_1ryln")
@@ -10,4 +10,4 @@ menu_scene_path = "uid://b6ph3ivcjiii2"
 
 [node name="DialoguePlayer" parent="." unique_id=430048304 instance=ExtResource("1_tc88v")]
 
-[node name="Main_v2" parent="." unique_id=1840444863 instance=ExtResource("2_0d8f3")]
+[node name="Card" parent="." unique_id=1330402057 instance=ExtResource("2_0d8f3")]

@@ -1,16 +1,15 @@
 extends Node
 
-
 func trigger_ability(card):
-	if card.get_node("Rank").text == "King":
+	if card.get_node("Rank").text == "K":
 		card.get_node("Rank").text = "A"
 		card.card_value = 1
-	elif card.get_node("Rank").text == "Queen":
-		card.get_node("Rank").text = "King"
-	elif card.get_node("Rank").text == "Jack":
-		card.get_node("Rank").text = "Queen"
+	elif card.get_node("Rank").text == "Q":
+		card.get_node("Rank").text = "K"
+	elif card.get_node("Rank").text == "J":
+		card.get_node("Rank").text = "Q"
 	elif card.get_node("Rank").text == "10":
-		card.get_node("Rank").text = "Jack"
+		card.get_node("Rank").text = "J"
 	else:
 		card.card_value += 1
 		card.get_node("Rank").text = str(card.card_value)
