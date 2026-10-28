@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://par5tqnp814l" path="res://Card Stuff/Player Deck/Scripts/InputManager.gd" id="5_5sf7t"]
 [ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/PlayerHand.gd" id="6_twmhn"]
 [ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/CardManager.gd" id="7_jro45"]
+[ext_resource type="Script" uid="uid://c6tni7p5admav" path="res://keycha/Scripts/charm_holder.gd" id="8_xacpi"]
+[ext_resource type="Texture2D" uid="uid://br717400hnrva" path="res://Card Stuff/Sprites/CardSlot.png" id="9_o2qco"]
 
 [node name="Main_v2" type="Node2D" unique_id=1840444863]
 script = ExtResource("1_ppfgk")
@@ -249,6 +251,17 @@ position = Vector2(96, 960)
 
 [node name="PlayerHand" type="Node2D" parent="Player Objects" unique_id=597607399]
 script = ExtResource("6_twmhn")
+
+[node name="CharmHolder" type="Node2D" parent="Player Objects" unique_id=1633368897]
+position = Vector2(1760, 296)
+script = ExtResource("8_xacpi")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player Objects/CharmHolder" unique_id=1060673740]
+position = Vector2(0, -1.5258789e-05)
+scale = Vector2(1, 1.3257142)
+texture = ExtResource("9_o2qco")
+
+[node name="CharmManager" type="Node" parent="." unique_id=974256590]
 
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]
 [connection signal="pressed" from="Buttons/Column2" to="." method="_on_column_2_pressed"]

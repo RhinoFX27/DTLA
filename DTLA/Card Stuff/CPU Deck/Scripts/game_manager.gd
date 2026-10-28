@@ -134,20 +134,19 @@ func calculate_line_score(line):
 func score_blackjacks():
 	var lines_to_clear = []
 	var damage_delt = 0
-	var blackjacks_scored = 0
+	var blackjacks_scored = []
 	
 	for line in line_array:
 		if calculate_line_score(line) == 21:
 			lines_to_clear.append(line)
-			blackjacks_scored += 1
+			blackjacks_scored.append(line)
 		elif calculate_line_score(line) > 21:
 			damage_delt += BUST_DAMAGE
 			lines_to_clear.append(line)
 	deal_damage_to_player(damage_delt)
 	
-	while blackjacks_scored > 0:
-		deal_damage_to_enemy(DAMAGE_FOR_BLACKJACK)
-		blackjacks_scored -= 1
+	for line in blackjacks_scored:
+		deal_damage_to_enemy(DAMAGE_FOR_BLACKJACK, line)
 	
 	for line in lines_to_clear:
 		for point in line:
@@ -172,7 +171,10 @@ func heal_player(health_gained):
 func update_sanity():
 	$"Text Boxes/SanityCount".text = "Sanity: " + str(sanity)
 
-func deal_damage_to_enemy(damage):
+func deal_damage_to_enemy(damage, line_scored):
+	for charm in $"Player Objects/CharmHolder".charms_instantiated:
+		if charm.modifies_damage:
+			damage += charm.ability_script.trigger_ability(line_scored)
 	enemy_health -= damage
 	update_enemy_health()
 
