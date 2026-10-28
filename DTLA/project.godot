@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DTLA"
-run/main_scene="uid://dmcyyiftwmncg"
+run/main_scene="uid://b6ph3ivcjiii2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

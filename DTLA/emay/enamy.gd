@@ -1,13 +1,13 @@
 class_name enamy
 extends Node
-const Deck := preload("res://Card Stuff/CPU Deck/Scripts/deck_card.gd")
-const charm := preload("res://keycha/battlecharms.gd")
+const Deck := preload("res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd")
+
 const resstance := preload("res://emay/resstance.gd")
 const weakness := preload("res://emay/weakness.gd")
 var weak: weakness=weakness.new()
 var rest: resstance=resstance.new()
 var health:int 
-var battle : charm =charm.new() 
+ 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,12 +27,12 @@ func damge(_list:Array[Deck]):
 	while(i<_list.size()):
 		if(weak.check_weak(_list[i])):
 			dp = dp + (avgdp*2)
-		else:if(battle.check_buff(_list[i])):
-			dp=dp+battle.appy_buff(dp)
+		#else:if(battle.check_buff(_list[i])):
+		#	dp=dp+battle.appy_buff(dp)
 		else :if(rest.check_rest(_list[i])):
 			dp=dp+(avgdp/2) 
-		else:if(battle.check_debuff(_list[i])):
-			dp=dp+battle.appy_debuff(dp)
+		#else:if(battle.check_debuff(_list[i])):
+		#	dp=dp+battle.appy_debuff(dp)
 		else:
 			dp=dp+avgdp
 		i=i+1
@@ -53,6 +53,20 @@ func check_dead()->bool:
 		return  true
 	else: 
 		return false
+	
+func lost_head(_list:Array[Deck])->int:
+	var i :int
+	var avgdp:int
+	var dp :int
+	i=0
+	avgdp=10
+	dp=0
+	while(i<_list.size()):
+		if(weak.check_weak(_list[i])):
+			dp = dp + (avgdp/2)
+		else :if(rest.check_rest(_list[i])):
+			dp=dp+(avgdp*2) 
+	return dp
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

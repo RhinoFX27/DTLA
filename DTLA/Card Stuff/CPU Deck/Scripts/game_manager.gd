@@ -1,0 +1,247 @@
+extends Node
+
+const DEFAULT_CARD_MOVE_SPEED = 0.1
+const BUST_DAMAGE = 10
+const DAMAGE_FOR_BLACKJACK = 10
+
+var deck_database_reference = "res://Card Stuff/Player Deck/Scripts/CardDatabase.gd"
+var grid_array = []
+var sanity = 100
+var enemy_health = 50
+var column_one
+var column_two
+var column_three
+var row_one
+var row_two
+var row_three
+var line_array
+var is_targeting = false
+var cpu_deck_reference
+
+func _ready() -> void:
+	deck_database_reference = preload("res://Card Stuff/Player Deck/Scripts/CardDatabase.gd")
+	
+	grid_array = [$"CPU Objects/CardSlot0", $"CPU Objects/CardSlot1", $"CPU Objects/CardSlot2", $"CPU Objects/CardSlot3", $"CPU Objects/CardSlot4", $"CPU Objects/CardSlot5", $"CPU Objects/CardSlot6", $"CPU Objects/CardSlot7", $"CPU Objects/CardSlot8"]
+	$"Text Boxes/Column1Score".text = "0"
+	$"Text Boxes/Column2Score".text = "0"
+	$"Text Boxes/Column3Score".text = "0"
+	$"Text Boxes/Row1Score".text = "0"
+	$"Text Boxes/Row2Score".text = "0"
+	$"Text Boxes/Row3Score".text = "0"
+	$"Text Boxes/SanityCount".text = "Sanity: " + str(sanity)
+	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
+	
+	column_one = [grid_array[0], grid_array[3], grid_array[6]]
+	column_two = [grid_array[1], grid_array[4], grid_array[7]]
+	column_three = [grid_array[2], grid_array[5], grid_array[8]]
+	row_one = [grid_array[0], grid_array[1], grid_array[2]]
+	row_two = [grid_array[3], grid_array[4], grid_array[5]]
+	row_three = [grid_array[6], grid_array[7], grid_array[8]]
+	line_array = [column_one, column_two, column_three, row_one, row_two, row_three]
+	
+	cpu_deck_reference = $"CPU Objects/CPUDeck"
+
+func add_card_to_slot(card, position, new_card):
+	cpu_deck_reference.cards_in_grid.append(card)
+	cpu_deck_reference.cpu_deck[0].erase(card)
+	position.card_in_slot = true
+	position.card_in_slot_info = card
+	animate_card_to_position(card, position.position, DEFAULT_CARD_MOVE_SPEED)
+	if new_card:
+		card.get_node("AnimationPlayer").play("card_flip")
+	update_score()
+
+func add_card_to_column(card, column):
+	if column[0].card_in_slot == true:
+		move_column_down(column, true)
+	column[0].slot_value = card.card_value
+	add_card_to_slot(card, column[0], true)
+
+func add_card_to_row(card, row):
+	if row[0].card_in_slot == true:
+		move_row_over(row, true)
+	row[0].slot_value = card.card_value
+	add_card_to_slot(card, row[0], true)
+
+func move_column_down(column, card_played):
+	if column[2].card_in_slot and (column[1].card_in_slot or not card_played):
+		column[2].card_in_slot_info.queue_free()
+		cpu_deck_reference.cpu_discard.append(column[2].card_in_slot_info)
+		column[2].card_in_slot_info = null
+		column[2].card_in_slot = false
+		if card_played:
+			deal_damage_to_player(1)
+	
+	if column[1].card_in_slot:
+		add_card_to_slot(column[1].card_in_slot_info, column[2], false)
+		column[1].card_in_slot_info = null
+		column[1].card_in_slot = false
+	
+	if column[0].card_in_slot:
+		add_card_to_slot(column[0].card_in_slot_info, column[1], false)
+		column[0].card_in_slot_info = null
+		column[0].card_in_slot = false
+	update_score()
+
+func move_row_over(row, card_played):
+	if row[2].card_in_slot and (row[1].card_in_slot or not card_played):
+		row[2].card_in_slot_info.queue_free()
+		cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info)
+		row[2].card_in_slot_info = null
+		row[2].card_in_slot = false
+		if card_played:
+			deal_damage_to_player(1)
+	
+	if row[1].card_in_slot:
+		add_card_to_slot(row[1].card_in_slot_info, row[2], false)
+		row[1].card_in_slot_info = null
+		row[1].card_in_slot = false
+	
+	if row[0].card_in_slot:
+		add_card_to_slot(row[0].card_in_slot_info, row[1], false)
+		row[0].card_in_slot_info = null
+		row[0].card_in_slot = false
+	update_score()
+
+func animate_card_to_position(card, new_position, speed):
+	var tween = get_tree().create_tween()
+	tween.tween_property(card, "position", new_position, speed)
+
+func update_score():
+	$"Text Boxes/Column1Score".text = str(calculate_line_score(line_array[0]))
+	$"Text Boxes/Column2Score".text = str(calculate_line_score(line_array[1]))
+	$"Text Boxes/Column3Score".text = str(calculate_line_score(line_array[2]))
+	$"Text Boxes/Row1Score".text = str(calculate_line_score(line_array[3]))
+	$"Text Boxes/Row2Score".text = str(calculate_line_score(line_array[4]))
+	$"Text Boxes/Row3Score".text = str(calculate_line_score(line_array[5]))
+
+func calculate_line_score(line):
+	var ace_count = 0
+	var score = 0
+	for point in line:
+		if not point.card_in_slot:
+			continue
+		if point.card_in_slot_info.card_value == 1:
+			score += point.card_in_slot_info.card_value + 10
+			ace_count += 1
+		else:
+			score += point.card_in_slot_info.card_value
+			
+	while score > 21 and ace_count > 0:
+		score -= 10
+	return score
+
+func score_blackjacks():
+	var lines_to_clear = []
+	var damage_delt = 0
+	var blackjacks_scored = 0
+	
+	for line in line_array:
+		if calculate_line_score(line) == 21:
+			lines_to_clear.append(line)
+			blackjacks_scored += 1
+		elif calculate_line_score(line) > 21:
+			damage_delt += BUST_DAMAGE
+			lines_to_clear.append(line)
+	deal_damage_to_player(damage_delt)
+	
+	while blackjacks_scored > 0:
+		deal_damage_to_enemy(DAMAGE_FOR_BLACKJACK)
+		blackjacks_scored -= 1
+	
+	for line in lines_to_clear:
+		for point in line:
+			if not point.card_in_slot:
+				continue
+			cpu_deck_reference.cpu_discard.append(point.card_in_slot_info)
+			cpu_deck_reference.cards_in_grid.erase(point.card_in_slot_info)
+			point.card_in_slot = false
+			point.card_in_slot_info.queue_free()
+			point.card_in_slot_info = null
+			point.slot_value = 0
+	update_score()
+
+func deal_damage_to_player(damage):
+	sanity -= damage
+	update_sanity()
+
+func heal_player(health_gained):
+	sanity += health_gained
+	update_sanity()
+
+func update_sanity():
+	$"Text Boxes/SanityCount".text = "Sanity: " + str(sanity)
+
+func deal_damage_to_enemy(damage):
+	enemy_health -= damage
+	update_enemy_health()
+
+func update_enemy_health():
+	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
+
+func change_card_suit(card, new_suit):
+	card.get_node("CardImage").texture = load(deck_database_reference.CPUCARDS["Sprites"][deck_database_reference.CPUCARDS["Suits"].find(new_suit)])
+	card.card_suit = new_suit
+
+func _on_column_1_pressed() -> void:
+	add_card_to_column(cpu_deck_reference.draw_card(), [grid_array[0], grid_array[3], grid_array[6]])
+
+func _on_column_2_pressed() -> void:
+	add_card_to_column(cpu_deck_reference.draw_card(), [grid_array[1], grid_array[4], grid_array[7]])
+
+func _on_column_3_pressed() -> void:
+	add_card_to_column(cpu_deck_reference.draw_card(), [grid_array[2], grid_array[5], grid_array[8]])
+
+func _on_row_1_pressed() -> void:
+	add_card_to_row(cpu_deck_reference.draw_card(), [grid_array[0], grid_array[1], grid_array[2]])
+
+func _on_row_2_pressed() -> void:
+	add_card_to_row(cpu_deck_reference.draw_card(), [grid_array[3], grid_array[4], grid_array[5]])
+
+func _on_row_3_pressed() -> void:
+	add_card_to_row(cpu_deck_reference.draw_card(), [grid_array[6], grid_array[7], grid_array[8]])
+
+func _on_pass_turn_pressed() -> void:
+	score_blackjacks()
+
+func _on_move_row_1_over_pressed() -> void:
+	move_row_over(row_one, false)
+
+func _on_move_row_2_over_pressed() -> void:
+	move_row_over(row_two, false)
+
+func _on_move_row_3_over_pressed() -> void:
+	move_row_over(row_three, false)
+
+func _on_move_column_1_over_pressed() -> void:
+	move_column_down(column_one, false)
+
+func _on_move_column_2_over_pressed() -> void:
+	move_column_down(column_two, false)
+
+func _on_move_column_3_over_pressed() -> void:
+	move_column_down(column_three, false)
+
+func _on_hearts_to_diamonds_pressed() -> void:
+	for point in grid_array:
+		if point.card_in_slot:
+			if point.card_in_slot_info.card_suit == "Heart":
+				change_card_suit(point.card_in_slot_info, "Diamond")
+
+func _on_diamonds_to_clubs_pressed() -> void:
+	for point in grid_array:
+		if point.card_in_slot:
+			if point.card_in_slot_info.card_suit == "Diamond":
+				change_card_suit(point.card_in_slot_info, "Club")
+
+func _on_clubs_to_spades_pressed() -> void:
+	for point in grid_array:
+		if point.card_in_slot:
+			if point.card_in_slot_info.card_suit == "Club":
+				change_card_suit(point.card_in_slot_info, "Spade")
+
+func _on_spades_to_hearts_pressed() -> void:
+	for point in grid_array:
+		if point.card_in_slot:
+			if point.card_in_slot_info.card_suit == "Spade":
+				change_card_suit(point.card_in_slot_info, "Heart")

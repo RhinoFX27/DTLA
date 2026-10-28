@@ -1,6 +1,6 @@
 class_name resstance
 extends Node
-const Deck := preload("res://Card Stuff/CPU Deck/Scripts/deck_card.gd")
+const Deck := preload("res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd")
 var cards:Array[Deck]=[]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
