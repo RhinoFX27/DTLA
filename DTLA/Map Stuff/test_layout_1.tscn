@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://f4jyfbwkcw47"]
+
+[ext_resource type="Texture2D" uid="uid://bbmvn0hxse4ru" path="res://Map Stuff/Assets/TestLevel1BG.png" id="1_uxeto"]
+[ext_resource type="Script" uid="uid://cyxmm02nfm54g" path="res://Map Stuff/map_room.gd" id="2_ew8a8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2y1n"]
+size = Vector2(166, 157)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbf4i"]
+size = Vector2(166, 157.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0n6w7"]
+size = Vector2(97, 165)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0t38l"]
+size = Vector2(20, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kga1"]
+size = Vector2(160, 197)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_luhcl"]
+size = Vector2(109, 99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ihvu"]
+size = Vector2(71, 99)
+
+[node name="TestLayout1" type="Node2D" unique_id=1116532401]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1558305882]
+position = Vector2(0, 18)
+
+[node name="FloorPlan" type="Sprite2D" parent="." unique_id=148966184]
+texture = ExtResource("1_uxeto")
+
+[node name="Bedroom2" type="Area2D" parent="FloorPlan" unique_id=2093703810]
+position = Vector2(-138, -75)
+script = ExtResource("2_ew8a8")
+snag_outer = Vector2(-38, -31)
+snag_inner = Vector2(-150, -31)
+room_name = "Bedroom 2"
+room_type = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/Bedroom2" unique_id=1517776487]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_l2y1n")
+
+[node name="Icon" type="Sprite2D" parent="FloorPlan/Bedroom2" unique_id=880292427]
+
+[node name="Bedroom3" type="Area2D" parent="FloorPlan" unique_id=1572870415]
+position = Vector2(-133, 73)
+script = ExtResource("2_ew8a8")
+snag_outer = Vector2(-38, 23)
+snag_inner = Vector2(-154, 23)
+room_name = "Bedroom 3"
+room_type = null
+metadata/_custom_type_script = "uid://cyxmm02nfm54g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/Bedroom3" unique_id=1953849212]
+position = Vector2(-6, 6.25)
+shape = SubResource("RectangleShape2D_sbf4i")
+
+[node name="Icon" type="Sprite2D" parent="FloorPlan/Bedroom3" unique_id=317965065]
+
+[node name="Bathroom" type="Area2D" parent="FloorPlan" unique_id=1788486802]
+position = Vector2(0, -132)
+script = ExtResource("2_ew8a8")
+snag_outer = Vector2(14, -26)
+snag_inner = Vector2(14, -98)
+room_name = "Bathroom"
+room_type = null
+metadata/_custom_type_script = "uid://cyxmm02nfm54g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/Bathroom" unique_id=1222060053]
+position = Vector2(-6.5, 5.5)
+shape = SubResource("RectangleShape2D_0n6w7")
+
+[node name="Icon" type="Sprite2D" parent="FloorPlan/Bathroom" unique_id=1730785744]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FloorPlan/Bathroom" unique_id=2099628291]
+position = Vector2(53, -44)
+shape = SubResource("RectangleShape2D_0t38l")
+
+[node name="Master" type="Area2D" parent="FloorPlan" unique_id=2035438818]
+position = Vector2(141, 43)
+script = ExtResource("2_ew8a8")
+snag_outer = Vector2(34, -22)
+snag_inner = Vector2(147, -22)
+room_name = "Master"
+room_type = 4
+metadata/_custom_type_script = "uid://cyxmm02nfm54g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/Master" unique_id=458209758]
+position = Vector2(1, 13)
+shape = SubResource("RectangleShape2D_1kga1")
+
+[node name="Icon" type="Sprite2D" parent="FloorPlan/Master" unique_id=1681652644]
+position = Vector2(1, 5.5)
+
+[node name="MasterBath" type="Area2D" parent="FloorPlan" unique_id=1661590114]
+position = Vector2(97, -97)
+script = ExtResource("2_ew8a8")
+snag_outer = Vector2(126, -22)
+snag_inner = Vector2(126, -93)
+room_name = "MasterBath"
+room_type = null
+metadata/_custom_type_script = "uid://cyxmm02nfm54g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/MasterBath" unique_id=1890709272]
+position = Vector2(-1.5, 2.5)
+shape = SubResource("RectangleShape2D_luhcl")
+
+[node name="Icon" type="Sprite2D" parent="FloorPlan/MasterBath" unique_id=1699597557]
+position = Vector2(0, 3)
+
+[node name="Walk-in" type="Area2D" parent="FloorPlan" unique_id=794075002]
+position = Vector2(184, -100)
+script = ExtResource("2_ew8a8")
+snag_outer = Vector2(187, -23)
+snag_inner = Vector2(187, -93)
+room_name = "Walk-in"
+room_type = null
+metadata/_custom_type_script = "uid://cyxmm02nfm54g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/Walk-in" unique_id=1069663660]
+position = Vector2(2.5, 5.5)
+shape = SubResource("RectangleShape2D_6ihvu")
+
+[node name="Icon" type="Sprite2D" parent="FloorPlan/Walk-in" unique_id=1396979200]
+position = Vector2(0, 5)
