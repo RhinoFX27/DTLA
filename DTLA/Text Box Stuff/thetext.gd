@@ -7,21 +7,21 @@ extends CanvasLayer
 @onready var dude =$theconcaner/Panel/HBoxContainer2/name
 var text_tween:Tween
 var text_que=[]
+var current_speaker: String = ""
 enum State{
 	ready,
 	reading,
-	finshed
+	finshed,
+	inactive
 }
-var current_state=State.ready
+var current_state=State.inactive
+
+signal all_text_completed
+signal text_line_completed
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("starting state to: State.ready")
 	Hide_textbox()
-	Que_text("hello 2 ")
-	Que_text("hello 1 ")
-	Que_text("hello 3 ")
-	Que_text("hello 4 ")
 	pass # Replace with function body.
 
 func Hide_textbox():
@@ -53,8 +53,9 @@ func new_text():
 
 
 func show_textbox():
+	#set_process(true)
 	start.text="*"
-	dude.text="tom"
+	dude.text= current_speaker
 	concander.show()
 
 func change_state(next_state):
@@ -66,26 +67,40 @@ func change_state(next_state):
 			print("Chaning state to: State.reading")
 		State.finshed:
 			print("Chaning state to: State.finshed")
+		State.inactive:
+			print("Changing state to: State.inactive")
 
 func  _process(_delta: float) -> void:
 	match current_state:
 		State.ready:
 			if !(text_que.is_empty()):
 				new_text()
+			else:
+				text_line_completed.emit()
 			
 		State.reading:
 			if (Input.is_action_just_pressed("ui_accept")):
 				middle.visible_characters=-1
 				end.visible_characters=-1
-				text_tween.kill()
+				if text_tween and text_tween.is_valid():
+					text_tween.kill()
 				change_state(State.finshed)
 		State.finshed:
 			if (Input.is_action_just_pressed("ui_accept")):
 				change_state(State.ready)
-				Hide_textbox()
-func Que_text(next_text):
-	text_que.push_back(next_text)
+		State.inactive:
+			Hide_textbox()
+			all_text_completed.emit()
+			#set_process(false)
 
+func Que_text(speaker_name: String, next_text: String):
+	current_speaker = speaker_name
+	text_que.push_back(next_text)
+	if current_state == State.inactive:
+		change_state(State.ready)
+
+func set_inactive():
+	change_state(State.inactive)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

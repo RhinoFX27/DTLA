@@ -1,0 +1,6 @@
+[
+	{"name": "Cabrini", "side": "left", "line": "How do you like that?"},
+	{"name": "Monster", "side": "right", "mood": "angry", "line": "WHAT STRANGE MAGIC ARE YOU USING???"},
+	{"name": "Monster", "side": "right", "mood": "neutral", "line": "NO MATTER, YOU DID NOT DEFEAT ME."},
+	{"name": "Cabrini", "side": "left", "mood" : "angry", "line": "Well there's more where that came from"},
+]
