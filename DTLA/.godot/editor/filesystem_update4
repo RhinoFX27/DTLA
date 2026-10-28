@@ -1,7 +1,11 @@
+res://keycha/Scripts/charm_database.gd
+res://Card Stuff/CPU Deck/Scenes/charm_holder.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://keycha/Scripts/odds_beat_evens.gd
+res://keycha/Charm.tscn
+res://Card Stuff/Player Deck/Scripts/Card.gd
+res://keycha/charm.gd
+res://keycha/Scenes/Charm.tscn
+res://keycha/Scripts/charm.gd
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
-res://Card Stuff/Player Deck/Scripts/CardEffects/AddNumber.gd
-res://Card Stuff/Player Deck/Scripts/CardDatabase.gd
-res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn
-res://Map Stuff/test_layout_1.tscn
-res://main_menu/main_menu.gd
-res://main_menu/Main_Menu.tscn
+res://keycha/Scripts/charm_holder.gd

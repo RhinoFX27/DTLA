@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://chvngpio05xgh"]
+
+[ext_resource type="Script" uid="uid://boktg63l70ica" path="res://keycha/Scripts/charm.gd" id="1_yju8b"]
+[ext_resource type="Texture2D" uid="uid://c6q6ycynxjoe8" path="res://Card Stuff/Sprites/dtla_charm_placeholder.png" id="2_6mem5"]
+
+[node name="Charm" type="Node2D" unique_id=737117454]
+script = ExtResource("1_yju8b")
+
+[node name="CharmSprite" type="Sprite2D" parent="." unique_id=733666661]
+texture = ExtResource("2_6mem5")
