@@ -7,19 +7,19 @@ extends CanvasLayer
 # Preload your character textures here
 var textures = {
 	"Cabrini": {
-		"neutral": preload("res://Text Box Stuff/cabrini_testing_image.png"),
-		"angry": preload("res://Text Box Stuff/cabrini_angry_testing_image.png")
+		"neutral": preload("res://Text Box Stuff/DialogueSprites/cabrini_testing_image.png"),
+		"angry": preload("res://Text Box Stuff/DialogueSprites/cabrini_angry_testing_image.png")
 	},
 	
 	"NPC": {
-		"neutral": preload("res://Text Box Stuff/npc1_testing_image.png"),
-		"angry": preload("res://Text Box Stuff/npc1_angry_testing_image.png"),
-		"insane": preload("res://Text Box Stuff/npc1_insane_testing_image.png")
+		"neutral": preload("res://Text Box Stuff/DialogueSprites/npc1_testing_image.png"),
+		"angry": preload("res://Text Box Stuff/DialogueSprites/npc1_angry_testing_image.png"),
+		"insane": preload("res://Text Box Stuff/DialogueSprites/npc1_insane_testing_image.png")
 	},
 	
 	"Monster": {
-		"neutral": preload("res://Text Box Stuff/monster_testing_image.png"),
-		"angry": preload("res://Text Box Stuff/monster_angry_testing_image.png")
+		"neutral": preload("res://Text Box Stuff/DialogueSprites/monster_armadillo_neutral.png"),
+		"angry": preload("res://Text Box Stuff/DialogueSprites/monster_armadillo_angry.png")
 	}
 }
 

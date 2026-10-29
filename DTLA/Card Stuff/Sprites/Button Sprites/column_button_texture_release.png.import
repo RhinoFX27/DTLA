@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bngmmalsxc0bx"
-path="res://.godot/imported/npc1_angry_testing_image.png-22eea109be104dedd9077a50e4e0bedd.ctex"
+uid="uid://csa3ufdjcc2ff"
+path="res://.godot/imported/column_button_texture_release.png-bc38ad6f8782fcc7ec93f45f76f17710.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Text Box Stuff/npc1_angry_testing_image.png"
-dest_files=["res://.godot/imported/npc1_angry_testing_image.png-22eea109be104dedd9077a50e4e0bedd.ctex"]
+source_file="res://Card Stuff/Sprites/Button Sprites/column_button_texture_release.png"
+dest_files=["res://.godot/imported/column_button_texture_release.png-bc38ad6f8782fcc7ec93f45f76f17710.ctex"]
 
 [params]
 

@@ -28,7 +28,6 @@ offset_bottom = 1021.52
 modulate = Color(0.6255971, 0.6255971, 0.6255971, 1)
 self_modulate = Color(0.92092544, 0.45254558, 0.9830566, 1)
 layout_mode = 2
-tooltip_text = "Hello"
 tooltip_auto_translate_mode = 1
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")

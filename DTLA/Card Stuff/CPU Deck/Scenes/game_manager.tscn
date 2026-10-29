@@ -4,11 +4,41 @@
 [ext_resource type="PackedScene" uid="uid://rvxmuff0h46s" path="res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn" id="2_tp4qk"]
 [ext_resource type="PackedScene" uid="uid://bk7hs0d4f4h1g" path="res://Card Stuff/Player Deck/Scenes/card_slot.tscn" id="3_hv0bp"]
 [ext_resource type="PackedScene" uid="uid://gmjxp2uigtrd" path="res://Card Stuff/Player Deck/Scenes/deck.tscn" id="4_7im0h"]
+[ext_resource type="Texture2D" uid="uid://byj7smmndef74" path="res://Card Stuff/Sprites/Button Sprites/column_button_texture.png" id="4_deotg"]
+[ext_resource type="Script" uid="uid://p3qksny7q7pj" path="res://Card Stuff/CPU Deck/Scenes/damage_indicator.gd" id="4_xacpi"]
 [ext_resource type="Script" uid="uid://par5tqnp814l" path="res://Card Stuff/Player Deck/Scripts/InputManager.gd" id="5_5sf7t"]
+[ext_resource type="Texture2D" uid="uid://dgv4t7j5s86on" path="res://Card Stuff/Sprites/Button Sprites/row_button_texture.png" id="5_j22gv"]
+[ext_resource type="Texture2D" uid="uid://csa3ufdjcc2ff" path="res://Card Stuff/Sprites/Button Sprites/column_button_texture_release.png" id="5_r13ic"]
+[ext_resource type="Texture2D" uid="uid://ddddsmw23ds6" path="res://Card Stuff/Sprites/Button Sprites/column_button_texture_hover.png" id="6_hbutd"]
 [ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/PlayerHand.gd" id="6_twmhn"]
 [ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/CardManager.gd" id="7_jro45"]
+[ext_resource type="Texture2D" uid="uid://dcbb32auujmh2" path="res://Card Stuff/Sprites/Button Sprites/row_button_texture_hover.png" id="8_v2wis"]
 [ext_resource type="Script" uid="uid://c6tni7p5admav" path="res://keycha/Scripts/charm_holder.gd" id="8_xacpi"]
+[ext_resource type="Texture2D" uid="uid://1jme0h40wt4l" path="res://Card Stuff/Sprites/Button Sprites/row_button_texture_press.png" id="9_7dj8v"]
 [ext_resource type="Texture2D" uid="uid://br717400hnrva" path="res://Card Stuff/Sprites/CardSlot.png" id="9_o2qco"]
+[ext_resource type="Texture2D" uid="uid://dlf534isik5b0" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_1.png" id="13_7dj8v"]
+[ext_resource type="Texture2D" uid="uid://ck1q1qh5rcm3u" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png" id="14_crpsq"]
+[ext_resource type="Texture2D" uid="uid://tm8yq0vpov65" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png" id="15_w1li6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_7dj8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_crpsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_w1li6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_crpsq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
 [node name="Main_v2" type="Node2D" unique_id=1840444863]
 script = ExtResource("1_ppfgk")
@@ -21,54 +51,66 @@ script = ExtResource("7_jro45")
 
 [node name="Buttons" type="Node" parent="." unique_id=741452904]
 
-[node name="Column1" type="Button" parent="Buttons" unique_id=803110396]
+[node name="Column1" type="TextureButton" parent="Buttons" unique_id=1644008093]
 offset_left = 256.0
 offset_top = 16.0
 offset_right = 384.0
 offset_bottom = 48.0
-text = "v"
+texture_normal = ExtResource("4_deotg")
+texture_pressed = ExtResource("5_r13ic")
+texture_hover = ExtResource("6_hbutd")
 
-[node name="Column2" type="Button" parent="Buttons" unique_id=393709959]
+[node name="Column2" type="TextureButton" parent="Buttons" unique_id=2103571632]
 offset_left = 448.0
 offset_top = 16.0
 offset_right = 576.0
 offset_bottom = 48.0
-text = "v"
+texture_normal = ExtResource("4_deotg")
+texture_pressed = ExtResource("5_r13ic")
+texture_hover = ExtResource("6_hbutd")
 
-[node name="Column3" type="Button" parent="Buttons" unique_id=1301109917]
+[node name="Column3" type="TextureButton" parent="Buttons" unique_id=215543440]
 offset_left = 640.0
 offset_top = 16.0
 offset_right = 768.0
 offset_bottom = 48.0
-text = "v"
+texture_normal = ExtResource("4_deotg")
+texture_pressed = ExtResource("5_r13ic")
+texture_hover = ExtResource("6_hbutd")
 
-[node name="Row1" type="Button" parent="Buttons" unique_id=1006848633]
+[node name="Row1" type="TextureButton" parent="Buttons" unique_id=1585840164]
 offset_left = 208.0
 offset_top = 64.0
-offset_right = 240.0
-offset_bottom = 240.0
-text = ">"
+offset_right = 248.0
+offset_bottom = 248.0
+texture_normal = ExtResource("5_j22gv")
+texture_pressed = ExtResource("9_7dj8v")
+texture_hover = ExtResource("8_v2wis")
 
-[node name="Row2" type="Button" parent="Buttons" unique_id=1467895057]
+[node name="Row2" type="TextureButton" parent="Buttons" unique_id=364800764]
 offset_left = 208.0
 offset_top = 304.0
 offset_right = 240.0
 offset_bottom = 480.0
-text = ">"
+texture_normal = ExtResource("5_j22gv")
+texture_pressed = ExtResource("9_7dj8v")
+texture_hover = ExtResource("8_v2wis")
 
-[node name="Row3" type="Button" parent="Buttons" unique_id=1137569558]
+[node name="Row3" type="TextureButton" parent="Buttons" unique_id=1074132403]
 offset_left = 208.0
 offset_top = 544.0
 offset_right = 240.0
 offset_bottom = 720.0
-text = ">"
+texture_normal = ExtResource("5_j22gv")
+texture_pressed = ExtResource("9_7dj8v")
+texture_hover = ExtResource("8_v2wis")
 
 [node name="PassTurn" type="Button" parent="Buttons" unique_id=1409569784]
 offset_left = 16.0
-offset_top = 688.0
+offset_top = 632.0
 offset_right = 192.0
 offset_bottom = 719.0
-text = "Pass Turn"
+text = "No Moves On Board"
 
 [node name="MoveRow1Over" type="Button" parent="Buttons" unique_id=248087822]
 offset_left = 1344.0
@@ -147,6 +189,11 @@ offset_left = 296.0
 offset_top = 736.0
 offset_right = 344.0
 offset_bottom = 784.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -155,6 +202,11 @@ offset_left = 488.0
 offset_top = 736.0
 offset_right = 536.0
 offset_bottom = 784.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -163,6 +215,11 @@ offset_left = 680.0
 offset_top = 736.0
 offset_right = 728.0
 offset_bottom = 784.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -171,6 +228,11 @@ offset_left = 784.0
 offset_top = 128.0
 offset_right = 832.0
 offset_bottom = 176.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -179,6 +241,11 @@ offset_left = 784.0
 offset_top = 368.0
 offset_right = 832.0
 offset_bottom = 416.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -187,20 +254,63 @@ offset_left = 784.0
 offset_top = 608.0
 offset_right = 832.0
 offset_bottom = 656.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SanityCount" type="RichTextLabel" parent="Text Boxes" unique_id=1522215761]
 offset_left = 16.0
-offset_top = 632.0
+offset_top = 544.0
 offset_right = 192.0
-offset_bottom = 672.0
+offset_bottom = 584.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+horizontal_alignment = 1
+
+[node name="SanityLossIndicator" type="RichTextLabel" parent="Text Boxes" unique_id=616511496]
+offset_left = 16.0
+offset_top = 496.0
+offset_right = 192.0
+offset_bottom = 536.0
+theme_override_colors/default_color = Color(0.93177116, 0.47710133, 1, 1)
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+horizontal_alignment = 1
+script = ExtResource("4_xacpi")
 
 [node name="EnemyHealth" type="RichTextLabel" parent="Text Boxes" unique_id=352820050]
 offset_left = 896.0
 offset_top = 128.0
 offset_right = 1216.0
 offset_bottom = 192.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+
+[node name="EnemyHealthLossIndicator" type="RichTextLabel" parent="Text Boxes" unique_id=957411157]
+offset_left = 896.0
+offset_top = 64.0
+offset_right = 1216.0
+offset_bottom = 128.0
+theme_override_colors/default_color = Color(1, 0.48518628, 0.34069574, 1)
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+script = ExtResource("4_xacpi")
 
 [node name="CPU Objects" type="Node" parent="." unique_id=516934468]
 
@@ -243,6 +353,116 @@ scale = Vector2(0.5, 0.5)
 [node name="CPUDeck" parent="CPU Objects" unique_id=1168131843 instance=ExtResource("2_tp4qk")]
 position = Vector2(80, 104)
 scale = Vector2(0.5, 0.5)
+
+[node name="Control" type="Control" parent="CPU Objects/CPUDeck" unique_id=253962182]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -128.0
+offset_top = -176.0
+offset_right = 128.0
+offset_bottom = 176.0
+tooltip_text = "Press the button on the rows
+or columns to push the next
+card  onto that line."
+
+[node name="FalloffIndicator1" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1338666512]
+position = Vector2(320, 728)
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.16361625
+
+[node name="Control" type="Control" parent="CPU Objects/FalloffIndicator1" unique_id=1334316411]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -7.999999
+offset_right = 64.0
+offset_bottom = 9.000001
+tooltip_text = "Push cards in to get rid of them.
+Will drain a small amount of sanity."
+
+[node name="FalloffIndicator2" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1448762199]
+position = Vector2(512, 728)
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.2108845
+
+[node name="Control" type="Control" parent="CPU Objects/FalloffIndicator2" unique_id=1926289374]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -7.999999
+offset_right = 64.0
+offset_bottom = 9.000001
+tooltip_text = "Push cards in to get rid of them.
+Will drain a small amount of sanity."
+
+[node name="FalloffIndicator3" type="AnimatedSprite2D" parent="CPU Objects" unique_id=600240260]
+position = Vector2(704, 728)
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.932008
+
+[node name="Control" type="Control" parent="CPU Objects/FalloffIndicator3" unique_id=863503823]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -7.999999
+offset_right = 64.0
+offset_bottom = 9.000001
+tooltip_text = "Push cards in to get rid of them.
+Will drain a small amount of sanity."
+
+[node name="FalloffIndicator4" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1078851293]
+position = Vector2(776, 640)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.46352696
+
+[node name="Control" type="Control" parent="CPU Objects/FalloffIndicator4" unique_id=1387868095]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -7.999999
+offset_right = 64.0
+offset_bottom = 9.000001
+tooltip_text = "Push cards in to get rid of them.
+Will drain a small amount of sanity."
+
+[node name="FalloffIndicator5" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1774106966]
+position = Vector2(776, 392)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.50926936
+
+[node name="Control" type="Control" parent="CPU Objects/FalloffIndicator5" unique_id=1241677120]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -7.999999
+offset_right = 64.0
+offset_bottom = 9.000001
+tooltip_text = "Push cards in to get rid of them.
+Will drain a small amount of sanity."
+
+[node name="FalloffIndicator6" type="AnimatedSprite2D" parent="CPU Objects" unique_id=709264953]
+position = Vector2(776, 152)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.41921344
+
+[node name="Control" type="Control" parent="CPU Objects/FalloffIndicator6" unique_id=1808641891]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -7.999999
+offset_right = 64.0
+offset_bottom = 9.000001
+tooltip_text = "Push cards in to get rid of them.
+Will drain a small amount of sanity."
 
 [node name="Player Objects" type="Node" parent="." unique_id=347842287]
 

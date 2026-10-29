@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lux31cyrywci"
-path="res://.godot/imported/npc1_insane_testing_image.png-cfa8ebf8f083c482ff19f5dc9e1a3d09.ctex"
+uid="uid://bngmmalsxc0bx"
+path="res://.godot/imported/npc1_angry_testing_image.png-9aa0a98177bf021e8a921d7a6151ff05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Text Box Stuff/npc1_insane_testing_image.png"
-dest_files=["res://.godot/imported/npc1_insane_testing_image.png-cfa8ebf8f083c482ff19f5dc9e1a3d09.ctex"]
+source_file="res://Text Box Stuff/DialogueSprites/npc1_angry_testing_image.png"
+dest_files=["res://.godot/imported/npc1_angry_testing_image.png-9aa0a98177bf021e8a921d7a6151ff05.ctex"]
 
 [params]
 

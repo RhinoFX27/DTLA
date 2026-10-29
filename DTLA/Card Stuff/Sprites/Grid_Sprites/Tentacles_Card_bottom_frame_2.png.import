@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b42wt5iwwmtvs"
-path="res://.godot/imported/monster_testing_image.png-4a31fa5d51dae5e1c4e80d1e8318b54f.ctex"
+uid="uid://ck1q1qh5rcm3u"
+path="res://.godot/imported/Tentacles_Card_bottom_frame_2.png-b5194e125251e47e09a6d1ffddbcda0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Text Box Stuff/monster_testing_image.png"
-dest_files=["res://.godot/imported/monster_testing_image.png-4a31fa5d51dae5e1c4e80d1e8318b54f.ctex"]
+source_file="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png"
+dest_files=["res://.godot/imported/Tentacles_Card_bottom_frame_2.png-b5194e125251e47e09a6d1ffddbcda0b.ctex"]
 
 [params]
 

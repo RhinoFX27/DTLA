@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l7txi1jvhojd"
-path="res://.godot/imported/cabrini_testing_image.png-467ad48e0a93f9d1945b742233d92e9b.ctex"
+uid="uid://b2g477g2fsnbr"
+path="res://.godot/imported/monster_armadillo_angry.png-0fc5e0adf3dcb8ce8a058f766f671d06.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Text Box Stuff/cabrini_testing_image.png"
-dest_files=["res://.godot/imported/cabrini_testing_image.png-467ad48e0a93f9d1945b742233d92e9b.ctex"]
+source_file="res://Text Box Stuff/DialogueSprites/monster_armadillo_angry.png"
+dest_files=["res://.godot/imported/monster_armadillo_angry.png-0fc5e0adf3dcb8ce8a058f766f671d06.ctex"]
 
 [params]
 

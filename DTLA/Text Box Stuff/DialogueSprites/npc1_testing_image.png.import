@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4shoutu2rrue"
-path="res://.godot/imported/cabrini_angry_testing_image.png-76e3feb773abfa10e3cc2be46f82c5c0.ctex"
+uid="uid://cfu06601ui4me"
+path="res://.godot/imported/npc1_testing_image.png-22ad337a11a8d478be0f9050c9e15ac6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Text Box Stuff/cabrini_angry_testing_image.png"
-dest_files=["res://.godot/imported/cabrini_angry_testing_image.png-76e3feb773abfa10e3cc2be46f82c5c0.ctex"]
+source_file="res://Text Box Stuff/DialogueSprites/npc1_testing_image.png"
+dest_files=["res://.godot/imported/npc1_testing_image.png-22ad337a11a8d478be0f9050c9e15ac6.ctex"]
 
 [params]
 
