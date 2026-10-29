@@ -42,8 +42,8 @@ func _ready() -> void:
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
 
 func add_card_to_slot(card, position, new_card):
-	cpu_deck_reference.cards_in_grid.append(card)
-	cpu_deck_reference.cpu_deck[0].erase(card)
+	#cpu_deck_reference.cards_in_grid.append(card)
+	#cpu_deck_reference.cpu_deck[0].erase(card)
 	position.card_in_slot = true
 	position.card_in_slot_info = card
 	animate_card_to_position(card, position.position, DEFAULT_CARD_MOVE_SPEED)
@@ -67,6 +67,7 @@ func move_column_down(column, card_played):
 	if column[2].card_in_slot and (column[1].card_in_slot or not card_played):
 		column[2].card_in_slot_info.queue_free()
 		cpu_deck_reference.cpu_discard.append(column[2].card_in_slot_info)
+		cpu_deck_reference.cards_in_grid.erase(column[2].card_in_slot_info)
 		column[2].card_in_slot_info = null
 		column[2].card_in_slot = false
 		if card_played:
@@ -85,8 +86,11 @@ func move_column_down(column, card_played):
 
 func move_row_over(row, card_played):
 	if row[2].card_in_slot and (row[1].card_in_slot or not card_played):
+		#row[2].card_in_slot_info.queue_free()
+		#cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info)
+		cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info.raw_card_data)
+		cpu_deck_reference.cards_in_grid.erase(row[2].card_in_slot_info.raw_card_data)
 		row[2].card_in_slot_info.queue_free()
-		cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info)
 		row[2].card_in_slot_info = null
 		row[2].card_in_slot = false
 		if card_played:
@@ -152,8 +156,8 @@ func score_blackjacks():
 		for point in line:
 			if not point.card_in_slot:
 				continue
-			cpu_deck_reference.cpu_discard.append(point.card_in_slot_info)
-			cpu_deck_reference.cards_in_grid.erase(point.card_in_slot_info)
+			cpu_deck_reference.cpu_discard.append(point.card_in_slot_info.raw_card_data)
+			cpu_deck_reference.cards_in_grid.erase(point.card_in_slot_info.raw_card_data)
 			point.card_in_slot = false
 			point.card_in_slot_info.queue_free()
 			point.card_in_slot_info = null
@@ -223,6 +227,7 @@ func _on_move_column_2_over_pressed() -> void:
 
 func _on_move_column_3_over_pressed() -> void:
 	move_column_down(column_three, false)
+
 
 func _on_hearts_to_diamonds_pressed() -> void:
 	for point in grid_array:

@@ -27,12 +27,18 @@ func create_deck():
 	cpu_deck.shuffle()
 
 func draw_card():
-	var card_drawn = cpu_deck[0]
+	var card_drawn = cpu_deck.pop_front()
 	cards_in_grid.append(card_drawn)
-	cpu_deck.erase(card_drawn)
+	
+	if cpu_deck.size() == 0:
+		cpu_deck = cpu_discard.duplicate()
+		cpu_deck.shuffle()
+		cpu_discard.clear()
+	
 	var card_scene = preload(CARD_SCENE_PATH)
 	var new_card = card_scene.instantiate()
 	var card_image_path = card_drawn[2]
+	new_card.raw_card_data = card_drawn
 	new_card.get_node("Rank").text = card_drawn[0]
 	new_card.get_node("CardImage").texture = load(card_image_path)
 	new_card.card_suit = card_drawn[1]

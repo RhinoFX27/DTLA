@@ -6,6 +6,7 @@ signal hovered_off
 var starting_position
 var card_value
 var card_suit
+var raw_card_data : Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
