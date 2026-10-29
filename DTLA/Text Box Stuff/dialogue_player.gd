@@ -13,7 +13,8 @@ var textures = {
 	
 	"NPC": {
 		"neutral": preload("res://Text Box Stuff/npc1_testing_image.png"),
-		"angry": preload("res://Text Box Stuff/npc1_angry_testing_image.png")
+		"angry": preload("res://Text Box Stuff/npc1_angry_testing_image.png"),
+		"insane": preload("res://Text Box Stuff/npc1_insane_testing_image.png")
 	},
 	
 	"Monster": {

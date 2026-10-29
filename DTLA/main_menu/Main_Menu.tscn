@@ -17,7 +17,7 @@
 
 [node name="MainMenu" type="Node2D" unique_id=1658442767]
 script = ExtResource("1_0xv22")
-next_scene_path = "uid://dwp0rcmpqnsvg"
+next_scene_path = "uid://fhnhgbhadtnf"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=92781356]
 position = Vector2(962, 542)
@@ -122,5 +122,3 @@ animation_time = 5.0
 
 [node name="VignetteSprite" type="Sprite2D" parent="Vignette" unique_id=1273770727]
 texture = ExtResource("13_0xv22")
-
-[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

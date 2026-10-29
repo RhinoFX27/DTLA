@@ -11,8 +11,6 @@ font_color = Color(1, 1, 1, 0.4)
 [node name="MapMaster" type="Node2D" unique_id=2013081540]
 script = ExtResource("1_02rjd")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=342024530]
-
 [node name="Label" type="Label" parent="." unique_id=1228244023]
 visible = false
 offset_left = -802.0
@@ -39,5 +37,10 @@ z_index = 10
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_yi2r8")
 script = ExtResource("3_osid0")
+
+[node name="anchor" type="Node2D" parent="." unique_id=2111979607]
+position = Vector2(960, 480)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=176464125]
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

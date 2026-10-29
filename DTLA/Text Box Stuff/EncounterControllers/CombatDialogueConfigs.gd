@@ -1,0 +1,20 @@
+extends Resource
+class_name CombatDialogueConfig
+
+@export_group("Standard Triggers")
+@export_file("*.json") var low_sanity_dialogue: String = ""
+@export_file("*.json") var enemy_hurt_dialogue: String = ""
+@export_file("*.json") var enemy_dead_dialogue: String = ""
+@export_file("*.json") var player_dead_dialogue: String = ""
+@export_file("*.json") var critical_sanity_dialogue: String = ""
+
+@export_group("Elite Triggers")
+@export_file("*.json") var enemy_first_time_dialogue: String = ""
+
+@export_group("Event Triggers")
+@export_file("*.json") var instant_event_dialogue: String = ""
+
+@export_group("Custom Thresholds")
+@export var low_sanity_threshold: int = 70
+@export var critical_sanity_threshold: int = 30
+@export var enemy_hurt_threshold: int = 40

@@ -1,0 +1,5 @@
+[
+	{"name": "NPC", "side": "right", "mood": "insane", "line": "I HAVE TAKEN OVER YOUR PATHETIC FRIEND"},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "How dare you!"},
+	{"name": "Cabrini", "side": "left", "line": "I'll free you, hang on!"}
+]
