@@ -1,11 +1,7 @@
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
-res://keycha/bassdeckcharm.gd
-res://emay/enamy.gd
-res://emay/resstance.gd
-res://emay/weakness.gd
-res://Text Box Stuff/thetext.gd
-res://Card Stuff/CPU Deck/Scripts/game_manager.gd
-res://keycha/Scripts/charm_database.gd
-res://keycha/Scripts/Even_Beats_Odd.gd
-res://keycha/Scripts/double_ege_sword.gd
-res://keycha/Scripts/roalty_eged.gd
+res://emay/scripts/bad_guys.gd
+res://emay/scripts/tony.gd
+res://emay/scripts/the_eye.gd
+res://emay/scripts/big_jimmy.gd
+res://emay/scripts/timmy.gd
+res://emay/scripts/big tarry.gd

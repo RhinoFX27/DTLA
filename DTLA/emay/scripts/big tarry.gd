@@ -1,0 +1,38 @@
+extends Node
+var hp = 500
+const weak = ["A","J","Q","K"]
+const rest =["2","3","4","5","6","7","8","9","10"]
+
+func damge(line_scored):
+	var avgdp =10
+	var damge
+	var numcard
+	var same_suit =true
+	var same_num =true
+	var suit
+	var num
+	for point in line_scored:
+		var card_in_slot=point.card_in_slot_info
+		if !point.card_in_slot:
+			continue
+		if(weak.has(card_in_slot.get_node("Rank").text)):
+			damge += avgdp +1
+		elif (rest.has(card_in_slot.get_node("Rank").text)):
+			damge += avgdp -1
+		
+		
+		if(suit != card_in_slot.card_suit && numcard >0 ):
+			same_suit= false
+		if(num !=card_in_slot.get_node("Rank") && numcard >0 ):
+			same_num =false
+		num=card_in_slot.get_node("Rank")
+		suit=card_in_slot.card_suit
+		numcard +=1
+		
+	if(numcard<3): 
+		damge = damge*2
+	if(same_num):
+		damge=damge*4
+	if(same_suit):
+		damge=damge*2
+	hp -= damge

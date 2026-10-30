@@ -1,0 +1,39 @@
+extends Node
+var hp = 500
+const even = ["2","4","6","8","10"]
+const odd =["A","3","5","7","9"]
+
+func damge(line_scored):
+	var avgdp =10
+	var damge
+	var numcard
+	var same_suit =true
+	var same_num =true
+	var suit
+	var num
+	for point in line_scored:
+		var card_in_slot=point.card_in_slot_info
+		if !point.card_in_slot:
+			continue
+		if(even.has(card_in_slot.get_node("Rank").text)):
+			damge += avgdp +1
+		elif (odd.has(card_in_slot.get_node("Rank").text)):
+			damge += avgdp -1
+		else :
+			damge += avgdp
+		
+		if(suit != card_in_slot.card_suit && numcard >0 ):
+			same_suit= false
+		if(num !=card_in_slot.get_node("Rank") && numcard >0 ):
+			same_num =false
+		num=card_in_slot.get_node("Rank")
+		suit=card_in_slot.card_suit
+		numcard +=1
+		
+	if(numcard<3): 
+		damge = damge*2
+	if(same_num):
+		damge=damge*4
+	if(same_suit):
+		damge=damge*2
+	hp -= damge
