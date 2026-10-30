@@ -1,0 +1,17 @@
+res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn::547c0e6772db4632c7b6a39980056ca9::1793259208::res://.godot/exported/133200997/export-421ffd7e5fe6064956eaaf8663dc11b4-cpu_card.scn
+res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn::3719d5229bad7e6d7bae7b2957ee533c::1793258562::res://.godot/exported/133200997/export-3ec82432b1ffda46c5278e1b6b1b1c9a-cpu_deck.scn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn::4248741de794706b823c9fe48f9b6bcd::1793268550::res://.godot/exported/133200997/export-70242ddc9dc5c0fe537420f549d14f45-game_manager.scn
+res://Card Stuff/Player Deck/Scenes/card.tscn::2d0cc0591a6e26fc39629a0be5ffb423::1793242186::res://.godot/exported/133200997/export-186ba9fe903a598f7eee9dece3000eaa-card.scn
+res://Card Stuff/Player Deck/Scenes/card_slot.tscn::a79ea44d51c76ebaafc77e6a7f680bb6::1792997731::res://.godot/exported/133200997/export-47d1c6fffb0de9d957dd746b023f7e21-card_slot.scn
+res://Card Stuff/Player Deck/Scenes/deck.tscn::913606cadb05eec9938690abe0ccd8df::1793242186::res://.godot/exported/133200997/export-e898c2e2aa227a37bf38c576d00532b4-deck.scn
+res://Card Stuff/Player Deck/Scenes/Main.tscn::d3df028b90edbb2ce1e14ab1203167cd::1791758686::res://.godot/exported/133200997/export-6bfbd6901d164611f134a15046b19604-Main.scn
+res://keycha/Scenes/Charm.tscn::f4f6d23da25ed55b94bd2d3122603fb5::1793242322::res://.godot/exported/133200997/export-c111c8ec5330086229d4ad97638e9327-Charm.scn
+res://main_menu/Main_Menu.tscn::a19899b71ca6e5e42cfd335f20160552::1793241922::res://.godot/exported/133200997/export-44dfb61ad080f7d1cd0f72a3a487e684-Main_Menu.scn
+res://Map Stuff/map_master.tscn::de19e7c00b6b5cfee4fad313a4b40bf0::1793270671::res://.godot/exported/133200997/export-b21749e8ad1ad9afed9fc964f5ef01f6-map_master.scn
+res://Map Stuff/playtest_layout.tscn::d0dc3d81ebe1ff7d42281b92444ac492::1793150975::res://.godot/exported/133200997/export-061e47b68ae8fa4beb2efe6b9078492d-playtest_layout.scn
+res://Map Stuff/test_layout_1.tscn::e293cdae20bb61a2a34ad22453cf076e::1793241917::res://.godot/exported/133200997/export-8f6256e68f2aa30b23782fa79875ee5c-test_layout_1.scn
+res://Text Box Stuff/dialogue_manager.tscn::9025c432a49922454a0425add843765f::1793149502::res://.godot/exported/133200997/export-e6ddadc39a48fa35dfd5a25ad12747ed-dialogue_manager.scn
+res://Text Box Stuff/dialogue_player.tscn::c3d51d467c5018c6e8bb5f1abb20daf0::1793241180::res://.godot/exported/133200997/export-037a515620b497de65cb0d10312a35da-dialogue_player.scn
+res://Text Box Stuff/tester_for_dialogue.tscn::fd71d668391933669fa3732d60687eab::1793149502::res://.godot/exported/133200997/export-7e114de14c991f2cb991ac317801ecb1-tester_for_dialogue.scn
+res://Text Box Stuff/thetext.tscn::a372651c88f906312175f4f69be694f6::1793270381::res://.godot/exported/133200997/export-428b1a9e2689673473d5a7d760a1150f-thetext.scn
+res://test_first_scene.tscn::5f1305cb992e76c310b509a6c1b9d2c3::1793242167::res://.godot/exported/133200997/export-f9671bb2b1c222cad6c454f9806d2af0-test_first_scene.scn

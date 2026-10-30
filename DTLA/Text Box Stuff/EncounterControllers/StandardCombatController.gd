@@ -1,0 +1,23 @@
+extends EncounterController
+
+var has_low_sanity: bool = false
+var has_enemy_hurt: bool = false
+var has_enemy_dead: bool = false
+var has_player_dead: bool = false
+
+func _process(delta: float) -> void:
+	if not can_play_dialogue(): return
+	
+	if should_trigger("has_low_sanity", config.low_sanity_dialogue, fight_scene.sanity < config.low_sanity_threshold):
+		trigger_dialogue(config.low_sanity_dialogue, "has_low_sanity")
+		
+	elif should_trigger("has_enemy_hurt", config.enemy_hurt_dialogue, fight_scene.enemy_health <= config.enemy_hurt_threshold):
+		trigger_dialogue(config.enemy_hurt_dialogue, "has_enemy_hurt")
+		
+	elif should_trigger("has_enemy_dead", config.enemy_dead_dialogue, fight_scene.enemy_health <= 0):
+		get_parent().is_game_over_sequence_active = true
+		trigger_dialogue(config.enemy_dead_dialogue, "has_enemy_dead")
+		
+	elif should_trigger("has_player_dead", config.player_dead_dialogue, fight_scene.sanity <= 0):
+		get_parent().is_game_over_sequence_active = true
+		trigger_dialogue(config.player_dead_dialogue, "has_player_dead")

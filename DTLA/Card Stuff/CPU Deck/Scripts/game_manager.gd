@@ -42,8 +42,8 @@ func _ready() -> void:
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
 
 func add_card_to_slot(card, position, new_card):
-	cpu_deck_reference.cards_in_grid.append(card)
-	cpu_deck_reference.cpu_deck[0].erase(card)
+	#cpu_deck_reference.cards_in_grid.append(card)
+	#cpu_deck_reference.cpu_deck[0].erase(card)
 	position.card_in_slot = true
 	position.card_in_slot_info = card
 	animate_card_to_position(card, position.position, DEFAULT_CARD_MOVE_SPEED)
@@ -67,6 +67,7 @@ func move_column_down(column, card_played):
 	if column[2].card_in_slot and (column[1].card_in_slot or not card_played):
 		column[2].card_in_slot_info.queue_free()
 		cpu_deck_reference.cpu_discard.append(column[2].card_in_slot_info)
+		cpu_deck_reference.cards_in_grid.erase(column[2].card_in_slot_info)
 		column[2].card_in_slot_info = null
 		column[2].card_in_slot = false
 		if card_played:
@@ -85,8 +86,11 @@ func move_column_down(column, card_played):
 
 func move_row_over(row, card_played):
 	if row[2].card_in_slot and (row[1].card_in_slot or not card_played):
+		#row[2].card_in_slot_info.queue_free()
+		#cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info)
+		cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info.raw_card_data)
+		cpu_deck_reference.cards_in_grid.erase(row[2].card_in_slot_info.raw_card_data)
 		row[2].card_in_slot_info.queue_free()
-		cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info)
 		row[2].card_in_slot_info = null
 		row[2].card_in_slot = false
 		if card_played:
@@ -114,6 +118,52 @@ func update_score():
 	$"Text Boxes/Row1Score".text = str(calculate_line_score(line_array[3]))
 	$"Text Boxes/Row2Score".text = str(calculate_line_score(line_array[4]))
 	$"Text Boxes/Row3Score".text = str(calculate_line_score(line_array[5]))
+	
+	$"Text Boxes/Column1Score".self_modulate = _line_array_to_color_helper(0)
+	$"Text Boxes/Column2Score".self_modulate = _line_array_to_color_helper(1)
+	$"Text Boxes/Column3Score".self_modulate = _line_array_to_color_helper(2)
+	$"Text Boxes/Row1Score".self_modulate = _line_array_to_color_helper(3)
+	$"Text Boxes/Row2Score".self_modulate = _line_array_to_color_helper(4)
+	$"Text Boxes/Row3Score".self_modulate = _line_array_to_color_helper(5)
+	
+	update_turn_button()
+
+func update_turn_button():
+	var possible_blackjacks = 0
+	var possible_busts = 0
+	
+	for i in range(0,6):
+		var line_score = calculate_line_score(line_array[i])
+		if line_score == 21:
+			possible_blackjacks += 1
+		if line_score > 21:
+			possible_busts += 1
+	
+	var text = ""
+	if possible_blackjacks == 0 and possible_busts == 0:
+		text = "No Moves On Board"
+	else:
+		text = "Play Board to Score\n" + str(possible_blackjacks) + " Blackjacks\n" + str(possible_busts) + " Busts"
+	
+	$Buttons/PassTurn.text = text
+	$Buttons/PassTurn.add_theme_color_override("font_color", Color.WHITE)
+	if possible_blackjacks > 0 and possible_busts == 0:
+		$Buttons/PassTurn.add_theme_color_override("font_color", Color.GREEN)
+	elif possible_busts > 0 and possible_blackjacks == 0:
+		$Buttons/PassTurn.add_theme_color_override("font_color", Color.RED)
+	elif possible_blackjacks > 0 and possible_busts > 0:
+		var denom : float = possible_blackjacks + possible_busts
+		var ratio_blackjack : float = possible_blackjacks / denom
+		var ratio_busts : float = possible_busts / denom
+		$Buttons/PassTurn.add_theme_color_override("font_color", Color(255 * ratio_busts, 255 * ratio_blackjack, 0))
+
+func _line_array_to_color_helper(index: int) -> Color:
+	var score = calculate_line_score(line_array[index])
+	if score < 21:
+		return Color.WHITE
+	if score > 21:
+		return Color.RED
+	return Color.GREEN
 
 func calculate_line_score(line):
 	var ace_count = 0
@@ -152,8 +202,8 @@ func score_blackjacks():
 		for point in line:
 			if not point.card_in_slot:
 				continue
-			cpu_deck_reference.cpu_discard.append(point.card_in_slot_info)
-			cpu_deck_reference.cards_in_grid.erase(point.card_in_slot_info)
+			cpu_deck_reference.cpu_discard.append(point.card_in_slot_info.raw_card_data)
+			cpu_deck_reference.cards_in_grid.erase(point.card_in_slot_info.raw_card_data)
 			point.card_in_slot = false
 			point.card_in_slot_info.queue_free()
 			point.card_in_slot_info = null
@@ -162,6 +212,7 @@ func score_blackjacks():
 
 func deal_damage_to_player(damage):
 	sanity -= damage
+	$"Text Boxes/SanityLossIndicator".show_damage_popup(damage)
 	update_sanity()
 
 func heal_player(health_gained):
@@ -176,6 +227,7 @@ func deal_damage_to_enemy(damage, line_scored):
 		if charm.modifies_damage:
 			damage += charm.ability_script.trigger_ability(line_scored)
 	enemy_health -= damage
+	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
 	update_enemy_health()
 
 func update_enemy_health():
@@ -223,6 +275,7 @@ func _on_move_column_2_over_pressed() -> void:
 
 func _on_move_column_3_over_pressed() -> void:
 	move_column_down(column_three, false)
+
 
 func _on_hearts_to_diamonds_pressed() -> void:
 	for point in grid_array:

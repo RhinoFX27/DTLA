@@ -37,6 +37,7 @@ position = Vector2(-138, -75)
 script = ExtResource("2_ew8a8")
 snag_outer = Vector2(-38, -31)
 snag_inner = Vector2(-150, -31)
+room_name = "Bedroom 2"
 room_type = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FloorPlan/Bedroom2" unique_id=1517776487]
@@ -50,6 +51,7 @@ position = Vector2(-133, 73)
 script = ExtResource("2_ew8a8")
 snag_outer = Vector2(-38, 23)
 snag_inner = Vector2(-154, 23)
+room_name = "Bedroom 3"
 room_type = null
 metadata/_custom_type_script = "uid://cyxmm02nfm54g"
 
@@ -64,6 +66,7 @@ position = Vector2(0, -132)
 script = ExtResource("2_ew8a8")
 snag_outer = Vector2(14, -26)
 snag_inner = Vector2(14, -98)
+room_name = "Bathroom"
 room_type = null
 metadata/_custom_type_script = "uid://cyxmm02nfm54g"
 
@@ -82,6 +85,7 @@ position = Vector2(141, 43)
 script = ExtResource("2_ew8a8")
 snag_outer = Vector2(34, -22)
 snag_inner = Vector2(147, -22)
+room_name = "Master"
 room_type = 4
 metadata/_custom_type_script = "uid://cyxmm02nfm54g"
 
@@ -97,6 +101,7 @@ position = Vector2(97, -97)
 script = ExtResource("2_ew8a8")
 snag_outer = Vector2(126, -22)
 snag_inner = Vector2(126, -93)
+room_name = "MasterBath"
 room_type = null
 metadata/_custom_type_script = "uid://cyxmm02nfm54g"
 
@@ -112,6 +117,7 @@ position = Vector2(184, -100)
 script = ExtResource("2_ew8a8")
 snag_outer = Vector2(187, -23)
 snag_inner = Vector2(187, -93)
+room_name = "Walk-in"
 room_type = null
 metadata/_custom_type_script = "uid://cyxmm02nfm54g"
 

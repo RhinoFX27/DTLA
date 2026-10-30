@@ -20,6 +20,7 @@ var layout_weights: Dictionary[RType, int] = {
 # Debug Lable/Button
 @onready var label: Label = $Label
 @onready var button: Button = $Button
+var test_harness : PackedScene = preload("res://test_first_scene.tscn")
 
 @onready var player_star: PlayerStar = $PlayerStar
 
@@ -112,13 +113,21 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 	curr_room = room
 	control_lock = true
 	
+	var room_dialogue_config = CombatDialogueConfig.new()
+	var inst = test_harness.instantiate()
+	
+	room_dialogue_config = get_random_config(room_type)
+	
 	match room_type:
 		RType.COMBAT:
 			label.text = "This is a combat room! Lucky you, there's nothing to fight yet ;3"
+			inst.controller_script = preload("res://Text Box Stuff/EncounterControllers/StandardCombatController.gd")
 		RType.E_COMBAT:
 			label.text = "Pretend I have horns for the elite =:3"
+			inst.controller_script = preload("res://Text Box Stuff/EncounterControllers/EliteCombatController.gd")
 		RType.EVENT:
 			label.text = "A whole slew of things could happen here! For now... you get me :3"
+			inst.controller_script = preload("res://Text Box Stuff/EncounterControllers/EventController.gd")
 		RType.BOSS:
 			label.text = "The boss is me! Rawr >:3"
 	
@@ -132,8 +141,65 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 	# Tween to animate Map closing / shrinking down
 	await tween_map("Shrink")
 	
-	label.visible = true
-	button.visible = true
+	#label.visible = true # CHANGES FOR PLAYTEST
+	#button.visible = true
+	
+	inst.dialogue_config = room_dialogue_config
+	inst.encounter_finished.connect(_on_encounter_resolved)
+	add_child(inst)
+	
+	$Camera2D.position = Vector2(960, 480)
+
+func get_random_config(type: RType) -> CombatDialogueConfig:
+	var config = CombatDialogueConfig.new()
+	
+	match (type):
+		RType.COMBAT:
+			var i = randi_range(1, 2)
+			if i == 1:
+				config.enemy_hurt_dialogue = "res://Text Box Stuff/DialogueFiles/test6.json"
+				config.enemy_dead_dialogue = "res://Text Box Stuff/DialogueFiles/test7.json"
+				config.low_sanity_dialogue = "res://Text Box Stuff/DialogueFiles/test5.json"
+				config.player_dead_dialogue = "res://Text Box Stuff/DialogueFiles/test8.json"
+			else:
+				config.enemy_hurt_dialogue = "res://Text Box Stuff/DialogueFiles/enemy_basic_hurt_variation1.json"
+				config.enemy_dead_dialogue = "res://Text Box Stuff/DialogueFiles/enemy_basic_defeat_variation1.json"
+				config.low_sanity_dialogue = "res://Text Box Stuff/DialogueFiles/player_low_sanity_variation1.json"
+				config.player_dead_dialogue = "res://Text Box Stuff/DialogueFiles/player_defeat_variation1.json"
+				config.low_sanity_threshold = 90
+		RType.E_COMBAT:
+			config.enemy_hurt_dialogue = "res://Text Box Stuff/DialogueFiles/enemy_elite_hurt_variation1.json"
+			config.enemy_dead_dialogue = "res://Text Box Stuff/DialogueFiles/enemy_elite_defeat_variation1.json"
+			config.low_sanity_dialogue = "res://Text Box Stuff/DialogueFiles/player_low_sanity_variation1.json"
+			config.player_dead_dialogue = "res://Text Box Stuff/DialogueFiles/player_defeat_variation2.json"
+			config.enemy_first_time_dialogue = "res://Text Box Stuff/DialogueFiles/enemy_elite_intro_variation1.json"
+			config.critical_sanity_dialogue = "res://Text Box Stuff/DialogueFiles/player_critical_sanity_variation1.json"
+		RType.EVENT:
+			config.instant_event_dialogue = "res://Text Box Stuff/DialogueFiles/test1.json"
+		RType.BOSS:
+			pass
+	return config
+
+func _on_encounter_resolved() -> void:
+	$Camera2D.position = Vector2.ZERO
+	if curr_room:
+		curr_room.room_type = RType.EXPLORED
+		update_room_visuals(curr_room)
+	
+	label.visible = false
+	button.visible = false
+	
+	await tween_map("Grow")
+	
+	# Move player star back out of the current room
+	player_star.visible = true
+	
+	await player_star.move_star(curr_room, "Outer")
+	await curr_room.close_door()
+	
+	curr_room = null
+	control_lock = false
+
 
 # Bebug Button pressed call; brings the map back up
 func _on_button_pressed() -> void:

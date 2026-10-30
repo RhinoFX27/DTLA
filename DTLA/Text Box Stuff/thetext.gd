@@ -1,4 +1,3 @@
-
 extends CanvasLayer
 
 @onready var concander = $theconcaner
@@ -19,6 +18,8 @@ var current_state=State.inactive
 
 signal all_text_completed
 signal text_line_completed
+
+# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Hide_textbox()
 	pass # Replace with function body.
@@ -39,7 +40,7 @@ func new_text():
 	if text_tween and text_tween.is_valid():
 		text_tween.kill()
 	text_tween=create_tween()
-
+	
 	text_tween.tween_property(middle,"visible_characters",next_text.length(),.5)
 	end.text="v"
 	end.visible_characters=0
@@ -48,7 +49,7 @@ func new_text():
 		change_state(State.finshed)
 		)
 	show_textbox()
-
+	
 
 
 func show_textbox():
@@ -68,6 +69,7 @@ func change_state(next_state):
 			print("Chaning state to: State.finshed")
 		State.inactive:
 			print("Changing state to: State.inactive")
+
 func  _process(_delta: float) -> void:
 	match current_state:
 		State.ready:
@@ -75,26 +77,30 @@ func  _process(_delta: float) -> void:
 				new_text()
 			else:
 				text_line_completed.emit()
-
+			
 		State.reading:
-			if (Input.is_action_just_pressed("ui_accept")):
+			if is_advance_input_pressed():
 				middle.visible_characters=-1
 				end.visible_characters=-1
 				if text_tween and text_tween.is_valid():
 					text_tween.kill()
 				change_state(State.finshed)
 		State.finshed:
-			if (Input.is_action_just_pressed("ui_accept")):
+			if is_advance_input_pressed():
 				change_state(State.ready)
 		State.inactive:
 			Hide_textbox()
 			all_text_completed.emit()
-			#set_process(false)
+			set_process(false)
+
+func is_advance_input_pressed() -> bool:
+	return Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("mouse_left_click")
 
 func Que_text(speaker_name: String, next_text: String):
 	current_speaker = speaker_name
 	text_que.push_back(next_text)
 	if current_state == State.inactive:
+		set_process(true)
 		change_state(State.ready)
 
 func set_inactive():
