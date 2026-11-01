@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://b6ph3ivcjiii2"]
+
+[ext_resource type="Script" uid="uid://b6366w8rn8vhc" path="res://Main Menu/Scripts/main_menu.gd" id="1_fnyx7"]
+[ext_resource type="Texture2D" uid="uid://b75wakkg0rlqb" path="res://Main Menu/Sprites/main screen.png" id="2_fnyx7"]
+[ext_resource type="Texture2D" uid="uid://cbqqlls76gmuo" path="res://Main Menu/Sprites/tentacle.png" id="3_fnyx7"]
+[ext_resource type="Script" uid="uid://sordui4b82b" path="res://Main Menu/Scripts/tentacle.gd" id="4_n1tvn"]
+[ext_resource type="Texture2D" uid="uid://uqku52a6fg4c" path="res://Main Menu/Sprites/PlayButton.png" id="5_fnyx7"]
+[ext_resource type="Texture2D" uid="uid://cq80rgwnrgip6" path="res://Main Menu/Sprites/PlayButtonCorrupt.png" id="6_vsuso"]
+[ext_resource type="Script" uid="uid://c7e58e4xwdt86" path="res://Main Menu/Scripts/eyes.gd" id="7_vsuso"]
+[ext_resource type="Texture2D" uid="uid://hdgasdwjqbtx" path="res://Main Menu/Sprites/EyeBack.png" id="8_fnyx7"]
+[ext_resource type="Texture2D" uid="uid://b1q0bywejskhu" path="res://Main Menu/Sprites/EyeFront.png" id="9_vsuso"]
+[ext_resource type="Script" uid="uid://c5r6ouw7bv4m0" path="res://Main Menu/Scripts/mouth.gd" id="10_cj163"]
+[ext_resource type="Texture2D" uid="uid://bvg240lnqlio5" path="res://Main Menu/Sprites/mouthBottom.png" id="11_n604s"]
+[ext_resource type="Texture2D" uid="uid://c1o23soeacb34" path="res://Main Menu/Sprites/mouthTop.png" id="12_n1tvn"]
+[ext_resource type="Script" uid="uid://18jpha11ws4n" path="res://Main Menu/Scripts/vignette.gd" id="13_hgebd"]
+[ext_resource type="Texture2D" uid="uid://dixkfvbgsjuut" path="res://Main Menu/Sprites/QuickVignette.png" id="14_p6aow"]
+
+[node name="MainMenu" type="Node2D" unique_id=1658442767]
+script = ExtResource("1_fnyx7")
+next_scene_path = "uid://fhnhgbhadtnf"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=92781356]
+position = Vector2(962, 542)
+scale = Vector2(2.1422222, 2.1880002)
+texture = ExtResource("2_fnyx7")
+
+[node name="Tentacle" type="Sprite2D" parent="Background" unique_id=1880341180]
+position = Vector2(-204.92738, 250.45705)
+scale = Vector2(0.88900423, 0.88900423)
+texture = ExtResource("3_fnyx7")
+offset = Vector2(1.867218, -77.23947)
+script = ExtResource("4_n1tvn")
+
+[node name="Tentacle3" type="Sprite2D" parent="Background" unique_id=909578231]
+position = Vector2(112.5, 249.54291)
+scale = Vector2(1.1099586, 1.1099588)
+texture = ExtResource("3_fnyx7")
+offset = Vector2(1.867218, -77.23947)
+flip_h = true
+script = ExtResource("4_n1tvn")
+
+[node name="Tentacle5" type="Sprite2D" parent="Background" unique_id=143862669]
+position = Vector2(-215.72202, -255.16359)
+rotation = -3.1415927
+scale = Vector2(0.64766407, 0.6476641)
+texture = ExtResource("3_fnyx7")
+offset = Vector2(1.867218, -77.23947)
+flip_h = true
+script = ExtResource("4_n1tvn")
+
+[node name="Tentacle6" type="Sprite2D" parent="Background" unique_id=1815494007]
+position = Vector2(-89.62654, -254.11331)
+rotation = -3.1415927
+scale = Vector2(0.36881974, 0.3688198)
+texture = ExtResource("3_fnyx7")
+offset = Vector2(1.867218, -77.23947)
+script = ExtResource("4_n1tvn")
+
+[node name="Tentacle7" type="Sprite2D" parent="Background" unique_id=1077673023]
+position = Vector2(201.19295, -251.3711)
+rotation = -3.1415927
+scale = Vector2(0.7724109, 0.7972116)
+texture = ExtResource("3_fnyx7")
+offset = Vector2(1.867218, -77.23947)
+script = ExtResource("4_n1tvn")
+
+[node name="Tentacle4" type="Sprite2D" parent="Background" unique_id=2112328675]
+position = Vector2(234.72849, 251.58252)
+scale = Vector2(0.40785065, 0.4078507)
+texture = ExtResource("3_fnyx7")
+offset = Vector2(1.867218, -77.23947)
+flip_h = true
+script = ExtResource("4_n1tvn")
+
+[node name="Tentacle2" type="Sprite2D" parent="Background" unique_id=1621246424]
+position = Vector2(-50.414925, 215.72209)
+scale = Vector2(0.466805, 0.45703837)
+texture = ExtResource("3_fnyx7")
+script = ExtResource("4_n1tvn")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=619072898]
+offset_left = 849.0
+offset_top = 578.0
+offset_right = 1114.0
+offset_bottom = 724.0
+texture_normal = ExtResource("5_fnyx7")
+texture_hover = ExtResource("6_vsuso")
+
+[node name="Eyes" type="Node2D" parent="." unique_id=1313485302]
+position = Vector2(189.331, 258.43)
+script = ExtResource("7_vsuso")
+
+[node name="EyeBack" type="Sprite2D" parent="Eyes" unique_id=2109058197]
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("8_fnyx7")
+
+[node name="EyeFront" type="Sprite2D" parent="Eyes" unique_id=455648997]
+position = Vector2(-1, 5)
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("9_vsuso")
+
+[node name="Mouth" type="Node2D" parent="." unique_id=1161172028]
+position = Vector2(1743, 545)
+script = ExtResource("10_cj163")
+activation_radius = 350.0
+bite_radius = 40.0
+lip_move_distance = 60.0
+bite_region = Vector2(1750, 700)
+
+[node name="MouthBottom" type="Sprite2D" parent="Mouth" unique_id=1281853532]
+scale = Vector2(2.1857142, 2.1857142)
+texture = ExtResource("11_n604s")
+
+[node name="MouthTop" type="Sprite2D" parent="Mouth" unique_id=452172306]
+scale = Vector2(2.1857142, 2.1857142)
+texture = ExtResource("12_n1tvn")
+
+[node name="Vignette" type="Node2D" parent="." unique_id=499315503]
+position = Vector2(960, 540)
+script = ExtResource("13_hgebd")
+animation_time = 5.0
+
+[node name="VignetteSprite" type="Sprite2D" parent="Vignette" unique_id=1273770727]
+texture = ExtResource("14_p6aow")

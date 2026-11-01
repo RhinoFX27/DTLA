@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://d0sopkaojtg20"]
-
-[ext_resource type="Script" uid="uid://dpwvtrpi6wpbb" path="res://Text Box Stuff/dialogue_manager.gd" id="1_ac62e"]
-[ext_resource type="PackedScene" uid="uid://b1w0jojk10yqm" path="res://Text Box Stuff/thetext.tscn" id="1_ip4lf"]
-
-[node name="DialogueManager" type="Node2D" unique_id=1068398635]
-script = ExtResource("1_ac62e")
-
-[node name="TextBoxUI" parent="." unique_id=1396218501 instance=ExtResource("1_ip4lf")]

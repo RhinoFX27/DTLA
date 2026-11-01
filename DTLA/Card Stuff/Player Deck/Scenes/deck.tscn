@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://gmjxp2uigtrd"]
 
-[ext_resource type="Script" uid="uid://clcgxrgdst6vv" path="res://Card Stuff/Player Deck/Scripts/Deck.gd" id="1_gcxmv"]
+[ext_resource type="Script" uid="uid://clcgxrgdst6vv" path="res://Card Stuff/Player Deck/Scripts/player_deck.gd" id="1_gcxmv"]
 [ext_resource type="Texture2D" uid="uid://c5ttjp8fb6apy" path="res://Card Stuff/Sprites/Player Card Sprites/card_back_placeholder_dtla.png" id="1_ukesx"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(250, 350)

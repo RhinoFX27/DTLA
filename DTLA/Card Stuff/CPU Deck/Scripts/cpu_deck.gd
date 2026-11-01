@@ -9,7 +9,7 @@ var cards_in_grid = []
 var cpu_discard = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	deck_database_reference = preload("res://Card Stuff/Player Deck/Scripts/CardDatabase.gd")
+	deck_database_reference = preload("res://Card Stuff/card_database.gd")
 	create_deck()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

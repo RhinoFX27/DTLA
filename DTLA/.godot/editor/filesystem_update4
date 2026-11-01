@@ -1,0 +1,10 @@
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Enemy/Scripts/bad_guys.gd
+res://Text Box Stuff/Scripts/dialogue_player.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd
+res://Card Stuff/Player Deck/Scripts/player_deck.gd
+res://Keychains/Scripts/charm_holder.gd
+res://Map Stuff/Scripts/map_master.gd
+res://Map Stuff/Scenes/playtest_layout.tscn
+res://Keychains/Scripts/charm_database.gd

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bk7hs0d4f4h1g"]
 
-[ext_resource type="Script" uid="uid://cooj2vxf2awq6" path="res://Card Stuff/Player Deck/Scripts/CardSlot.gd" id="1_ooj43"]
+[ext_resource type="Script" uid="uid://cooj2vxf2awq6" path="res://Card Stuff/Player Deck/Scripts/card_slot.gd" id="1_ooj43"]
 [ext_resource type="Texture2D" uid="uid://br717400hnrva" path="res://Card Stuff/Sprites/CardSlot.png" id="1_qx3y6"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(252, 351)

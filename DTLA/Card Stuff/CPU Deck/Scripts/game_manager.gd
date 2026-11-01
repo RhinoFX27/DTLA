@@ -19,7 +19,7 @@ var is_targeting = false
 var cpu_deck_reference
 
 func _ready() -> void:
-	deck_database_reference = preload("res://Card Stuff/Player Deck/Scripts/CardDatabase.gd")
+	deck_database_reference = preload("res://Card Stuff/card_database.gd")
 	
 	grid_array = [$"CPU Objects/CardSlot0", $"CPU Objects/CardSlot1", $"CPU Objects/CardSlot2", $"CPU Objects/CardSlot3", $"CPU Objects/CardSlot4", $"CPU Objects/CardSlot5", $"CPU Objects/CardSlot6", $"CPU Objects/CardSlot7", $"CPU Objects/CardSlot8"]
 	$"Text Boxes/Column1Score".text = "0"

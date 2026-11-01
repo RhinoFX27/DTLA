@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cqow47bch5ocs"]
 
-[ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/CardManager.gd" id="1_rgh2o"]
+[ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/card_manager.gd" id="1_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://bk7hs0d4f4h1g" path="res://Card Stuff/Player Deck/Scenes/card_slot.tscn" id="3_pbw6q"]
-[ext_resource type="Script" uid="uid://cooj2vxf2awq6" path="res://Card Stuff/Player Deck/Scripts/CardSlot.gd" id="4_pbw6q"]
-[ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/PlayerHand.gd" id="4_rgh2o"]
+[ext_resource type="Script" uid="uid://cooj2vxf2awq6" path="res://Card Stuff/Player Deck/Scripts/card_slot.gd" id="4_pbw6q"]
+[ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/player_hand.gd" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://gmjxp2uigtrd" path="res://Card Stuff/Player Deck/Scenes/deck.tscn" id="5_pbw6q"]
-[ext_resource type="Script" uid="uid://par5tqnp814l" path="res://Card Stuff/Player Deck/Scripts/InputManager.gd" id="7_50glp"]
+[ext_resource type="Script" uid="uid://par5tqnp814l" path="res://Card Stuff/Player Deck/Scripts/input_manager.gd" id="7_50glp"]
+
 
 [node name="Main" type="Node2D" unique_id=1689550969]
 
