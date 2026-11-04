@@ -1,2 +1,6 @@
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Card Stuff/card_database.gd
+res://Card Stuff/Player Deck/Scripts/card_manager.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/gain_sanity.gd
+res://Card Stuff/Player Deck/Scripts/player_deck.gd
+res://Card Stuff/Player Deck/Scripts/Card.gd

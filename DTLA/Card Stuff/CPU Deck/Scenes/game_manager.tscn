@@ -40,6 +40,9 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1920, 792)
+
 [node name="Main_v2" type="Node2D" unique_id=1840444863]
 script = ExtResource("1_ppfgk")
 
@@ -480,6 +483,16 @@ script = ExtResource("8_xacpi")
 position = Vector2(0, -1.5258789e-05)
 scale = Vector2(1, 1.3257142)
 texture = ExtResource("9_o2qco")
+
+[node name="PlayArea" type="Node2D" parent="Player Objects" unique_id=1314483417]
+
+[node name="Area2D" type="Area2D" parent="Player Objects/PlayArea" unique_id=8798661]
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player Objects/PlayArea/Area2D" unique_id=1254431466]
+position = Vector2(960, 396)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CharmManager" type="Node" parent="." unique_id=974256590]
 

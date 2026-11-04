@@ -3,7 +3,7 @@ extends Node2D
 const CARD_SCENE_PATH = "res://Card Stuff/Player Deck/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
 
-var player_deck = ["Draw 2", "Shift Card", "Add Number", "Subtract Number"]
+var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number"]
 var card_database_reference
 var player_discard = []
 
@@ -31,6 +31,7 @@ func draw_card():
 	new_card.get_node("Name").text = str(card_database_reference.CARDS[card_drawn][0])
 	new_card.get_node("EffectToolTip").text = str(card_database_reference.CARDS[card_drawn][1])
 	new_card.get_node("CardImage").texture = load(card_image_path)
+	new_card.targets = card_database_reference.CARDS[card_drawn][4]
 	$"../../CardManager".add_child(new_card)
 	new_card.name = str(card_database_reference.CARDS[card_drawn][0])
 	$"../PlayerHand".add_card_to_hand(new_card, CARD_DRAW_SPEED)
