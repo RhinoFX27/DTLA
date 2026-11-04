@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://dgt738r2xvt1w" path="res://Text Box Stuff/Scenes/dialogue_player.tscn" id="1_tc88v"]
 [ext_resource type="PackedScene" uid="uid://khqdkiqvai4" path="res://Card Stuff/CPU Deck/Scenes/game_manager.tscn" id="2_0d8f3"]
 
-
 [node name="TestFirstScene" type="Node2D" unique_id=1471795023]
 script = ExtResource("1_1ryln")
 menu_scene_path = "uid://b6ph3ivcjiii2"
