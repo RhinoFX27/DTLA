@@ -39,6 +39,13 @@ func _ready() -> void:
 	row_three = [grid_array[6], grid_array[7], grid_array[8]]
 	line_array = [column_one, column_two, column_three, row_one, row_two, row_three]
 	
+	$"Column Identifiers/Column 1 Indicator".line_info = column_one
+	$"Column Identifiers/Column 2 Indicator".line_info = column_two
+	$"Column Identifiers/Column 3 Indicator".line_info = column_three
+	$"Row Identifiers/Row 1 Indicator".line_info = row_one
+	$"Row Identifiers/Row 2 Indicator".line_info = row_two
+	$"Row Identifiers/Row 3 Indicator".line_info = row_three
+	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
 
 func add_card_to_slot(card, position, new_card):
@@ -53,58 +60,35 @@ func add_card_to_slot(card, position, new_card):
 
 func add_card_to_column(card, column):
 	if column[0].card_in_slot == true:
-		move_column_down(column, true)
+		move_line_over(column, true)
 	column[0].slot_value = card.card_value
 	add_card_to_slot(card, column[0], true)
 
 func add_card_to_row(card, row):
 	if row[0].card_in_slot == true:
-		move_row_over(row, true)
+		move_line_over(row, true)
 	row[0].slot_value = card.card_value
 	add_card_to_slot(card, row[0], true)
 
-func move_column_down(column, card_played):
-	if column[2].card_in_slot and (column[1].card_in_slot or not card_played):
-		column[2].card_in_slot_info.queue_free()
-		cpu_deck_reference.cpu_discard.append(column[2].card_in_slot_info)
-		cpu_deck_reference.cards_in_grid.erase(column[2].card_in_slot_info)
-		column[2].card_in_slot_info = null
-		column[2].card_in_slot = false
+func move_line_over(line, card_played):
+	if line[2].card_in_slot and (line[1].card_in_slot or not card_played):
+		line[2].card_in_slot_info.queue_free()
+		cpu_deck_reference.cpu_discard.append(line[2].card_in_slot_info)
+		cpu_deck_reference.cards_in_grid.erase(line[2].card_in_slot_info)
+		line[2].card_in_slot_info = null
+		line[2].card_in_slot = false
 		if card_played:
 			deal_damage_to_player(1)
 	
-	if column[1].card_in_slot:
-		add_card_to_slot(column[1].card_in_slot_info, column[2], false)
-		column[1].card_in_slot_info = null
-		column[1].card_in_slot = false
+	if line[1].card_in_slot:
+		add_card_to_slot(line[1].card_in_slot_info, line[2], false)
+		line[1].card_in_slot_info = null
+		line[1].card_in_slot = false
 	
-	if column[0].card_in_slot:
-		add_card_to_slot(column[0].card_in_slot_info, column[1], false)
-		column[0].card_in_slot_info = null
-		column[0].card_in_slot = false
-	update_score()
-
-func move_row_over(row, card_played):
-	if row[2].card_in_slot and (row[1].card_in_slot or not card_played):
-		#row[2].card_in_slot_info.queue_free()
-		#cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info)
-		cpu_deck_reference.cpu_discard.append(row[2].card_in_slot_info.raw_card_data)
-		cpu_deck_reference.cards_in_grid.erase(row[2].card_in_slot_info.raw_card_data)
-		row[2].card_in_slot_info.queue_free()
-		row[2].card_in_slot_info = null
-		row[2].card_in_slot = false
-		if card_played:
-			deal_damage_to_player(1)
-	
-	if row[1].card_in_slot:
-		add_card_to_slot(row[1].card_in_slot_info, row[2], false)
-		row[1].card_in_slot_info = null
-		row[1].card_in_slot = false
-	
-	if row[0].card_in_slot:
-		add_card_to_slot(row[0].card_in_slot_info, row[1], false)
-		row[0].card_in_slot_info = null
-		row[0].card_in_slot = false
+	if line[0].card_in_slot:
+		add_card_to_slot(line[0].card_in_slot_info, line[1], false)
+		line[0].card_in_slot_info = null
+		line[0].card_in_slot = false
 	update_score()
 
 func animate_card_to_position(card, new_position, speed):
@@ -259,23 +243,22 @@ func _on_pass_turn_pressed() -> void:
 	score_blackjacks()
 
 func _on_move_row_1_over_pressed() -> void:
-	move_row_over(row_one, false)
+	move_line_over(row_one, false)
 
 func _on_move_row_2_over_pressed() -> void:
-	move_row_over(row_two, false)
+	move_line_over(row_two, false)
 
 func _on_move_row_3_over_pressed() -> void:
-	move_row_over(row_three, false)
+	move_line_over(row_three, false)
 
 func _on_move_column_1_over_pressed() -> void:
-	move_column_down(column_one, false)
+	move_line_over(column_one, false)
 
 func _on_move_column_2_over_pressed() -> void:
-	move_column_down(column_two, false)
+	move_line_over(column_two, false)
 
 func _on_move_column_3_over_pressed() -> void:
-	move_column_down(column_three, false)
-
+	move_line_over(column_three, false)
 
 func _on_hearts_to_diamonds_pressed() -> void:
 	for point in grid_array:

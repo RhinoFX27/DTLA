@@ -1,4 +1,3 @@
-extends Node
 
-func trigger_ability():
-	print("Gain Sanity")
+func trigger_ability(main_reference):
+	main_reference.heal_player(10)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d023dleygkji5"]
+
+[ext_resource type="Script" uid="uid://0t3d8mxkvmvh" path="res://Card Stuff/CPU Deck/Scripts/line_indicator.gd" id="1_yw8ug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(80, 176)
+
+[node name="Row Indicator" type="Node2D" unique_id=2130353518]
+script = ExtResource("1_yw8ug")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=146933290]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=317684771]
+shape = SubResource("RectangleShape2D_3xd07")

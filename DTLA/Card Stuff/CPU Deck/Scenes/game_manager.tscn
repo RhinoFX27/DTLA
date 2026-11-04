@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://dlf534isik5b0" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_1.png" id="13_7dj8v"]
 [ext_resource type="Texture2D" uid="uid://ck1q1qh5rcm3u" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png" id="14_crpsq"]
 [ext_resource type="Texture2D" uid="uid://tm8yq0vpov65" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png" id="15_w1li6"]
+[ext_resource type="PackedScene" uid="uid://cgw27854dccfk" path="res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn" id="20_crpsq"]
+[ext_resource type="PackedScene" uid="uid://d023dleygkji5" path="res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn" id="21_w1li6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
 animations = [{
@@ -55,64 +57,64 @@ script = ExtResource("7_jro45")
 [node name="Buttons" type="Node" parent="." unique_id=741452904]
 
 [node name="Column1" type="TextureButton" parent="Buttons" unique_id=1644008093]
-offset_left = 256.0
-offset_top = 16.0
-offset_right = 384.0
-offset_bottom = 48.0
+offset_left = 304.0
+offset_top = 128.0
+offset_right = 432.0
+offset_bottom = 160.0
 texture_normal = ExtResource("4_deotg")
 texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Column2" type="TextureButton" parent="Buttons" unique_id=2103571632]
-offset_left = 448.0
-offset_top = 16.0
-offset_right = 576.0
-offset_bottom = 48.0
+offset_left = 464.0
+offset_top = 128.0
+offset_right = 592.0
+offset_bottom = 160.0
 texture_normal = ExtResource("4_deotg")
 texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Column3" type="TextureButton" parent="Buttons" unique_id=215543440]
-offset_left = 640.0
-offset_top = 16.0
-offset_right = 768.0
-offset_bottom = 48.0
+offset_left = 624.0
+offset_top = 128.0
+offset_right = 752.0
+offset_bottom = 160.0
 texture_normal = ExtResource("4_deotg")
 texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Row1" type="TextureButton" parent="Buttons" unique_id=1585840164]
-offset_left = 208.0
-offset_top = 64.0
-offset_right = 248.0
-offset_bottom = 248.0
+offset_left = 256.0
+offset_top = 176.0
+offset_right = 296.0
+offset_bottom = 360.0
 texture_normal = ExtResource("5_j22gv")
 texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="Row2" type="TextureButton" parent="Buttons" unique_id=364800764]
-offset_left = 208.0
-offset_top = 304.0
-offset_right = 240.0
-offset_bottom = 480.0
+offset_left = 256.0
+offset_top = 384.0
+offset_right = 288.0
+offset_bottom = 560.0
 texture_normal = ExtResource("5_j22gv")
 texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="Row3" type="TextureButton" parent="Buttons" unique_id=1074132403]
-offset_left = 208.0
-offset_top = 544.0
-offset_right = 240.0
-offset_bottom = 720.0
+offset_left = 256.0
+offset_top = 592.0
+offset_right = 288.0
+offset_bottom = 768.0
 texture_normal = ExtResource("5_j22gv")
 texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="PassTurn" type="Button" parent="Buttons" unique_id=1409569784]
 offset_left = 16.0
-offset_top = 632.0
+offset_top = 680.0
 offset_right = 192.0
-offset_bottom = 719.0
+offset_bottom = 767.0
 text = "No Moves On Board"
 
 [node name="MoveRow1Over" type="Button" parent="Buttons" unique_id=248087822]
@@ -188,10 +190,10 @@ text = "Change Spades to Hearts"
 [node name="Text Boxes" type="Node" parent="." unique_id=64248774]
 
 [node name="Column1Score" type="RichTextLabel" parent="Text Boxes" unique_id=1763295858]
-offset_left = 296.0
-offset_top = 736.0
-offset_right = 344.0
-offset_bottom = 784.0
+offset_left = 344.0
+offset_top = 784.0
+offset_right = 392.0
+offset_bottom = 832.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -201,10 +203,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Column2Score" type="RichTextLabel" parent="Text Boxes" unique_id=1342207135]
-offset_left = 488.0
-offset_top = 736.0
-offset_right = 536.0
-offset_bottom = 784.0
+offset_left = 504.0
+offset_top = 784.0
+offset_right = 552.0
+offset_bottom = 832.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -214,10 +216,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Column3Score" type="RichTextLabel" parent="Text Boxes" unique_id=69194601]
-offset_left = 680.0
-offset_top = 736.0
-offset_right = 728.0
-offset_bottom = 784.0
+offset_left = 664.0
+offset_top = 784.0
+offset_right = 712.0
+offset_bottom = 832.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -227,10 +229,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Row1Score" type="RichTextLabel" parent="Text Boxes" unique_id=1802115686]
-offset_left = 784.0
-offset_top = 128.0
-offset_right = 832.0
-offset_bottom = 176.0
+offset_left = 768.0
+offset_top = 240.0
+offset_right = 816.0
+offset_bottom = 288.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -240,10 +242,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Row2Score" type="RichTextLabel" parent="Text Boxes" unique_id=854351904]
-offset_left = 784.0
-offset_top = 368.0
-offset_right = 832.0
-offset_bottom = 416.0
+offset_left = 768.0
+offset_top = 448.0
+offset_right = 816.0
+offset_bottom = 496.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -253,10 +255,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Row3Score" type="RichTextLabel" parent="Text Boxes" unique_id=648155627]
-offset_left = 784.0
-offset_top = 608.0
-offset_right = 832.0
-offset_bottom = 656.0
+offset_left = 768.0
+offset_top = 656.0
+offset_right = 816.0
+offset_bottom = 704.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -267,9 +269,9 @@ vertical_alignment = 1
 
 [node name="SanityCount" type="RichTextLabel" parent="Text Boxes" unique_id=1522215761]
 offset_left = 16.0
-offset_top = 544.0
+offset_top = 592.0
 offset_right = 192.0
-offset_bottom = 584.0
+offset_bottom = 632.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -279,9 +281,9 @@ horizontal_alignment = 1
 
 [node name="SanityLossIndicator" type="RichTextLabel" parent="Text Boxes" unique_id=616511496]
 offset_left = 16.0
-offset_top = 496.0
+offset_top = 576.0
 offset_right = 192.0
-offset_bottom = 536.0
+offset_bottom = 616.0
 theme_override_colors/default_color = Color(0.93177116, 0.47710133, 1, 1)
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 20
@@ -292,10 +294,10 @@ horizontal_alignment = 1
 script = ExtResource("4_xacpi")
 
 [node name="EnemyHealth" type="RichTextLabel" parent="Text Boxes" unique_id=352820050]
-offset_left = 896.0
-offset_top = 128.0
-offset_right = 1216.0
-offset_bottom = 192.0
+offset_left = 944.0
+offset_top = 144.0
+offset_right = 1264.0
+offset_bottom = 208.0
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/bold_italics_font_size = 24
@@ -303,10 +305,10 @@ theme_override_font_sizes/italics_font_size = 24
 theme_override_font_sizes/mono_font_size = 24
 
 [node name="EnemyHealthLossIndicator" type="RichTextLabel" parent="Text Boxes" unique_id=957411157]
-offset_left = 896.0
-offset_top = 64.0
-offset_right = 1216.0
-offset_bottom = 128.0
+offset_left = 944.0
+offset_top = 80.0
+offset_right = 1264.0
+offset_bottom = 144.0
 theme_override_colors/default_color = Color(1, 0.48518628, 0.34069574, 1)
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 20
@@ -318,43 +320,43 @@ script = ExtResource("4_xacpi")
 [node name="CPU Objects" type="Node" parent="." unique_id=516934468]
 
 [node name="CardSlot0" parent="CPU Objects" unique_id=1632074757 instance=ExtResource("3_hv0bp")]
-position = Vector2(320, 152)
+position = Vector2(368, 264)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot1" parent="CPU Objects" unique_id=1342346838 instance=ExtResource("3_hv0bp")]
-position = Vector2(512, 152)
+position = Vector2(528, 264)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot2" parent="CPU Objects" unique_id=581301961 instance=ExtResource("3_hv0bp")]
-position = Vector2(704, 152)
+position = Vector2(688, 264)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot3" parent="CPU Objects" unique_id=501345494 instance=ExtResource("3_hv0bp")]
-position = Vector2(320, 392)
+position = Vector2(368, 472)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot4" parent="CPU Objects" unique_id=2014594591 instance=ExtResource("3_hv0bp")]
-position = Vector2(512, 392)
+position = Vector2(528, 472)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot5" parent="CPU Objects" unique_id=216146206 instance=ExtResource("3_hv0bp")]
-position = Vector2(704, 392)
+position = Vector2(688, 472)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot6" parent="CPU Objects" unique_id=1693852666 instance=ExtResource("3_hv0bp")]
-position = Vector2(320, 632)
+position = Vector2(368, 680)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot7" parent="CPU Objects" unique_id=2089915510 instance=ExtResource("3_hv0bp")]
-position = Vector2(512, 632)
+position = Vector2(528, 680)
 scale = Vector2(0.5, 0.5)
 
 [node name="CardSlot8" parent="CPU Objects" unique_id=2119538073 instance=ExtResource("3_hv0bp")]
-position = Vector2(704, 632)
+position = Vector2(688, 680)
 scale = Vector2(0.5, 0.5)
 
 [node name="CPUDeck" parent="CPU Objects" unique_id=1168131843 instance=ExtResource("2_tp4qk")]
-position = Vector2(80, 104)
+position = Vector2(128, 216)
 scale = Vector2(0.5, 0.5)
 
 [node name="Control" type="Control" parent="CPU Objects/CPUDeck" unique_id=253962182]
@@ -369,7 +371,7 @@ or columns to push the next
 card  onto that line."
 
 [node name="FalloffIndicator1" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1338666512]
-position = Vector2(320, 728)
+position = Vector2(368, 776)
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
 frame_progress = 0.16361625
@@ -385,7 +387,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator2" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1448762199]
-position = Vector2(512, 728)
+position = Vector2(528, 776)
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
 frame_progress = 0.2108845
@@ -401,7 +403,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator3" type="AnimatedSprite2D" parent="CPU Objects" unique_id=600240260]
-position = Vector2(704, 728)
+position = Vector2(688, 776)
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
 frame_progress = 0.932008
@@ -417,7 +419,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator4" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1078851293]
-position = Vector2(776, 640)
+position = Vector2(760, 688)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
@@ -434,7 +436,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator5" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1774106966]
-position = Vector2(776, 392)
+position = Vector2(760, 472)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
@@ -451,7 +453,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator6" type="AnimatedSprite2D" parent="CPU Objects" unique_id=709264953]
-position = Vector2(776, 152)
+position = Vector2(760, 264)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
@@ -476,15 +478,16 @@ position = Vector2(96, 960)
 script = ExtResource("6_twmhn")
 
 [node name="CharmHolder" type="Node2D" parent="Player Objects" unique_id=1633368897]
-position = Vector2(1760, 296)
+position = Vector2(480, 56)
 script = ExtResource("8_xacpi")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player Objects/CharmHolder" unique_id=1060673740]
-position = Vector2(0, -1.5258789e-05)
-scale = Vector2(1, 1.3257142)
+position = Vector2(3.0517578e-05, 0)
+scale = Vector2(3.328, 0.18285714)
 texture = ExtResource("9_o2qco")
 
 [node name="PlayArea" type="Node2D" parent="Player Objects" unique_id=1314483417]
+visible = false
 
 [node name="Area2D" type="Area2D" parent="Player Objects/PlayArea" unique_id=8798661]
 collision_layer = 16
@@ -494,7 +497,27 @@ collision_mask = 16
 position = Vector2(960, 396)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="CharmManager" type="Node" parent="." unique_id=974256590]
+[node name="Column Identifiers" type="Node" parent="." unique_id=690932025]
+
+[node name="Column 1 Indicator" parent="Column Identifiers" unique_id=2130353518 instance=ExtResource("20_crpsq")]
+position = Vector2(368, 128)
+
+[node name="Column 2 Indicator" parent="Column Identifiers" unique_id=304828910 instance=ExtResource("20_crpsq")]
+position = Vector2(528, 128)
+
+[node name="Column 3 Indicator" parent="Column Identifiers" unique_id=1824823561 instance=ExtResource("20_crpsq")]
+position = Vector2(688, 128)
+
+[node name="Row Identifiers" type="Node" parent="." unique_id=1595171884]
+
+[node name="Row 1 Indicator" parent="Row Identifiers" unique_id=1753499869 instance=ExtResource("21_w1li6")]
+position = Vector2(248, 264)
+
+[node name="Row 2 Indicator" parent="Row Identifiers" unique_id=457458472 instance=ExtResource("21_w1li6")]
+position = Vector2(248, 472)
+
+[node name="Row 3 Indicator" parent="Row Identifiers" unique_id=1561672356 instance=ExtResource("21_w1li6")]
+position = Vector2(248, 680)
 
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]
 [connection signal="pressed" from="Buttons/Column2" to="." method="_on_column_2_pressed"]

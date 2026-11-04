@@ -3,17 +3,20 @@ extends Node2D
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
 const COLLISION_MASK_PLAY_AREA = 16
+const COLLISION_MASK_LINE_INDICATOR = 32
 const DEFAULT_CARD_MOVE_SPEED = 0.1
 
 var card_being_dragged
 var screen_size
 var is_hovering_on_card
 var player_hand_reference
+var main_scene_reference
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	player_hand_reference = $"../Player Objects/PlayerHand"
+	main_scene_reference = $".."
 	$"../InputManager".connect("left_mouse_button_released", on_left_click_released)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,7 +31,17 @@ func start_drag(card):
 
 func finish_drag():
 	card_being_dragged.scale = Vector2(0.55, 0.55)
-	if card_being_dragged.targets:
+	if card_being_dragged.targets == 0:
+		var in_play_area = raycast_check_for_play_area()
+		if in_play_area:
+			card_being_dragged.ability_script.trigger_ability(main_scene_reference)
+			player_hand_reference.remove_card_from_hand(card_being_dragged)
+			card_being_dragged.queue_free()
+			$"..".update_score()
+		else:
+			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
+	
+	elif card_being_dragged.targets == 1:
 		var card_slot_found = raycast_check_for_card_slot()
 		if card_slot_found and card_slot_found.card_in_slot:
 			card_being_dragged.ability_script.trigger_ability(card_slot_found.card_in_slot_info)
@@ -38,15 +51,20 @@ func finish_drag():
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	
-	elif !card_being_dragged.targets:
-		var in_play_area = raycast_check_for_play_area()
-		if in_play_area:
-			card_being_dragged.ability_script.trigger_ability()
-			player_hand_reference.remove_card_from_hand(card_being_dragged)
-			card_being_dragged.queue_free()
-			$"..".update_score()
+	elif card_being_dragged.targets == 2:
+		var target_line = raycast_check_for_line_indicator()
+		if target_line:
+			if target_line.line_info[0].card_in_slot or target_line.line_info[1].card_in_slot or target_line.line_info[2].card_in_slot:
+				card_being_dragged.ability_script.trigger_ability(target_line.line_info, main_scene_reference)
+				player_hand_reference.remove_card_from_hand(card_being_dragged)
+				card_being_dragged.queue_free()
+				$"..".update_score()
+			else:
+				player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
+	
+	card_being_dragged = null
 
 func connect_card_signals(card):
 	card.connect("hovered", on_hovered_over_card)
@@ -107,6 +125,17 @@ func raycast_check_for_play_area():
 	parameters.position = get_global_mouse_position()
 	parameters.collide_with_areas = true
 	parameters.collision_mask = COLLISION_MASK_PLAY_AREA
+	var result = space_state.intersect_point(parameters)
+	if result.size() > 0:
+		return result[0].collider.get_parent()
+	return null
+
+func raycast_check_for_line_indicator():
+	var space_state = get_world_2d().direct_space_state
+	var parameters = PhysicsPointQueryParameters2D.new()
+	parameters.position = get_global_mouse_position()
+	parameters.collide_with_areas = true
+	parameters.collision_mask = COLLISION_MASK_LINE_INDICATOR
 	var result = space_state.intersect_point(parameters)
 	if result.size() > 0:
 		return result[0].collider.get_parent()
