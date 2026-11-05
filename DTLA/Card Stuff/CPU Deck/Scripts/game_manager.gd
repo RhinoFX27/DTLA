@@ -80,9 +80,9 @@ func add_card_to_row(card, row):
 
 func move_line_over(line, card_played):
 	if line[2].card_in_slot and (line[1].card_in_slot or not card_played):
-		line[2].card_in_slot_info.queue_free()
-		cpu_deck_reference.cpu_discard.append(line[2].card_in_slot_info)
+		cpu_deck_reference.cpu_discard.append(line[2].card_in_slot_info.raw_card_data)
 		cpu_deck_reference.cards_in_grid.erase(line[2].card_in_slot_info)
+		line[2].card_in_slot_info.queue_free()
 		line[2].card_in_slot_info = null
 		line[2].card_in_slot = false
 		if card_played:

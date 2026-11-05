@@ -27,14 +27,16 @@ func create_deck():
 	cpu_deck.shuffle()
 
 func draw_card():
-	var card_drawn = cpu_deck.pop_front()
-	cards_in_grid.append(card_drawn)
 	
 	if cpu_deck.size() == 0:
 		cpu_deck = cpu_discard.duplicate()
 		cpu_deck.shuffle()
 		cpu_discard.clear()
 	
+	print(cpu_discard)
+	var card_drawn = cpu_deck.pop_front()
+	cards_in_grid.append(card_drawn)
+	print(card_drawn)
 	var card_scene = preload(CARD_SCENE_PATH)
 	var new_card = card_scene.instantiate()
 	var card_image_path = card_drawn[2]
