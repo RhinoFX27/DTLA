@@ -36,7 +36,7 @@ func animate_card_to_position(card, new_position, speed):
 
 func remove_card_from_hand(card):
 	if card in player_hand:
-		$"../PlayerDeck".player_discard.append(card)
+		$"../PlayerDeck".player_discard.append(card.name)
 		player_hand.erase(card)
 		update_hand_position(DEFAULT_CARD_MOVE_SPEED)
 

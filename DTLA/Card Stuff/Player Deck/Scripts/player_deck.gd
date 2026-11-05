@@ -3,7 +3,7 @@ extends Node2D
 const CARD_SCENE_PATH = "res://Card Stuff/Player Deck/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
 
-var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number"]
+var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number", "Shift Card", "Add Number", "Subtract Number"]
 var card_database_reference
 var player_discard = []
 
@@ -11,15 +11,20 @@ var player_discard = []
 func _ready() -> void:
 	$RichTextLabel.text = str(player_deck.size())
 	card_database_reference = preload("res://Card Stuff/card_database.gd")
+	player_deck.shuffle()
 
 func draw_card():
+	if player_deck.size() == 0 and player_discard.size() == 0:
+		return
+	if player_deck.size() == 0:
+		for card in player_discard:
+			player_deck.append(card)
+		player_discard.clear()
+		player_deck.shuffle()
+	
 	var card_drawn = player_deck[0]
 	player_deck.erase(card_drawn)
 	# If the last card was drawn, disable the deck.
-	if player_deck.size() == 0:
-		$Area2D/CollisionShape2D.disabled = true
-		$Sprite2D.visible = false
-		$RichTextLabel.visible = false
 	
 	$RichTextLabel.text = str(player_deck.size())
 	var card_scene = preload(CARD_SCENE_PATH)

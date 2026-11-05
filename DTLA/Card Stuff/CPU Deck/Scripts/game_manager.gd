@@ -17,6 +17,7 @@ var row_three
 var line_array
 var is_targeting = false
 var cpu_deck_reference
+var player_hand_size = 5
 
 func _ready() -> void:
 	deck_database_reference = preload("res://Card Stuff/card_database.gd")
@@ -47,6 +48,9 @@ func _ready() -> void:
 	$"Row Identifiers/Row 3 Indicator".line_info = row_three
 	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
+	
+	await get_tree().create_timer(1.0).timeout
+	start_turn()
 
 func add_card_to_slot(card, position, new_card):
 	#cpu_deck_reference.cards_in_grid.append(card)
@@ -140,6 +144,14 @@ func update_turn_button():
 		var ratio_blackjack : float = possible_blackjacks / denom
 		var ratio_busts : float = possible_busts / denom
 		$Buttons/PassTurn.add_theme_color_override("font_color", Color(255 * ratio_busts, 255 * ratio_blackjack, 0))
+
+func start_turn():
+	for i in range(player_hand_size):
+		await get_tree().create_timer(0.25).timeout
+		draw_card()
+
+func draw_card():
+	$"Player Objects/PlayerDeck".draw_card()
 
 func _line_array_to_color_helper(index: int) -> Color:
 	var score = calculate_line_score(line_array[index])
@@ -241,6 +253,8 @@ func _on_row_3_pressed() -> void:
 
 func _on_pass_turn_pressed() -> void:
 	score_blackjacks()
+	for card in $"Player Objects/PlayerHand".player_hand:
+		$"Player Objects/PlayerHand".remove_card_from_hand(card)
 
 func _on_move_row_1_over_pressed() -> void:
 	move_line_over(row_one, false)

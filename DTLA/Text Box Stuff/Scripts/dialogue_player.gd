@@ -19,7 +19,7 @@ var textures = {
 	
 	"Monster": {
 		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/Monsters/Armadillo/monster_armadillo_neutral.png"),
-		"angry": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/npc1_insane_testing_image.png")
+		"angry": preload("res://Text Box Stuff/Dialogue Sprites/Monsters/Armadillo/monster_armadillo_angry.png")
 	}
 }
 

@@ -1,10 +1,10 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1793781877
+::res://::1793850053
 cabrini_icon_256.ico::OtherFile::-1::1793773150::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1793773150::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1790880795757653::1793773150::1793773172::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 test_first_scene.gd::GDScript::672039966230063228::1793773150::0::1::::<>Node<><>0<>0<><>::
-test_first_scene.tscn::PackedScene::8735930685030255584::1793773150::0::1::::<><><>0<>0<><>::uid://jtsnup4kaoca::::res://test_first_scene.gd<>uid://dgt738r2xvt1w::::res://Text Box Stuff/Scenes/dialogue_player.tscn<>uid://khqdkiqvai4::::res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+test_first_scene.tscn::PackedScene::8735930685030255584::1793783276::0::1::::<><><>0<>0<><>::uid://jtsnup4kaoca::::res://test_first_scene.gd<>uid://dgt738r2xvt1w::::res://Text Box Stuff/Scenes/dialogue_player.tscn<>uid://khqdkiqvai4::::res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 ::res://Card Stuff/::1793777894
 card_database.gd::GDScript::4753062372602997428::1793777894::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://Card Stuff/CPU Deck/::1793773150
@@ -180,8 +180,8 @@ dialogue_manager.tscn::PackedScene::8952019292292871727::1793773150::0::1::::<><
 dialogue_player.tscn::PackedScene::7621612997023067406::1793773150::0::1::::<><><>0<>0<><>::uid://hurn3pcg36u7::::res://Text Box Stuff/Scripts/dialogue_player.gd<>uid://b1w0jojk10yqm::::res://Text Box Stuff/Scenes/the_text.tscn
 tester_for_dialogue.tscn::PackedScene::7691886753683949214::1793773150::0::1::::<><><>0<>0<><>::uid://cim830i6ycjwe::::res://Text Box Stuff/Scripts/tester_for_dialogue.gd<>uid://dgt738r2xvt1w::::res://Text Box Stuff/Scenes/dialogue_player.tscn
 the_text.tscn::PackedScene::4258281675555815412::1793773150::0::1::::<><><>0<>0<><>::uid://cxype20m7nnfb::::res://Text Box Stuff/Scripts/the_text.gd
-::res://Text Box Stuff/Scripts/::1793773150
+::res://Text Box Stuff/Scripts/::1793783276
 dialogue_manager.gd::GDScript::8258820919646203327::1793773150::0::1::::<>Node<><>0<>0<><>::
-dialogue_player.gd::GDScript::533666358671111940::1793773150::0::1::::<>CanvasLayer<><>0<>0<><>::
+dialogue_player.gd::GDScript::533666358671111940::1793783276::0::1::::<>CanvasLayer<><>0<>0<><>::
 tester_for_dialogue.gd::GDScript::5361179639412657796::1793773150::0::1::::<>Node2D<><>0<>0<><>::
 the_text.gd::GDScript::6437649192564576391::1793773150::0::1::::<>CanvasLayer<><>0<>0<><>::
