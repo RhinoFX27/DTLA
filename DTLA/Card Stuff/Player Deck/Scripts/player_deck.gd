@@ -2,6 +2,7 @@ extends Node2D
 
 const CARD_SCENE_PATH = "res://Card Stuff/Player Deck/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
+const HAND_MAX = 10
 
 var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number", "Shift Card", "Add Number", "Subtract Number"]
 var card_database_reference
@@ -16,16 +17,18 @@ func _ready() -> void:
 func draw_card():
 	if player_deck.size() == 0 and player_discard.size() == 0:
 		return
+	if $"../PlayerHand".player_hand.size() == HAND_MAX:
+		return
 	if player_deck.size() == 0:
 		for card in player_discard:
 			player_deck.append(card)
 		player_discard.clear()
 		player_deck.shuffle()
+		$RichTextLabel.text = str(player_deck.size())
+		print("Deck size 0")
 	
 	var card_drawn = player_deck[0]
 	player_deck.erase(card_drawn)
-	# If the last card was drawn, disable the deck.
-	
 	$RichTextLabel.text = str(player_deck.size())
 	var card_scene = preload(CARD_SCENE_PATH)
 	var new_card = card_scene.instantiate()

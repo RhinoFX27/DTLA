@@ -34,8 +34,9 @@ func finish_drag():
 	if card_being_dragged.targets == 0:
 		var in_play_area = raycast_check_for_play_area()
 		if in_play_area:
-			card_being_dragged.ability_script.trigger_ability(main_scene_reference)
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
+			card_being_dragged.ability_script.trigger_ability(main_scene_reference)
+			#player_hand_reference.remove_card_from_hand(card_being_dragged)
 			$"..".update_score()
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)

@@ -49,8 +49,12 @@ func _ready() -> void:
 	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
 	
-	await get_tree().create_timer(1.0).timeout
+	await start_timer(1.0)
 	start_turn()
+
+func start_timer(time):
+	print("Timer started for: " + str(time))
+	await get_tree().create_timer(time).timeout
 
 func add_card_to_slot(card, position, new_card):
 	#cpu_deck_reference.cards_in_grid.append(card)
@@ -147,7 +151,7 @@ func update_turn_button():
 
 func start_turn():
 	for i in range(player_hand_size):
-		await get_tree().create_timer(0.25).timeout
+		await start_timer(0.3)
 		draw_card()
 
 func draw_card():
@@ -254,13 +258,13 @@ func _on_row_3_pressed() -> void:
 func _on_pass_turn_pressed() -> void:
 	score_blackjacks()
 	
-	await get_tree().create_timer(1.0).timeout
+	await start_timer(1.0)
 	
 	for i in range($"Player Objects/PlayerHand".player_hand.size()):
-		await get_tree().create_timer(0.1).timeout
+		await start_timer(0.1)
 		$"Player Objects/PlayerHand".remove_card_from_hand($"Player Objects/PlayerHand".player_hand[0])
 	
-	await get_tree().create_timer(1.0).timeout
+	await start_timer(1.0)
 	start_turn()
 
 func _on_move_row_1_over_pressed() -> void:
