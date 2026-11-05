@@ -36,8 +36,9 @@ func animate_card_to_position(card, new_position, speed):
 
 func remove_card_from_hand(card):
 	if card in player_hand:
-		$"../PlayerDeck".player_discard.append(card.name)
+		$"../PlayerDeck".player_discard.append(card.get_node("Name").text)
 		player_hand.erase(card)
+		card.queue_free()
 		update_hand_position(DEFAULT_CARD_MOVE_SPEED)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

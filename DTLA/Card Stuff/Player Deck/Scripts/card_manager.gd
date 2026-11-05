@@ -36,7 +36,6 @@ func finish_drag():
 		if in_play_area:
 			card_being_dragged.ability_script.trigger_ability(main_scene_reference)
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
-			card_being_dragged.queue_free()
 			$"..".update_score()
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
@@ -46,7 +45,6 @@ func finish_drag():
 		if card_slot_found and card_slot_found.card_in_slot:
 			card_being_dragged.ability_script.trigger_ability(card_slot_found.card_in_slot_info)
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
-			card_being_dragged.queue_free()
 			$"..".update_score()
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
@@ -57,7 +55,6 @@ func finish_drag():
 			if target_line.line_info[0].card_in_slot or target_line.line_info[1].card_in_slot or target_line.line_info[2].card_in_slot:
 				card_being_dragged.ability_script.trigger_ability(target_line.line_info, main_scene_reference)
 				player_hand_reference.remove_card_from_hand(card_being_dragged)
-				card_being_dragged.queue_free()
 				$"..".update_score()
 			else:
 				player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)

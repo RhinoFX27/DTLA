@@ -253,8 +253,15 @@ func _on_row_3_pressed() -> void:
 
 func _on_pass_turn_pressed() -> void:
 	score_blackjacks()
-	for card in $"Player Objects/PlayerHand".player_hand:
-		$"Player Objects/PlayerHand".remove_card_from_hand(card)
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	for i in range($"Player Objects/PlayerHand".player_hand.size()):
+		await get_tree().create_timer(0.1).timeout
+		$"Player Objects/PlayerHand".remove_card_from_hand($"Player Objects/PlayerHand".player_hand[0])
+	
+	await get_tree().create_timer(1.0).timeout
+	start_turn()
 
 func _on_move_row_1_over_pressed() -> void:
 	move_line_over(row_one, false)
