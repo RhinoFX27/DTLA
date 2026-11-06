@@ -1,2 +1,15 @@
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Card Stuff/Player Deck/Scripts/CardEffects/add_number.gd
+res://Card Stuff/Player Deck/Scripts/card_manager.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/remove_card.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/subtract_number.gd
+res://Card Stuff/card_database.gd
+res://Card Stuff/Player Deck/Scripts/player_deck.gd
+res://Card Stuff/Player Deck/Scripts/input_manager.gd
 res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Main Menu/Scripts/main_menu.gd
+res://Card Stuff/Player Deck/Scripts/player_hand.gd
+res://Main Menu/Scripts/tentacle.gd
+res://Card Stuff/Player Deck/Scripts/Card.gd
+res://Card Stuff/CPU Deck/Scripts/cpu_card.gd

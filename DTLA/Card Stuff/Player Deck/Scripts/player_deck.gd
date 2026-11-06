@@ -4,7 +4,7 @@ const CARD_SCENE_PATH = "res://Card Stuff/Player Deck/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
 const HAND_MAX = 10
 
-var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number", "Shift Card", "Add Number", "Subtract Number"]
+var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number", "Shift Card", "Add Number", "Subtract Number", "Remove Card"]
 var card_database_reference
 var player_discard = []
 
@@ -14,19 +14,25 @@ func _ready() -> void:
 	card_database_reference = preload("res://Card Stuff/card_database.gd")
 	player_deck.shuffle()
 
+# Draws a card from the player deck.
 func draw_card():
+	# Prevents the player from drawing if they have no cards in their deck or in discard.
 	if player_deck.size() == 0 and player_discard.size() == 0:
 		return
+	
+	# Prevents the player from drawing if they are at max hand size.
 	if $"../PlayerHand".player_hand.size() == HAND_MAX:
 		return
+	
+	# Reshuffles deck.
 	if player_deck.size() == 0:
 		for card in player_discard:
 			player_deck.append(card)
 		player_discard.clear()
 		player_deck.shuffle()
 		$RichTextLabel.text = str(player_deck.size())
-		print("Deck size 0")
 	
+	# Instantiates card from database.
 	var card_drawn = player_deck[0]
 	player_deck.erase(card_drawn)
 	$RichTextLabel.text = str(player_deck.size())

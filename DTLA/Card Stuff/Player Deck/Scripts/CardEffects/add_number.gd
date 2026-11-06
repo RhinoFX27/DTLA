@@ -1,6 +1,7 @@
 extends Node
 
-func trigger_ability(card):
+func trigger_ability(target_slot):
+	var card = target_slot.card_in_slot_info
 	if card.get_node("Rank").text == "K":
 		card.get_node("Rank").text = "A"
 		card.card_value = 1

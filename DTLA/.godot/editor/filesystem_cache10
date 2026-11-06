@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1793904085
+::res://::1793915984
 cabrini_icon_256.ico::OtherFile::-1::1793745179::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1793745179::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1790880795757653::1791918380::1791918454::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
@@ -14,11 +14,11 @@ cpu_card.tscn::PackedScene::9044444475123940848::1793745179::0::1::::<><><>0<>0<
 cpu_deck.tscn::PackedScene::1237981253494213452::1793745179::0::1::::<><><>0<>0<><>::uid://bnaiv7ky3qdl3::::res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd<>uid://c000x6xpddcn2::::res://Card Stuff/Sprites/Card Suit Sprites/dtla_cardback.png
 game_manager.tscn::PackedScene::21097542596226389::1793904052::0::1::::<><><>0<>0<><>::uid://58xbwv6xhvlo::::res://Card Stuff/CPU Deck/Scripts/game_manager.gd<>uid://rvxmuff0h46s::::res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn<>uid://bk7hs0d4f4h1g::::res://Card Stuff/Player Deck/Scenes/card_slot.tscn<>uid://gmjxp2uigtrd::::res://Card Stuff/Player Deck/Scenes/deck.tscn<>uid://byj7smmndef74::::res://Card Stuff/Sprites/Button Sprites/column_button_texture.png<>uid://p3qksny7q7pj::::res://Card Stuff/CPU Deck/Scripts/damage_indicator.gd<>uid://par5tqnp814l::::res://Card Stuff/Player Deck/Scripts/input_manager.gd<>uid://dgv4t7j5s86on::::res://Card Stuff/Sprites/Button Sprites/row_button_texture.png<>uid://csa3ufdjcc2ff::::res://Card Stuff/Sprites/Button Sprites/column_button_texture_release.png<>uid://ddddsmw23ds6::::res://Card Stuff/Sprites/Button Sprites/column_button_texture_hover.png<>uid://bxa5q0dckpr4e::::res://Card Stuff/Player Deck/Scripts/player_hand.gd<>uid://opeho03bp384::::res://Card Stuff/Player Deck/Scripts/card_manager.gd<>uid://dcbb32auujmh2::::res://Card Stuff/Sprites/Button Sprites/row_button_texture_hover.png<>uid://c6tni7p5admav::::res://Keychains/Scripts/charm_holder.gd<>uid://1jme0h40wt4l::::res://Card Stuff/Sprites/Button Sprites/row_button_texture_press.png<>uid://br717400hnrva::::res://Card Stuff/Sprites/CardSlot.png<>uid://dlf534isik5b0::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_1.png<>uid://ck1q1qh5rcm3u::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png<>uid://tm8yq0vpov65::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png<>uid://cgw27854dccfk::::res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn<>uid://d023dleygkji5::::res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn
 row_identifier.tscn::PackedScene::8971427359603843586::1793904052::0::1::::<><><>0<>0<><>::uid://0t3d8mxkvmvh::::res://Card Stuff/CPU Deck/Scripts/line_indicator.gd
-::res://Card Stuff/CPU Deck/Scripts/::1793904052
+::res://Card Stuff/CPU Deck/Scripts/::1793906168
 cpu_card.gd::GDScript::7630462949784629094::1793745179::0::1::::<>Node2D<><>0<>0<><>::
-cpu_deck.gd::GDScript::3299400585925405662::1793745179::0::1::::<>Node2D<><>0<>0<><>::
+cpu_deck.gd::GDScript::3299400585925405662::1793905476::0::1::::<>Node2D<><>0<>0<><>::
 damage_indicator.gd::GDScript::1111625528144111175::1793745179::0::1::::<>RichTextLabel<><>0<>0<><>::
-game_manager.gd::GDScript::2175189241046607264::1793904052::0::1::::<>Node<><>0<>0<><>::
+game_manager.gd::GDScript::2175189241046607264::1793906168::0::1::::<>Node<><>0<>0<><>::
 line_indicator.gd::GDScript::1795651454324546857::1793904052::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Card Stuff/Player Deck/::1791918380
 ::res://Card Stuff/Player Deck/Scenes/::1793904052

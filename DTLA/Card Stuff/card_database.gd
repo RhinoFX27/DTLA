@@ -3,7 +3,8 @@ const CARDS = { # Card Name, Effect Tooltip, Sprite Filepath, Effect Code Filepa
 	"Shift Card" :["Shift Card", "Move a column down or a row over one space.", "res://Card Stuff/Sprites/Player Card Sprites/shift_placeholder_dtla.png", "res://Card Stuff/Player Deck/Scripts/CardEffects/shift_card.gd", 2],
 	"Add Number" :["Add Number", "Add one to a chosen card.", "res://Card Stuff/Sprites/Player Card Sprites/add_placeholder_dtla.png", "res://Card Stuff/Player Deck/Scripts/CardEffects/add_number.gd", 1],
 	"Subtract Number" :["Subtract Number", "Subtract one from a chosen card.", "res://Card Stuff/Sprites/Player Card Sprites/subtract_placeholder_dtla.png", "res://Card Stuff/Player Deck/Scripts/CardEffects/subtract_number.gd", 1],
-	"Gain Sanity" :["Gain Sanity", "Gain 10 sanity.", "res://Card Stuff/Sprites/Player Card Sprites/shift_placeholder_dtla.png", "res://Card Stuff/Player Deck/Scripts/CardEffects/gain_sanity.gd", 0]
+	"Gain Sanity" :["Gain Sanity", "Gain 10 sanity.", "res://Card Stuff/Sprites/Player Card Sprites/shift_placeholder_dtla.png", "res://Card Stuff/Player Deck/Scripts/CardEffects/gain_sanity.gd", 0],
+	"Remove Card" :["Remove Card", "Remove a card from a slot.", "res://Card Stuff/Sprites/Player Card Sprites/card_placeholder_dtla.png", "res://Card Stuff/Player Deck/Scripts/CardEffects/remove_card.gd", 1]
 }
 
 const CPUCARDS = { # Rank, Suit, Sprite for Suit, Card Score Value

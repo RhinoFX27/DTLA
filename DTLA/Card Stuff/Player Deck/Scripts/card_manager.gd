@@ -25,12 +25,17 @@ func _process(delta: float) -> void:
 		var mouse_pos = get_global_mouse_position()
 		card_being_dragged.position = Vector2(clamp(mouse_pos.x, 0, screen_size.x), clamp(mouse_pos.y, 0, screen_size.y))
 
+# Starts dragging the card.
 func start_drag(card):
 	card.scale = Vector2(0.5, 0.5)
 	card_being_dragged = card
 
+# Finish dragging the card.
 func finish_drag():
+	# Resize the card.
 	card_being_dragged.scale = Vector2(0.55, 0.55)
+	
+	# Ability activation for non-targeting cards.
 	if card_being_dragged.targets == 0:
 		var in_play_area = raycast_check_for_play_area()
 		if in_play_area:
@@ -41,15 +46,17 @@ func finish_drag():
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	
+	# Ability activation for card targeting cards.
 	elif card_being_dragged.targets == 1:
 		var card_slot_found = raycast_check_for_card_slot()
 		if card_slot_found and card_slot_found.card_in_slot:
-			card_being_dragged.ability_script.trigger_ability(card_slot_found.card_in_slot_info)
+			card_being_dragged.ability_script.trigger_ability(card_slot_found)
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
 			$"..".update_score()
 		else:
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	
+	# Ability activation for line targeting cards.
 	elif card_being_dragged.targets == 2:
 		var target_line = raycast_check_for_line_indicator()
 		if target_line:
@@ -64,19 +71,23 @@ func finish_drag():
 	
 	card_being_dragged = null
 
+# Connects signals for hovering over cards.
 func connect_card_signals(card):
 	card.connect("hovered", on_hovered_over_card)
 	card.connect("hovered_off", on_hovered_off_card)
 
+# Finishes draging a card.
 func on_left_click_released():
 	if card_being_dragged:
 		finish_drag()
 
+# Starts the hover state for cards.
 func on_hovered_over_card(card):
 	if !is_hovering_on_card:
 		is_hovering_on_card = true
 		highlight_card(card, true) # Double check this
 
+# Ends the hover state for cards.
 func on_hovered_off_card(card):
 	highlight_card(card, false)
 	# Check if hovered off card straight on to another card
@@ -86,6 +97,7 @@ func on_hovered_off_card(card):
 	else:
 		is_hovering_on_card = false
 
+# Scales the card for the highlighting.
 func highlight_card(card, hovered):
 	if hovered:
 		card.scale = Vector2(0.55, 0.55)
@@ -106,6 +118,7 @@ func raycast_check_for_card():
 		return get_card_with_highest_z_index(result)
 	return null
 
+# Checks to see if card slot is under cursor.
 func raycast_check_for_card_slot():
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()
@@ -117,6 +130,7 @@ func raycast_check_for_card_slot():
 		return result[0].collider.get_parent()
 	return null
 
+# Checks to see if play area is under cursor.
 func raycast_check_for_play_area():
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()
@@ -128,6 +142,7 @@ func raycast_check_for_play_area():
 		return result[0].collider.get_parent()
 	return null
 
+# Checks to see if line indicator is under cursor.
 func raycast_check_for_line_indicator():
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()

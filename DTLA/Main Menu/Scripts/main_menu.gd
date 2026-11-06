@@ -6,12 +6,6 @@ extends Node2D
 func _ready() -> void:
 	play_button.connect("pressed", _on_play_button_pressed)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_play_button_pressed() -> void:
 	print("Loading first scene")
 	get_tree().paused = false
