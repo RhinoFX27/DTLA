@@ -1,7 +1,12 @@
-extends Area2D
+extends Node2D
 class_name MapRoom
 
-signal roomClicked(room: MapRoom, type: MapMaster.RType, apex: ApexNode)
+signal roomClicked(room: MapRoom, type: MapMaster.RType)
+
+@onready var area_holder: Area2D = $Area2D
+@onready var icon_holder: Sprite2D = $Icon
+@onready var name_holder: Label = $Name
+@onready var door_holder: MapDoor = $Door
 
 # Coordinates for player animation tweening
 @export var snag_outer: Vector2
@@ -14,32 +19,24 @@ signal roomClicked(room: MapRoom, type: MapMaster.RType, apex: ApexNode)
 var room_name: String
 var room_icon: CompressedTexture2D
 
-var icon_holder: Sprite2D
-var name_holder: Label
-var door_holder: MapDoor
-
 var fade_tween: Tween
 
 func _ready() -> void:
-	# Fetch unique room icon sprite node
-	icon_holder = get_node("Icon")
-	name_holder = get_node("Name")
-	door_holder = get_node("Door")
-	
 	name_holder.text = get_name()
 	name_holder.modulate.a = 0.0
 	
-	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(_on_mouse_exited)
+	area_holder.mouse_entered.connect(_on_mouse_entered)
+	area_holder.mouse_exited.connect(_on_mouse_exited)
+	area_holder.input_event.connect(_on_area_input)
 	
 	float_icon()
 
 # Gets called when room Area2D is clicked, emits signal to MapMaster, handles input
-func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void:
+func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if room_type != MapMaster.RType.EXPLORED:
-				roomClicked.emit(self, room_type, room_apex)
+				roomClicked.emit(self, room_type)
 				viewport.set_input_as_handled()
 	
 

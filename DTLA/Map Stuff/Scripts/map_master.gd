@@ -5,6 +5,8 @@ class_name MapMaster
 # the NONE room type must remain at index 0
 enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, EXPLORED}
 
+@onready var player_star: PlayerStar = $PlayerStar
+
 # Paths to floor layout scenes {FloorID, Path}
 var layout_dict: Dictionary[int, String] = {
 	1 : "res://Map Stuff/Scenes/playtest_layout.tscn", # Playtest Layout
@@ -17,15 +19,12 @@ var layout_weights: Dictionary[RType, int] = {
 	RType.E_COMBAT : 20
 }
 
-# Debug Lable/Button
-@onready var label: Label = $Label
-@onready var button: Button = $Button
+# Debug Harness
 var test_harness : PackedScene = preload("res://test_first_scene.tscn")
-
-@onready var player_star: PlayerStar = $PlayerStar
 
 var curr_room: MapRoom
 var curr_layout: Node2D
+
 var rng := RandomNumberGenerator.new()
 var control_lock: bool = true
 
@@ -33,8 +32,6 @@ var control_lock: bool = true
 func _ready() -> void:
 	var init_layout: int = randi_range(1, layout_dict.size())
 	
-	label.visible = false
-	button.visible = false
 	player_star.visible = false
 	
 	spawnLayout(init_layout)
@@ -49,7 +46,7 @@ func spawnLayout(room_id: int) -> void:
 	
 	curr_layout = scene
 	
-	var sprite: Sprite2D = scene.get_node("FloorPlan")
+	var rooms: Node2D = scene.get_node("Rooms")
 	var init_apex: ApexNode = scene.get_node("ApexNodes/Apex1")
 	
 	player_star.global_position = init_apex.global_position
@@ -58,7 +55,7 @@ func spawnLayout(room_id: int) -> void:
 	player_star.visible = true
 	
 	# Randomly asign room types to existing rooms, scales to added types automatically
-	for child in sprite.get_children():
+	for child in rooms.get_children():
 		if child.room_type == RType.NONE:
 			child.room_type = get_room()
 			
@@ -85,7 +82,6 @@ func update_room_visuals(room: MapRoom) -> void:
 			room.room_icon = null
 	
 	room.icon_holder.texture = room.room_icon
-	room.icon_holder.scale = Vector2(3,3)
 	
 # Helper function to assign RTypes
 func get_room() -> RType:
@@ -106,7 +102,7 @@ func get_room() -> RType:
 	return RType.NONE
 
 # Reciving Function for layout rooms being clicked; Adjust function as needed (Scene shifts, etc.)
-func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
+func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	if control_lock:
 		return
 	
@@ -118,19 +114,6 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 	
 	room_dialogue_config = get_random_config(room_type)
 	
-	match room_type:
-		RType.COMBAT:
-			label.text = "This is a combat room! Lucky you, there's nothing to fight yet ;3"
-			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
-		RType.E_COMBAT:
-			label.text = "Pretend I have horns for the elite =:3"
-			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
-		RType.EVENT:
-			label.text = "A whole slew of things could happen here! For now... you get me :3"
-			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
-		RType.BOSS:
-			label.text = "The boss is me! Rawr >:3"
-	
 	# Move player outside the room, then inside the room
 	await player_star.move_star(room, "Outer")
 	await room.open_door()
@@ -140,9 +123,6 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 	
 	# Tween to animate Map closing / shrinking down
 	await tween_map("Shrink")
-	
-	#label.visible = true # CHANGES FOR PLAYTEST
-	#button.visible = true
 	
 	inst.dialogue_config = room_dialogue_config
 	inst.encounter_finished.connect(_on_encounter_resolved)
@@ -185,29 +165,6 @@ func _on_encounter_resolved() -> void:
 	if curr_room:
 		curr_room.room_type = RType.EXPLORED
 		update_room_visuals(curr_room)
-	
-	label.visible = false
-	button.visible = false
-	
-	await tween_map("Grow")
-	
-	# Move player star back out of the current room
-	player_star.visible = true
-	
-	await player_star.move_star(curr_room, "Outer")
-	await curr_room.close_door()
-	
-	curr_room = null
-	control_lock = false
-
-
-# Bebug Button pressed call; brings the map back up
-func _on_button_pressed() -> void:
-	curr_room.room_type = RType.EXPLORED
-	update_room_visuals(curr_room)
-	
-	label.visible = false
-	button.visible = false
 	
 	await tween_map("Grow")
 	

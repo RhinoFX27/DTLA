@@ -4,33 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cqcp8xmvfxb76" path="res://Map Stuff/Sprites/player_star.png" id="2_yi2r8"]
 [ext_resource type="Script" uid="uid://bya3vsfxkwssm" path="res://Map Stuff/Scripts/player_star.gd" id="3_osid0"]
 
-
-[sub_resource type="LabelSettings" id="LabelSettings_l2y1n"]
-font_size = 45
-font_color = Color(1, 1, 1, 0.4)
-
 [node name="MapMaster" type="Node2D" unique_id=2013081540]
 script = ExtResource("1_02rjd")
-
-[node name="Label" type="Label" parent="." unique_id=1228244023]
-visible = false
-offset_left = -802.0
-offset_top = -32.0
-offset_right = 807.0
-offset_bottom = 31.0
-text = "Prentend I have horns for the elite =:3"
-label_settings = SubResource("LabelSettings_l2y1n")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Button" type="Button" parent="." unique_id=513729328]
-visible = false
-offset_left = -110.0
-offset_top = 50.0
-offset_right = 109.0
-offset_bottom = 108.0
-theme_override_font_sizes/font_size = 35
-text = "Back to Map"
 
 [node name="PlayerStar" type="Sprite2D" parent="." unique_id=1011367612]
 visible = false
@@ -43,5 +18,3 @@ script = ExtResource("3_osid0")
 position = Vector2(960, 480)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=176464125]
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
