@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1794179792
+::res://::1794242211
 cabrini_icon_256.ico::OtherFile::-1::1793939685::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1793939685::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1790880795757653::1792190357::1792190522::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
@@ -114,16 +114,16 @@ PlayButtonCorrupt.png::CompressedTexture2D::5965535964533659549::1793939685::179
 QuickVignette2.png::CompressedTexture2D::1495785664174398365::1793939685::1794164578::1::::<><><>0<>0<>632c85662ce4604602f2adc8974bfddc<>res://.godot/imported/QuickVignette2.png-943fb9eef7da1803962a4e43f5ee21d3.ctex::
 QuickVignette.png::CompressedTexture2D::7768870692256327795::1793939685::1794164578::1::::<><><>0<>0<>04841a07998459b545bca9e29365ddbe<>res://.godot/imported/QuickVignette.png-c29caccbdd49da3cafc062180e109c51.ctex::
 tentacle.png::CompressedTexture2D::4877051977765349638::1793939685::1794164578::1::::<><><>0<>0<>3d8402bdbc2ea9505bf6098c3e285b68<>res://.godot/imported/tentacle.png-5f2db36dd0a2c040d01767837aadc166.ctex::
-::res://Map Stuff/::1793939685
-::res://Map Stuff/Scenes/::1794179516
+::res://Map Stuff/::1794242181
+::res://Map Stuff/Scenes/::1794242023
 map_master.tscn::PackedScene::366197000934972227::1794164558::0::1::::<><><>0<>0<><>::uid://bcfmctmvmyep0::::res://Map Stuff/Scripts/map_master.gd<>uid://cqcp8xmvfxb76::::res://Map Stuff/Sprites/player_star.png<>uid://bya3vsfxkwssm::::res://Map Stuff/Scripts/player_star.gd
-map_room.tscn::PackedScene::6556987916745518117::1794179499::0::1::::<><><>0<>0<><>::uid://cyxmm02nfm54g::::res://Map Stuff/Scripts/map_room.gd<>uid://dng2j85kqwun3::::res://Map Stuff/Scripts/map_door.gd
-playtest_layout.tscn::PackedScene::7898072099363955806::1794179516::0::1::::<><><>0<>0<><>::uid://w332xpmwcvim::::res://Map Stuff/Sprites/playtest_layout.jpg<>uid://be5nrt6egsq64::::res://Map Stuff/Scripts/apex_node.gd<>uid://c0oivr0p4e022::::res://Map Stuff/Scenes/map_room.tscn
-::res://Map Stuff/Scripts/::1794172429
+map_room.tscn::PackedScene::6556987916745518117::1794242023::0::1::::<><><>0<>0<><>::uid://cyxmm02nfm54g::::res://Map Stuff/Scripts/map_room.gd<>uid://dng2j85kqwun3::::res://Map Stuff/Scripts/map_door.gd
+playtest_layout.tscn::PackedScene::7898072099363955806::1794242023::0::1::::<><><>0<>0<><>::uid://w332xpmwcvim::::res://Map Stuff/Sprites/playtest_layout.jpg<>uid://be5nrt6egsq64::::res://Map Stuff/Scripts/apex_node.gd<>uid://c0oivr0p4e022::::res://Map Stuff/Scenes/map_room.tscn
+::res://Map Stuff/Scripts/::1794242023
 apex_node.gd::GDScript::2729928116292447531::1793939685::0::1::::ApexNode<>Marker2D<><>0<>0<><>::
-map_door.gd::GDScript::8085760495939232534::1793939685::0::1::::MapDoor<>Line2D<><>0<>0<><>::
-map_master.gd::GDScript::2537853452692906183::1794172429::0::1::::MapMaster<>Node2D<><>0<>0<><>::
-map_room.gd::GDScript::6505605691873732840::1794167894::0::1::::MapRoom<>Node2D<><>0<>0<><>::
+map_door.gd::GDScript::8085760495939232534::1794189891::0::1::::MapDoor<>Line2D<><>0<>0<><>::
+map_master.gd::GDScript::2537853452692906183::1794242023::0::1::::MapMaster<>Node2D<><>0<>0<><>::
+map_room.gd::GDScript::6505605691873732840::1794242023::0::1::::MapRoom<>Node2D<><>0<>0<><>::
 map_tentacle.gd::GDScript::284322109031760869::1794166758::0::1::::MapTentacle<>Line2D<><>0<>0<><>::
 player_star.gd::GDScript::4072691462678930984::1793939685::0::1::::PlayerStar<>Sprite2D<><>0<>0<><>::
 shape_util.gd::GDScript::2544670656837046921::1794167853::0::1::::ShapeUtil<>RefCounted<><>0<>0<><>::

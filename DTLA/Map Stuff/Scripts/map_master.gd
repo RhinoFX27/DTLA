@@ -1,9 +1,16 @@
 extends Node2D
 class_name MapMaster
 
-# Room Type, if more room types are added, make sure that BOSS and EXPLORED tags stay in the rightmost space
-# the NONE room type must remain at index 0
 enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, INFECTED, EXPLORED}
+
+const ICONS: Dictionary[RType, Resource] = {
+	RType.COMBAT: preload("res://Map Stuff/Sprites/combat_icon.svg"),
+	RType.E_COMBAT: preload("res://Map Stuff/Sprites/elite_icon.svg"),
+	RType.EVENT: preload("res://Map Stuff/Sprites/event_icon.svg"),
+	RType.BOSS: preload("res://Map Stuff/Sprites/boss_icon.svg"),
+	RType.INFECTED: preload("res://Map Stuff/Sprites/infected_icon.svg"),
+	RType.EXPLORED: preload("res://Map Stuff/Sprites/explored_icon.svg"),
+}
 
 @onready var player_star: PlayerStar = $PlayerStar
 
@@ -16,7 +23,7 @@ var layout_dict: Dictionary[int, String] = {
 var layout_weights: Dictionary[RType, int] = {
 	RType.COMBAT : 50,
 	RType.EVENT : 30,
-	RType.E_COMBAT : 20
+	RType.E_COMBAT : 20,
 }
 
 # Debug Harness
@@ -38,12 +45,10 @@ func _ready() -> void:
 
 # Spawns new floor layout from "layout_dict" from FloorID
 func spawnLayout(room_id: int) -> void:
-	var scene_path: String = layout_dict[room_id]
-	var layout_scene: PackedScene = load(scene_path)
+	var layout_scene: PackedScene = load(layout_dict[room_id])
 	var scene := layout_scene.instantiate()
 	
 	add_child(scene)
-	
 	curr_layout = scene
 	
 	var rooms: Node2D = scene.get_node("Rooms")
@@ -60,45 +65,31 @@ func spawnLayout(room_id: int) -> void:
 			child.room_type = get_room()
 			
 		update_room_visuals(child)
-		child.room_name = child.get_name()
 		child.roomClicked.connect(_on_room_clicked)
+		child.type_changed.connect(update_room_visuals)
 		
 	control_lock = false
 
 # Updates icon texture for a specified room based on assigned RType
 func update_room_visuals(room: MapRoom) -> void:
-	match room.room_type:
-		RType.COMBAT:
-			room.room_icon = load("res://Map Stuff/Sprites/combat_icon.svg")
-		RType.E_COMBAT:
-			room.room_icon = load("res://Map Stuff/Sprites/elite_icon.svg")
-		RType.EVENT:
-			room.room_icon = load("res://Map Stuff/Sprites/event_icon.svg")
-		RType.BOSS:
-			room.room_icon = load("res://Map Stuff/Sprites/boss_icon.svg")
-		RType.INFECTED:
-			room.room_icon = load("res://Map Stuff/Sprites/infected_icon.svg")
-			room.sprout_tentacles()
-		RType.EXPLORED:
-			room.room_icon = load("res://Map Stuff/Sprites/explored_icon.svg")
-		_:
-			room.room_icon = null
+	room.icon_holder.texture = ICONS.get(room.room_type)
 	
-	room.icon_holder.texture = room.room_icon
+	if room.room_type == RType.INFECTED:
+		room.sprout_tentacles()
+	else:
+		room.retract_tentacles()
 	
 # Helper function to assign RTypes
 func get_room() -> RType:
-	rng.randomize()
-	
 	var weighted_sum: int = 0
 	
 	for n in layout_weights:
 		weighted_sum += layout_weights[n]
 	
-	var type := rng.randi_range(0, weighted_sum)
+	var type: int = rng.randi_range(0, weighted_sum - 1)
 	
 	for n in layout_weights:
-		if type <= layout_weights[n]:
+		if type < layout_weights[n]:
 			return n
 		type -= layout_weights[n]
 	
@@ -110,7 +101,7 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 		return
 	
 	curr_room = room
-	control_lock = false
+	control_lock = true
 	
 	var room_dialogue_config = CombatDialogueConfig.new()
 	var inst = test_harness.instantiate()
@@ -165,9 +156,9 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 
 func _on_encounter_resolved() -> void:
 	$Camera2D.position = Vector2.ZERO
+	
 	if curr_room:
 		curr_room.room_type = RType.EXPLORED
-		update_room_visuals(curr_room)
 	
 	await tween_map("Grow")
 	
@@ -185,7 +176,7 @@ func tween_map(direction: String):
 	
 	match direction:
 		"Shrink":
-			dir = Vector2.ZERO
+			dir = Vector2(0.001, 0.001)
 		"Grow":
 			dir = Vector2.ONE
 		_:
@@ -195,7 +186,6 @@ func tween_map(direction: String):
 	
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_CUBIC)
-	
 	tween.tween_property(curr_layout, "scale", dir, 0.5)
 	
 	return tween.finished

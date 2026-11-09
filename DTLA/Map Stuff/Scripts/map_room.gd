@@ -2,6 +2,7 @@ extends Node2D
 class_name MapRoom
 
 signal roomClicked(room: MapRoom, type: MapMaster.RType)
+signal type_changed(room: MapRoom)
 
 @onready var area_holder: Area2D = $Area2D
 @onready var icon_holder: Sprite2D = $Icon
@@ -12,12 +13,12 @@ signal roomClicked(room: MapRoom, type: MapMaster.RType)
 @export var snag_outer: Vector2
 @export var snag_inner: Vector2
 
-@export var room_type: MapMaster.RType = MapMaster.RType.NONE
+@export var room_type: MapMaster.RType = MapMaster.RType.NONE:
+	set(value):
+		room_type = value
+		type_changed.emit(self)
 
 @export var room_apex: ApexNode
-
-var room_name: String
-var room_icon: CompressedTexture2D
 
 var fade_tween: Tween
 var _tentacles: Array[MapTentacle] = []
@@ -35,13 +36,13 @@ func _ready() -> void:
 # Gets called when room Area2D is clicked, emits signal to MapMaster, handles input
 func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if room_type != MapMaster.RType.EXPLORED:
-				if room_type != MapMaster.RType.INFECTED:
-					print(room_type)
-					roomClicked.emit(self, room_type)
-					viewport.set_input_as_handled()
-	
+		if not (event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+			return
+		if not (room_type != MapMaster.RType.EXPLORED and room_type != MapMaster.RType.INFECTED):
+			return
+		roomClicked.emit(self, room_type)
+		viewport.set_input_as_handled()
+
 
 func open_door() -> void:
 	await door_holder.swing_open()
