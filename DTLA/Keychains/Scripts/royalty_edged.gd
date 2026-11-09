@@ -3,7 +3,7 @@ extends Node
 const face=["K","Q","J"]
 var timer= 3
 
-func alpy_effect(line_scored):
+func trigger_ability(line_scored):
 	var damage_modifier = 0
 	for point in line_scored:
 		if !point.card_in_slot:

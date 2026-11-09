@@ -1,4 +1,9 @@
-res://test_first_scene.tscn
-res://test_first_scene.gd
-res://Map Stuff/Scenes/map_master.tscn
-res://Map Stuff/Scripts/map_master.gd
+res://Keychains/Scenes/charm.tscn
+res://Keychains/Scripts/charm_holder.gd
+res://Keychains/Scripts/royalty_edged.gd
+res://Keychains/Scripts/charm_database.gd
+res://Keychains/Scripts/lowbrow_charm.gd
+res://Keychains/Scripts/high_horse_charm.gd
+res://Keychains/Scripts/average_joe_charm.gd
+res://Keychains/Scripts/four_chamber_heart_charm.gd
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
