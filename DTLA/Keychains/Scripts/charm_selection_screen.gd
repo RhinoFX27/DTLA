@@ -11,8 +11,7 @@ func _ready() -> void:
 	get_tree().paused = true
 
 # Sets up screen with 2 or 3 charm options
-func setup_rewards(holder_ref: Node2D, number_of_options: int = 3) -> void:
-	charm_holder = holder_ref
+func setup_rewards(number_of_options: int = 3) -> void:
 	# Clear out any old UI nodes
 	for child in options_container.get_children():
 		child.queue_free()
@@ -38,11 +37,7 @@ func setup_rewards(holder_ref: Node2D, number_of_options: int = 3) -> void:
 func _get_unowned_charms() -> Array:
 	var unowned = []
 	var all_charms = charm_database.BATTLE_CHARMS.keys()
-	
-	# Fetch what strings are inside player_charms tracking array
-	var owned_charms = []
-	if charm_holder:
-		owned_charms = charm_holder.player_charms
+	var owned_charms = GlobalRunManager.owned_charms
 		
 	for charm in all_charms:
 		if not owned_charms.has(charm):
@@ -52,8 +47,7 @@ func _get_unowned_charms() -> Array:
 
 # Callback triggered when one of the cards is clicked
 func select_charm(charm_name: String) -> void:
-	if charm_holder:
-		charm_holder.acquire_new_charm(charm_name)
+	GlobalRunManager.owned_charms.append(charm_name)
 	close_screen()
 
 func close_screen() -> void:

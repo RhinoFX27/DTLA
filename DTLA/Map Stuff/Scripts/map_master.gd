@@ -33,6 +33,7 @@ var control_lock: bool = true
 
 # For Debug purposes, randomly loads a possible layout off opening the scene
 func _ready() -> void:
+	GlobalRunManager.reset_run()
 	var init_layout: int = randi_range(1, layout_dict.size())
 	
 	label.visible = false
@@ -223,7 +224,7 @@ func _spawn_charm_reward_screen(options_count: int) -> void:
 	var screen_instance = screen_scene.instantiate()
 	
 	add_child(screen_instance)
-	screen_instance.setup_rewards(card_holder, options_count)
+	screen_instance.setup_rewards(options_count)
 
 
 # Bebug Button pressed call; brings the map back up

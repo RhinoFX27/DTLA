@@ -7,6 +7,6 @@ func trigger_ability(line_scored):
 		if !point.card_in_slot:
 			continue
 		if point.card_in_slot_info.card_value == 4 and point.card_in_slot_info.card_suit == "Heart":
-			damage_modifier += 50 # change this to heal sanity
+			GlobalRunManager.player_current_sanity += 10
 	
 	return damage_modifier

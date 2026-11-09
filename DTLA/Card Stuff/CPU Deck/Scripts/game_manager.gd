@@ -6,7 +6,11 @@ const DAMAGE_FOR_BLACKJACK = 10
 
 var deck_database_reference = "res://Card Stuff/Player Deck/Scripts/CardDatabase.gd"
 var grid_array = []
-var sanity = 100
+var sanity: int:
+	get:
+		return GlobalRunManager.player_current_sanity
+	set(value):
+		GlobalRunManager.player_current_sanity = clamp(value, 0, GlobalRunManager.player_max_sanity)
 var enemy_health = 50
 var column_one
 var column_two

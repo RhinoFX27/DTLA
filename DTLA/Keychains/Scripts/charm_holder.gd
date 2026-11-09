@@ -4,7 +4,9 @@ const CHARM_SCENE_PATH = "res://Keychains/Scenes/charm.tscn"
 @export var spacing: float = 60.0
 
 # Starting charms
-var player_charms = ["Royalty Edged", "Odd Beats Even"]#, "Even Beats Odd", "Double Edge Sword", "Lowbrow", "Average Joe", "High Horse", "Four Chambered Heart"]
+var player_charms: Array[String]:
+	get:
+		return GlobalRunManager.owned_charms
 var charms_instantiated = []
 var charm_database_reference
 
@@ -23,7 +25,7 @@ func acquire_new_charm(charm_name: String) -> void:
 		return
 		
 
-	player_charms.append(charm_name)
+	GlobalRunManager.owned_charms.append(charm_name)
 	_instantiate_and_add_charm(charm_name)
 
 

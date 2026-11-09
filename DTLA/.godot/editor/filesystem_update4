@@ -14,3 +14,6 @@ res://Keychains/Scenes/charm_selection_screen.tscn
 res://Map Stuff/Scenes/map_master.tscn
 res://Text Box Stuff/Encounter Controllers/combat_dialogue_configs.gd
 res://Map Stuff/Scripts/map_master.gd
+res://Game Management/global_run_manager.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Keychains/Scripts/double_edge_sword.gd
