@@ -5,3 +5,7 @@ res://Keychains/Scripts/deflect_charm.gd
 res://Keychains/Scripts/charm_database.gd
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
 res://Keychains/Scripts/first_knock_charm.gd
+res://Keychains/Scripts/club_heal_charm.gd
+res://Keychains/Scripts/diamond_heal_charm.gd
+res://Keychains/Scripts/heart_heal_charm.gd
+res://Keychains/Scripts/spade_heal_charm.gd

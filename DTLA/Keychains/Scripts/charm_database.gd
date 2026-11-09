@@ -10,5 +10,9 @@ const BATTLE_CHARMS = { # name, sprite file path, effect file path, tooltip
 	"Bandage": ["Bandage", "res://Keychains/Sprites/Bandage_Charm.png", "res://Keychains/Scripts/bandage_charm.gd", false, "Recover some sanity when entering combat, and block a minor amount of sanity loss. Can't reduce loss below 1."],
 	"Deflection": ["Deflection", "res://Keychains/Sprites/Deflect_Charm.png", "res://Keychains/Scripts/deflect_charm.gd", false, "Block a major amount of sanity loss. Can't reduce loss below 1."],
 	"First Knock": ["First Knock", "res://Keychains/Sprites/First_Knock_Charm.png", "res://Keychains/Scripts/first_knock_charm.gd", false, "Deal damage to the enemy immediately when first entering combat."],
+	"Club Heal": ["Club Heal", "res://Keychains/Sprites/Club_Heal_Charm.png", "res://Keychains/Scripts/club_heal_charm.gd", true, "Restore 1 sanity for every club card scored."],
+	"Diamond Heal": ["Club Heal", "res://Keychains/Sprites/Diamond_Heal_Charm.png", "res://Keychains/Scripts/diamond_heal_charm.gd", true, "Restore 1 sanity for every diamond card scored."],
+	"Heart Heal": ["Club Heal", "res://Keychains/Sprites/Heart_Heal_Charm.png", "res://Keychains/Scripts/heart_heal_charm.gd", true, "Restore 1 sanity for every heart card scored."],
+	"Spade Heal": ["Club Heal", "res://Keychains/Sprites/Spade_Heal_Charm.png", "res://Keychains/Scripts/spade_heal_charm.gd", true, "Restore 1 sanity for every spade card scored."],
 
 }
