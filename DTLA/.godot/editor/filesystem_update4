@@ -1,4 +1,2 @@
-res://test_first_scene.tscn
-res://test_first_scene.gd
-res://Map Stuff/Scenes/map_master.tscn
-res://Map Stuff/Scripts/map_master.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn

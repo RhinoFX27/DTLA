@@ -18,6 +18,7 @@ var line_array
 var is_targeting = false
 var cpu_deck_reference
 var player_hand_size = 5
+var buttons
 
 # Various variable asignments.
 func _ready() -> void:
@@ -49,6 +50,8 @@ func _ready() -> void:
 	$"Row Identifiers/Row 3 Indicator".line_info = row_three
 	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
+	
+	buttons = [$Buttons/Column1, $Buttons/Column2, $Buttons/Column3, $Buttons/Row1, $Buttons/Row2, $Buttons/Row3, $Buttons/PassTurn]
 	
 	await start_timer(1.0)
 	start_turn()
@@ -164,6 +167,9 @@ func start_turn():
 	for i in range(player_hand_size):
 		await start_timer(0.3)
 		draw_card()
+	await start_timer(1)
+	for button in buttons:
+		button.disabled = false
 
 # Draws a card for the player.
 # This is a pass through for certain functions.
@@ -284,6 +290,8 @@ func _on_row_3_pressed() -> void:
 
 # Passes the turn for the player.
 func _on_pass_turn_pressed() -> void:
+	for button in buttons:
+		button.disabled = true
 	score_blackjacks()
 	
 	await start_timer(1.0)
