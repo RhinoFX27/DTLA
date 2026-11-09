@@ -124,10 +124,10 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
 		RType.E_COMBAT:
 			label.text = "Pretend I have horns for the elite =:3"
-			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/elite_combat_controller.gd")
 		RType.EVENT:
 			label.text = "A whole slew of things could happen here! For now... you get me :3"
-			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/event_controller.gd")
 		RType.BOSS:
 			label.text = "The boss is me! Rawr >:3"
 	

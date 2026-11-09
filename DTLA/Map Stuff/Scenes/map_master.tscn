@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://cqcp8xmvfxb76" path="res://Map Stuff/Sprites/player_star.png" id="2_yi2r8"]
 [ext_resource type="Script" uid="uid://bya3vsfxkwssm" path="res://Map Stuff/Scripts/player_star.gd" id="3_osid0"]
 
-
 [sub_resource type="LabelSettings" id="LabelSettings_l2y1n"]
 font_size = 45
 font_color = Color(1, 1, 1, 0.4)
