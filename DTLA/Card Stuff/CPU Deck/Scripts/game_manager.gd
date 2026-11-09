@@ -10,7 +10,7 @@ var sanity: int:
 	get:
 		return GlobalRunManager.player_current_sanity
 	set(value):
-		GlobalRunManager.player_current_sanity = clamp(value, 0, GlobalRunManager.player_max_sanity)
+		GlobalRunManager.player_current_sanity = value
 var enemy_health = 50
 var column_one
 var column_two
@@ -53,6 +53,10 @@ func _ready() -> void:
 	$"Row Identifiers/Row 3 Indicator".line_info = row_three
 	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
+	
+	# UI Visual connections
+	GlobalRunManager.sanity_changed.connect(update_sanity)
+	GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
 	
 	await start_timer(1.0)
 	start_turn()
@@ -233,13 +237,10 @@ func score_blackjacks():
 # Deals damage to the player.
 func deal_damage_to_player(damage):
 	sanity -= damage
-	$"Text Boxes/SanityLossIndicator".show_damage_popup(damage)
-	update_sanity()
 
 # Heals the player.
 func heal_player(health_gained):
 	sanity += health_gained
-	update_sanity()
 
 # Updates the player health text box.
 func update_sanity():
