@@ -4,7 +4,7 @@ const CHARM_SCENE_PATH = "res://Keychains/Scenes/charm.tscn"
 @export var spacing: float = 60.0
 
 # Starting charms
-var player_charms = ["Royalty Edged", "Odd Beats Even", "Even Beats Odd", "Double Edge Sword", "Lowbrow", "Average Joe", "High Horse", "Four Chambered Heart"]
+var player_charms = ["Royalty Edged", "Odd Beats Even"]#, "Even Beats Odd", "Double Edge Sword", "Lowbrow", "Average Joe", "High Horse", "Four Chambered Heart"]
 var charms_instantiated = []
 var charm_database_reference
 

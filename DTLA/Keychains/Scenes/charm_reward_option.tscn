@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dlw07in4drva2"]
+
+[ext_resource type="Script" uid="uid://23aj3psbtalc" path="res://Keychains/Scripts/charm_reward_option.gd" id="1_4s34s"]
+[ext_resource type="Texture2D" uid="uid://7o770oj5pp23" path="res://Keychains/Sprites/dtla_charm_placeholder.png" id="2_dpunb"]
+
+[node name="CharmRewardOption" type="TextureButton" unique_id=1943922715]
+custom_minimum_size = Vector2(240, 360)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_vertical = 4
+script = ExtResource("1_4s34s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1433492596]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.46016616, 0.4188402, 0.602684, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1336860377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharmSprite" type="TextureRect" parent="VBoxContainer" unique_id=1056541526]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+texture = ExtResource("2_dpunb")
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=884575476]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
