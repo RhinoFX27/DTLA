@@ -6,7 +6,9 @@ const BATTLE_CHARMS = { # name, sprite file path, effect file path, tooltip
 	"Lowbrow": ["Lowbrow", "res://Keychains/Sprites/Lowbrow_Charm.png", "res://Keychains/Scripts/lowbrow_charm.gd", true, "Low cards (2, 3, 4) grant +1 damage."],
 	"Average Joe": ["Average Joe", "res://Keychains/Sprites/Average_Joe_Charm.png", "res://Keychains/Scripts/average_joe_charm.gd", true, "Middle cards (5, 6, 7) grant +1 damage."],
 	"High Horse": ["High Horse", "res://Keychains/Sprites/High_Horse_Charm.png", "res://Keychains/Scripts/high_horse_charm.gd", true, "High cards (8, 9, 10) grant +1 damage."],
-	"Four Chambered Heart": ["Four Chambered Heart", "res://Keychains/Sprites/Four_Chamber_Heart_Charm.png", "res://Keychains/Scripts/four_chamber_heart_charm.gd", true, "The Four of Hearts restores some sanity when scored in a hand."]
-	
+	"Four Chambered Heart": ["Four Chambered Heart", "res://Keychains/Sprites/Four_Chamber_Heart_Charm.png", "res://Keychains/Scripts/four_chamber_heart_charm.gd", true, "The Four of Hearts restores some sanity when scored in a hand."],
+	"Bandage": ["Bandage", "res://Keychains/Sprites/Bandage_Charm.png", "res://Keychains/Scripts/bandage_charm.gd", false, "Recover some sanity when entering combat, and block a minor amount of sanity loss. Can't reduce loss below 1."],
+	"Deflection": ["Deflection", "res://Keychains/Sprites/Deflect_Charm.png", "res://Keychains/Scripts/deflect_charm.gd", false, "Block a major amount of sanity loss. Can't reduce loss below 1."],
+	"First Knock": ["First Knock", "res://Keychains/Sprites/First_Knock_Charm.png", "res://Keychains/Scripts/first_knock_charm.gd", false, "Deal damage to the enemy immediately when first entering combat."],
 
 }

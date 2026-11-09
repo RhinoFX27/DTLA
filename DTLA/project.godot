@@ -30,6 +30,8 @@ window/stretch/aspect="expand"
 [global_group]
 
 CardGrid=""
+CharmHolder=""
+GameManager=""
 
 [input]
 

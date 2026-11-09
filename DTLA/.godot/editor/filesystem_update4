@@ -1,4 +1,7 @@
-res://Map Stuff/Scenes/map_master.tscn
-res://Game Management/global_run_manager.gd
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Game Management/global_run_manager.gd
+res://Keychains/Scripts/bandage_charm.gd
+res://Keychains/Scripts/deflect_charm.gd
+res://Keychains/Scripts/charm_database.gd
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Keychains/Scripts/first_knock_charm.gd
