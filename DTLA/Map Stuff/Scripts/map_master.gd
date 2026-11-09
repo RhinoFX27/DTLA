@@ -3,7 +3,7 @@ class_name MapMaster
 
 # Room Type, if more room types are added, make sure that BOSS and EXPLORED tags stay in the rightmost space
 # the NONE room type must remain at index 0
-enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, EXPLORED}
+enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, INFECTED, EXPLORED}
 
 @onready var player_star: PlayerStar = $PlayerStar
 
@@ -76,6 +76,9 @@ func update_room_visuals(room: MapRoom) -> void:
 			room.room_icon = load("res://Map Stuff/Sprites/event_icon.svg")
 		RType.BOSS:
 			room.room_icon = load("res://Map Stuff/Sprites/boss_icon.svg")
+		RType.INFECTED:
+			room.room_icon = load("res://Map Stuff/Sprites/infected_icon.svg")
+			room.sprout_tentacles()
 		RType.EXPLORED:
 			room.room_icon = load("res://Map Stuff/Sprites/explored_icon.svg")
 		_:
@@ -107,7 +110,7 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 		return
 	
 	curr_room = room
-	control_lock = true
+	control_lock = false
 	
 	var room_dialogue_config = CombatDialogueConfig.new()
 	var inst = test_harness.instantiate()

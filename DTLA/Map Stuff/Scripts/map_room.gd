@@ -20,6 +20,7 @@ var room_name: String
 var room_icon: CompressedTexture2D
 
 var fade_tween: Tween
+var _tentacles: Array[MapTentacle] = []
 
 func _ready() -> void:
 	name_holder.text = get_name()
@@ -36,8 +37,10 @@ func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> vo
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if room_type != MapMaster.RType.EXPLORED:
-				roomClicked.emit(self, room_type)
-				viewport.set_input_as_handled()
+				if room_type != MapMaster.RType.INFECTED:
+					print(room_type)
+					roomClicked.emit(self, room_type)
+					viewport.set_input_as_handled()
 	
 
 func open_door() -> void:
@@ -47,6 +50,29 @@ func open_door() -> void:
 func close_door() -> void:
 	await door_holder.swing_closed()
 	return
+
+func sprout_tentacles(spacing : float = 28.0, length: float = randf_range(35.0, 70.0)) -> void:
+	retract_tentacles()
+	var poly := ShapeUtil.get_local_polygon(area_holder)
+	for s in ShapeUtil.sample_perimeter(poly, spacing):
+		var t := MapTentacle.new()
+		t.polygon = poly
+		t.base = s.pos
+		t.normal = s.normal
+		t.tangent = s.tangent
+		t.max_length = length
+		add_child(t)
+		_tentacles.append(t)
+		var tw := create_tween()
+		tw.tween_interval(randf() * 0.3)                  # staggered start
+		tw.tween_property(t, "grow", 1.0, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func retract_tentacles() -> void:
+	for t in _tentacles:
+		var tw := create_tween()
+		tw.tween_property(t, "grow", 0.0, 0.4)
+		tw.tween_callback(t.queue_free)
+	_tentacles.clear()
 
 func _on_mouse_entered() -> void:
 	fade_label(1.0)
@@ -71,5 +97,5 @@ func float_icon() -> void:
 	
 	var tween = create_tween().set_loops()
 	
-	tween.tween_property(icon_holder, "position:y", base_y - 15.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(icon_holder, "position:y", base_y - 10.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(icon_holder, "position:y", base_y, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

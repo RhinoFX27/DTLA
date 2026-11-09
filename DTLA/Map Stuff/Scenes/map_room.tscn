@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dng2j85kqwun3" path="res://Map Stuff/Scripts/map_door.gd" id="2_ki6qd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fmxb3"]
-font_size = 32
+font_size = 24
 font_color = Color(0, 0, 0, 1)
 
 [node name="MapRoom" type="Node2D" unique_id=1840721508]
@@ -18,14 +18,16 @@ polygon = PackedVector2Array(-100, -100, 100, -100, 100, 100, -100, 100)
 [node name="Icon" type="Sprite2D" parent="." unique_id=954787101]
 
 [node name="Door" type="Line2D" parent="." unique_id=161580718]
+width = 5.0
+default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_ki6qd")
 metadata/_custom_type_script = "uid://dng2j85kqwun3"
 
 [node name="Name" type="Label" parent="." unique_id=573495838]
 offset_left = -96.0
-offset_top = 36.0
+offset_top = 26.0
 offset_right = 289.00006
-offset_bottom = 91.0
+offset_bottom = 81.0
 scale = Vector2(0.5, 0.5)
 label_settings = SubResource("LabelSettings_fmxb3")
 horizontal_alignment = 1
