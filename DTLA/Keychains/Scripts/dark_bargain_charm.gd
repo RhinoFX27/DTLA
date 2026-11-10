@@ -13,3 +13,5 @@ func activate_on_enter_room(game_manager = null):
 	GlobalRunManager.player_current_sanity += RESTORE_AMOUNT
 	if game_manager:
 		game_manager.deal_damage_to_enemy_direct(DAMAGE_BONUS_ENTER)
+		return true
+	return false

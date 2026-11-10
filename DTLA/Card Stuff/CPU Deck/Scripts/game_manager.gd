@@ -258,7 +258,10 @@ func update_sanity():
 func deal_damage_to_enemy(damage, line_scored):
 	for charm in $"Player Objects/CharmHolder".charms_instantiated:
 		if charm.modifies_damage:
-			damage += charm.ability_script.trigger_ability(line_scored)
+			var modifier_damage = charm.ability_script.trigger_ability(line_scored)
+			if modifier_damage != 0:
+				charm.flash_activation()
+			damage += modifier_damage
 	enemy_health -= damage
 	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
 	update_enemy_health()
@@ -364,4 +367,5 @@ func _room_entered_charm_check():
 	if charm_holder:
 		for charm in charm_holder.charms_instantiated:
 			if charm.ability_script and charm.ability_script.has_method("activate_on_enter_room"):
-				charm.ability_script.activate_on_enter_room.call_deferred(self)
+				if charm.ability_script.activate_on_enter_room(self):
+					charm.flash_activation()

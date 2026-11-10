@@ -3,7 +3,7 @@ extends Node
 const face=["K","Q","J"]
 var timer= 3
 
-const DAMAGE_BONUS = 5
+const DAMAGE_BONUS = 3
 
 func trigger_ability(line_scored):
 	var damage_modifier = 0

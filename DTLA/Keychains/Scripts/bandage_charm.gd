@@ -8,3 +8,4 @@ func modifies_incoming_damage(incoming_damage: int):
 
 func activate_on_enter_room(game_manager = null):
 	GlobalRunManager.player_current_sanity += RESTORE_AMOUNT
+	return true

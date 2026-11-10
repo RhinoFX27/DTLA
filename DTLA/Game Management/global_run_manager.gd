@@ -46,7 +46,11 @@ func _filter_damage_through_charms(raw_damage: int):
 		if charm_holder and "charms_instantiated" in charm_holder:
 			for charm in charm_holder.charms_instantiated:
 				if charm.ability_script and charm.ability_script.has_method("modifies_incoming_damage"):
-					final_damage = charm.ability_script.modifies_incoming_damage(final_damage)
+					var calculated_damage = charm.ability_script.modifies_incoming_damage(final_damage)
+					
+					if final_damage != calculated_damage:
+						charm.flash_activation()
+					final_damage = calculated_damage
 	return final_damage
 
 func _check_charms_activate_from_damage():
@@ -56,4 +60,5 @@ func _check_charms_activate_from_damage():
 		if charm_holder and "charms_instantiated" in charm_holder:
 			for charm in charm_holder.charms_instantiated:
 				if charm.ability_script and charm.ability_script.has_method("check_activation_on_sanity_loss"):
-					charm.ability_script.check_activation_on_sanity_loss()
+					if charm.ability_script.check_activation_on_sanity_loss():
+						charm.flash_activation()

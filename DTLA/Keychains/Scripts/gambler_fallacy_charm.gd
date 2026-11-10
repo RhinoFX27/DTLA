@@ -12,11 +12,15 @@ const BLACKJACK_SANITY_CHANCE = 0.1
 
 func activate_on_enter_room(game_manager = null):
 	if not game_manager:
-		return
+		return false
+	var had_effect_flag = false
 	if randf() < ROOM_DAMAGE_CHANCE:
 		game_manager.deal_damage_to_enemy_direct(ROOM_DAMAGE_AMOUNT)
+		had_effect_flag = true
 	if randf() < ROOM_SANITY_CHANCE:
 		GlobalRunManager.player_current_sanity -= ROOM_SANITY_PENALTY
+		had_effect_flag = true
+	return had_effect_flag
 
 
 func trigger_ability(line_scored):

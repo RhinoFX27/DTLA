@@ -15,3 +15,6 @@ func activate_on_enter_room(game_manager = null):
 		turns = 0
 		GlobalRunManager.player_max_sanity += SANITY_MAX_INCREASE
 		GlobalRunManager.player_current_sanity += SANITY_RESTORE
+		return true
+	
+	return false
