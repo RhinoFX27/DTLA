@@ -1,7 +1,8 @@
+RichTextLabel
+TextureRect
 VBoxContainer
 ColorRect
 Label
-TextureRect
 TextureButton
 HBoxContainer
 Panel
@@ -11,5 +12,3 @@ CollisionPolygon2D
 CollisionShape2D
 Area2D
 Node2D
-Node
-AnimatedSprite2D

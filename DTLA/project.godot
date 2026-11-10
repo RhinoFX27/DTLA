@@ -33,6 +33,10 @@ CardGrid=""
 CharmHolder=""
 GameManager=""
 
+[gui]
+
+theme/custom="uid://2j24882c1dgj"
+
 [input]
 
 mouse_left_click={

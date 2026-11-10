@@ -1,6 +1,6 @@
 extends TextureButton
 
-@onready var name_label: Label = $VBoxContainer/Label
+@onready var name_label: RichTextLabel = $VBoxContainer/Label
 @onready var charm_sprite: TextureRect = $VBoxContainer/CharmSprite
 
 var charm_database = load("res://Keychains/Scripts/charm_database.gd")
