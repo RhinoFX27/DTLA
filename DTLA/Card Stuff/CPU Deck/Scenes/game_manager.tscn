@@ -45,7 +45,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(1920, 792)
 
-[node name="Main_v2" type="Node2D" unique_id=1840444863]
+[node name="Main_v2" type="Node2D" unique_id=1840444863 groups=["GameManager"]]
 script = ExtResource("1_ppfgk")
 
 [node name="InputManager" type="Node2D" parent="." unique_id=57072873]
@@ -484,7 +484,7 @@ position = Vector2(96, 960)
 [node name="PlayerHand" type="Node2D" parent="Player Objects" unique_id=597607399]
 script = ExtResource("6_twmhn")
 
-[node name="CharmHolder" type="Node2D" parent="Player Objects" unique_id=1633368897]
+[node name="CharmHolder" type="Node2D" parent="Player Objects" unique_id=1633368897 groups=["CharmHolder"]]
 position = Vector2(480, 56)
 script = ExtResource("8_xacpi")
 

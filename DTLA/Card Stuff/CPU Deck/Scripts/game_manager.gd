@@ -6,7 +6,11 @@ const DAMAGE_FOR_BLACKJACK = 10
 
 var deck_database_reference = "res://Card Stuff/Player Deck/Scripts/CardDatabase.gd"
 var grid_array = []
-var sanity = 100
+var sanity: int:
+	get:
+		return GlobalRunManager.player_current_sanity
+	set(value):
+		GlobalRunManager.player_current_sanity = value
 var enemy_health = 50
 var column_one
 var column_two
@@ -51,9 +55,14 @@ func _ready() -> void:
 	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
 	
+	# UI Visual connections
+	GlobalRunManager.sanity_changed.connect(update_sanity)
+	GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
+
 	buttons = [$Buttons/Column1, $Buttons/Column2, $Buttons/Column3, $Buttons/Row1, $Buttons/Row2, $Buttons/Row3, $Buttons/PassTurn]
 	
 	await start_timer(1.0)
+	_room_entered_charm_check()
 	start_turn()
 
 # A timer function (Mainly to not have to type out as much).
@@ -235,13 +244,10 @@ func score_blackjacks():
 # Deals damage to the player.
 func deal_damage_to_player(damage):
 	sanity -= damage
-	$"Text Boxes/SanityLossIndicator".show_damage_popup(damage)
-	update_sanity()
 
 # Heals the player.
 func heal_player(health_gained):
 	sanity += health_gained
-	update_sanity()
 
 # Updates the player health text box.
 func update_sanity():
@@ -260,6 +266,11 @@ func deal_damage_to_enemy(damage, line_scored):
 # Updates the enemy health text box.
 func update_enemy_health():
 	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
+
+func deal_damage_to_enemy_direct(damage):
+	enemy_health -= damage
+	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
+	update_enemy_health()
 
 # Changes the suit of a card to a new suit.
 func change_card_suit(card, new_suit):
@@ -345,3 +356,12 @@ func _on_spades_to_hearts_pressed() -> void:
 		if point.card_in_slot:
 			if point.card_in_slot_info.card_suit == "Spade":
 				change_card_suit(point.card_in_slot_info, "Heart")
+
+
+func _room_entered_charm_check():
+	var charm_holder = $"Player Objects/CharmHolder"
+
+	if charm_holder:
+		for charm in charm_holder.charms_instantiated:
+			if charm.ability_script and charm.ability_script.has_method("activate_on_enter_room"):
+				charm.ability_script.activate_on_enter_room.call_deferred(self)

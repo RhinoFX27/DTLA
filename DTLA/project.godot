@@ -15,6 +15,10 @@ run/main_scene="uid://b6ph3ivcjiii2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalRunManager="*uid://m1kj35t5d8xk"
+
 [display]
 
 window/size/viewport_width=1920
@@ -26,6 +30,12 @@ window/stretch/aspect="expand"
 [global_group]
 
 CardGrid=""
+CharmHolder=""
+GameManager=""
+
+[gui]
+
+theme/custom="uid://2j24882c1dgj"
 
 [input]
 

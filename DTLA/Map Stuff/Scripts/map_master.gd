@@ -17,6 +17,8 @@ var layout_weights: Dictionary[RType, int] = {
 	RType.E_COMBAT : 20
 }
 
+var current_harness_inst
+
 # Debug Lable/Button
 @onready var label: Label = $Label
 @onready var button: Button = $Button
@@ -31,6 +33,7 @@ var control_lock: bool = true
 
 # For Debug purposes, randomly loads a possible layout off opening the scene
 func _ready() -> void:
+	GlobalRunManager.reset_run()
 	var init_layout: int = randi_range(1, layout_dict.size())
 	
 	label.visible = false
@@ -115,6 +118,7 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 	
 	var room_dialogue_config = CombatDialogueConfig.new()
 	var inst = test_harness.instantiate()
+	current_harness_inst = inst
 	
 	room_dialogue_config = get_random_config(room_type)
 	
@@ -155,6 +159,7 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 	
 	match (type):
 		RType.COMBAT:
+			config.completion_reward = CombatDialogueConfig.RewardType.NONE
 			var i = randi_range(1, 2)
 			if i == 1:
 				config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/test6.json"
@@ -168,6 +173,7 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation1.json"
 				config.low_sanity_threshold = 90
 		RType.E_COMBAT:
+			config.completion_reward = CombatDialogueConfig.RewardType.ELITE_CHARM
 			config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_hurt_variation1.json"
 			config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_defeat_variation1.json"
 			config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
@@ -175,12 +181,23 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 			config.enemy_first_time_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_intro_variation1.json"
 			config.critical_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_critical_sanity_variation1.json"
 		RType.EVENT:
+			config.completion_reward = CombatDialogueConfig.RewardType.STANDARD_CHARM
 			config.instant_event_dialogue = "res://Text Box Stuff/Dialogue Files/test1.json"
 		RType.BOSS:
-			pass
+			config.completion_reward = CombatDialogueConfig.RewardType.BOSS_REWARD
 	return config
 
 func _on_encounter_resolved() -> void:
+	var active_config = current_harness_inst.dialogue_config
+	if active_config:
+		match active_config.completion_reward:
+			CombatDialogueConfig.RewardType.STANDARD_CHARM:
+				_spawn_charm_reward_screen(2)
+			CombatDialogueConfig.RewardType.ELITE_CHARM:
+				_spawn_charm_reward_screen(3)
+			CombatDialogueConfig.RewardType.BOSS_REWARD:
+				_spawn_charm_reward_screen(4)
+	
 	$Camera2D.position = Vector2.ZERO
 	if curr_room:
 		curr_room.room_type = RType.EXPLORED
@@ -198,7 +215,16 @@ func _on_encounter_resolved() -> void:
 	await curr_room.close_door()
 	
 	curr_room = null
+	current_harness_inst = null
 	control_lock = false
+
+func _spawn_charm_reward_screen(options_count: int) -> void:
+	var card_holder = current_harness_inst.get_node_or_null("Main_v2/Player Objects/CharmHolder")
+	var screen_scene = preload("res://Keychains/Scenes/charm_selection_screen.tscn")
+	var screen_instance = screen_scene.instantiate()
+	
+	add_child(screen_instance)
+	screen_instance.setup_rewards(options_count)
 
 
 # Bebug Button pressed call; brings the map back up
