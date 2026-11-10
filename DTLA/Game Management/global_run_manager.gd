@@ -25,8 +25,10 @@ var player_current_sanity: int = 100:
 
 # Reset to game start
 func reset_run() -> void:
-	owned_charms = ["Diamond Heal"]
+	owned_charms = ["Gambler's Fallacy"]
+	player_max_sanity = 100
 	player_current_sanity = player_max_sanity
+	
 
 func _filter_damage_through_charms(raw_damage: int):
 	var final_damage = raw_damage

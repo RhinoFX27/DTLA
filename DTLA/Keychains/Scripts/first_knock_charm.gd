@@ -5,6 +5,5 @@ const DAMAGE_AMOUNT = 10
 
 
 func activate_on_enter_room(game_manager = null):
-	if not game_manager:
-		return
-	game_manager.deal_damage_to_enemy_direct(DAMAGE_AMOUNT)
+	if game_manager:
+		game_manager.deal_damage_to_enemy_direct(DAMAGE_AMOUNT)
