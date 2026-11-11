@@ -4,24 +4,25 @@ class_name MapRoom
 signal roomClicked(room: MapRoom, type: MapMaster.RType)
 signal type_changed(room: MapRoom)
 
-@onready var area_holder: Area2D = $Area2D
-@onready var icon_holder: Sprite2D = $Icon
-@onready var name_holder: Label = $Name
-@onready var door_holder: MapDoor = $Door
-
 # Coordinates for player animation tweening
 @export var snag_outer: Vector2
 @export var snag_inner: Vector2
+@export var room_apex: ApexNode
 
 @export var room_type: MapMaster.RType = MapMaster.RType.NONE:
 	set(value):
 		room_type = value
 		type_changed.emit(self)
 
-@export var room_apex: ApexNode
+@export var room_properties: Array[RoomProperty]
+
+@onready var area_holder: Area2D = $Area2D
+@onready var icon_holder: Sprite2D = $Icon
+@onready var name_holder: Label = $Name
+@onready var door_holder: MapDoor = $Door
 
 var fade_tween: Tween
-var _tentacles: Array[MapTentacle] = []
+var tentacles: Array[MapTentacle] = []
 
 func _ready() -> void:
 	name_holder.text = get_name()
@@ -43,7 +44,6 @@ func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> vo
 		roomClicked.emit(self, room_type)
 		viewport.set_input_as_handled()
 
-
 func open_door() -> void:
 	await door_holder.swing_open()
 	return
@@ -52,35 +52,59 @@ func close_door() -> void:
 	await door_holder.swing_closed()
 	return
 
-func sprout_tentacles(spacing : float = 28.0, length: float = randf_range(35.0, 70.0)) -> void:
-	retract_tentacles()
+func sprout_tentacles(spacing: float = 28.0, size: float = 1.0) -> void:
+	if not tentacles.is_empty():
+		grow_tentacles(size)
+		return
+	
 	var poly := ShapeUtil.get_local_polygon(area_holder)
-	for s in ShapeUtil.sample_perimeter(poly, spacing):
+	for point in ShapeUtil.sample_perimeter(poly, spacing):
 		var t := MapTentacle.new()
 		t.polygon = poly
-		t.base = s.pos
-		t.normal = s.normal
-		t.tangent = s.tangent
-		t.max_length = length
+		t.base = point.pos
+		t.normal = point.normal
+		t.tangent = point.tangent
+		t.max_length = randf_range(35.0, 70.0)
 		add_child(t)
-		_tentacles.append(t)
-		var tw := create_tween()
-		tw.tween_interval(randf() * 0.3)                  # staggered start
-		tw.tween_property(t, "grow", 1.0, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tentacles.append(t)
+		var tween := create_tween()
+		tween.tween_interval(randf() * 0.3)
+		tween.set_trans(Tween.TRANS_BACK)
+		tween.set_ease(Tween.EASE_OUT)
+		tween.tween_property(t, "grow", size, 0.6)
+
+func grow_tentacles(size: float) -> void:
+	for t in tentacles:
+		create_tween().tween_property(t, "grow", size, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func retract_tentacles() -> void:
-	for t in _tentacles:
+	for t in tentacles:
 		var tw := create_tween()
 		tw.tween_property(t, "grow", 0.0, 0.4)
 		tw.tween_callback(t.queue_free)
-	_tentacles.clear()
+	tentacles.clear()
 
 func _on_mouse_entered() -> void:
 	fade_label(1.0)
 
 func _on_mouse_exited() -> void:
 	fade_label(0.0)
+
+func add_property(prop: RoomProperty) -> void:
+	var list: Array[RoomProperty] = []
+	list.assign(room_properties)
+	list.append(prop)
+	room_properties = list
 	
+	for item in room_properties:
+		item.on_prop_applied(self)
+
+func get_property(type: Script) -> bool:
+	for prop in room_properties:
+		if is_instance_of(prop, type):
+			return true
+	return false
+
 func fade_label(target: float) -> void:
 	if fade_tween and fade_tween.is_valid():
 		fade_tween.kill()

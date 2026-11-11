@@ -12,6 +12,8 @@ const ICONS: Dictionary[RType, Resource] = {
 	RType.EXPLORED: preload("res://Map Stuff/Sprites/explored_icon.svg"),
 }
 
+const INFECTABLE: Array[RType] = [RType.COMBAT, RType.EVENT, RType.E_COMBAT]
+
 @onready var player_star: PlayerStar = $PlayerStar
 
 # Paths to floor layout scenes {FloorID, Path}
@@ -29,6 +31,7 @@ var layout_weights: Dictionary[RType, int] = {
 # Debug Harness
 var test_harness : PackedScene = preload("res://test_first_scene.tscn")
 
+var room_bank: Array[Node] = []
 var curr_room: MapRoom
 var curr_layout: Node2D
 
@@ -51,7 +54,7 @@ func spawnLayout(room_id: int) -> void:
 	add_child(scene)
 	curr_layout = scene
 	
-	var rooms: Node2D = scene.get_node("Rooms")
+	room_bank = scene.get_node("Rooms").get_children()
 	var init_apex: ApexNode = scene.get_node("ApexNodes/Apex1")
 	
 	player_star.global_position = init_apex.global_position
@@ -60,7 +63,7 @@ func spawnLayout(room_id: int) -> void:
 	player_star.visible = true
 	
 	# Randomly asign room types to existing rooms, scales to added types automatically
-	for child in rooms.get_children():
+	for child in room_bank:
 		if child.room_type == RType.NONE:
 			child.room_type = get_room()
 			
@@ -68,6 +71,7 @@ func spawnLayout(room_id: int) -> void:
 		child.roomClicked.connect(_on_room_clicked)
 		child.type_changed.connect(update_room_visuals)
 		
+	infect_room()
 	control_lock = false
 
 # Updates icon texture for a specified room based on assigned RType
@@ -103,10 +107,10 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	curr_room = room
 	control_lock = true
 	
-	var room_dialogue_config = CombatDialogueConfig.new()
-	var inst = test_harness.instantiate()
-	
-	room_dialogue_config = get_random_config(room_type)
+	#var inst = test_harness.instantiate()
+	#inst.dialogue_config = get_random_config(room_type)
+	#inst.controller_script = EncounterController.new()
+	#inst.encounter_finished.connect(_on_encounter_resolved)
 	
 	# Move player outside the room, then inside the room
 	await player_star.move_star(room, "Outer")
@@ -118,11 +122,11 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	# Tween to animate Map closing / shrinking down
 	await tween_map("Shrink")
 	
-	inst.dialogue_config = room_dialogue_config
-	inst.encounter_finished.connect(_on_encounter_resolved)
-	add_child(inst)
+	#add_child(inst)
 	
-	$Camera2D.position = Vector2(960, 480)
+	#$Camera2D.position = Vector2(960, 480)
+	
+	_on_encounter_resolved()
 
 func get_random_config(type: RType) -> CombatDialogueConfig:
 	var config = CombatDialogueConfig.new()
@@ -157,11 +161,10 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 func _on_encounter_resolved() -> void:
 	$Camera2D.position = Vector2.ZERO
 	
-	if curr_room:
-		curr_room.room_type = RType.EXPLORED
+	
 	
 	await tween_map("Grow")
-	
+	pass_turn()
 	# Move player star back out of the current room
 	player_star.visible = true
 	
@@ -170,6 +173,26 @@ func _on_encounter_resolved() -> void:
 	
 	curr_room = null
 	control_lock = false
+
+func pass_turn() -> void:
+	if curr_room:
+		curr_room.room_type = RType.EXPLORED
+	
+	for room in room_bank:
+		for prop in room.room_properties:
+			prop.on_pass_turn(room)
+	
+	infect_room()
+	infect_room()
+
+func infect_room() -> void:
+	var candidates: Array[Node] = []
+	for room in room_bank:
+		if room.room_type in INFECTABLE and not room.get_property(InfectionProperty):
+			candidates.append(room)
+	
+	if not candidates.is_empty():
+		candidates.pick_random().add_property(InfectionProperty.new())
 
 func tween_map(direction: String):
 	var dir: Vector2

@@ -2,7 +2,7 @@ extends Node
 
 const DEFAULT_CARD_MOVE_SPEED = 0.1
 const BUST_DAMAGE = 10
-const DAMAGE_FOR_BLACKJACK = 10
+const DAMAGE_FOR_BLACKJACK = 50
 
 var deck_database_reference = "res://Card Stuff/Player Deck/Scripts/CardDatabase.gd"
 var grid_array = []

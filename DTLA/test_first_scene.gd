@@ -33,6 +33,11 @@ func _ready():
 	else:
 		push_warning("Test Harness spawned without a controller script!")
 
+func _process(delta):
+	if Input.is_physical_key_pressed(KEY_SPACE):
+		# Note: This triggers every frame the key is held down
+		pass
+
 func handle_after_dialogue_actions() -> void:
 	playing_dialogue = false
 	if is_game_over_sequence_active:
