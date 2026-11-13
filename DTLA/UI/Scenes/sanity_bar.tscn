@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://18cqmlhqyttt"]
+
+[ext_resource type="Texture2D" uid="uid://b40lkd8ccntsb" path="res://UI/Sprites/SanityBarOver.png" id="1_kj24s"]
+[ext_resource type="Texture2D" uid="uid://cq13f1qbtwi5y" path="res://UI/Sprites/SanityBarFrame.png" id="2_rjwam"]
+[ext_resource type="Texture2D" uid="uid://bqx1dkil5olh0" path="res://UI/Sprites/SanityBarFill.png" id="3_qtbdx"]
+[ext_resource type="Script" uid="uid://ycmgnvxelk50" path="res://UI/Scripts/sanity_bar.gd" id="4_til1c"]
+[ext_resource type="FontFile" uid="uid://ci4slnng28qq6" path="res://Game Management/ProtestRevolution-Regular.ttf" id="5_lden2"]
+
+[node name="TextureProgressBar" type="TextureProgressBar" unique_id=489346415]
+custom_maximum_size = Vector2(50, 300)
+offset_left = 7.0
+offset_top = 16.0
+offset_right = 57.0
+offset_bottom = 316.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_kj24s")
+texture_over = ExtResource("2_rjwam")
+texture_progress = ExtResource("3_qtbdx")
+script = ExtResource("4_til1c")
+
+[node name="Label" type="Label" parent="." unique_id=1858945553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8039216)
+theme_override_fonts/font = ExtResource("5_lden2")
+theme_override_font_sizes/font_size = 32
+text = "S
+A
+N
+I
+T
+Y"
+horizontal_alignment = 1
+vertical_alignment = 1

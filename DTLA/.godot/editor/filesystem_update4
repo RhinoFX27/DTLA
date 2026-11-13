@@ -5,3 +5,7 @@ res://Enemy/Scripts/the_eye.gd
 res://Enemy/Scripts/timmy.gd
 res://Enemy/Scripts/tony.gd
 res://Keychains/Scenes/charm.tscn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Card Stuff/CPU Deck/Scenes/texture_progress_bar.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://test_first_scene.tscn

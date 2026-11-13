@@ -57,7 +57,7 @@ func _ready() -> void:
 	
 	# UI Visual connections
 	GlobalRunManager.sanity_changed.connect(update_sanity)
-	GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
+	#GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
 
 	buttons = [$Buttons/Column1, $Buttons/Column2, $Buttons/Column3, $Buttons/Row1, $Buttons/Row2, $Buttons/Row3, $Buttons/PassTurn]
 	

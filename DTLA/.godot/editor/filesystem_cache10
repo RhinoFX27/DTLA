@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1794539895
+::res://::1794542225
 cabrini_icon_256.ico::OtherFile::-1::1794198512::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1794537820::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1790880795757653::1794198512::1794198946::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
@@ -8,17 +8,17 @@ test_first_scene.tscn::PackedScene::8735930685030255584::1794539743::0::1::::<><
 ::res://Card Stuff/::1794198512
 card_database.gd::GDScript::4753062372602997428::1794198512::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://Card Stuff/CPU Deck/::1794198512
-::res://Card Stuff/CPU Deck/Scenes/::1794539876
+::res://Card Stuff/CPU Deck/Scenes/::1794542188
 column_identifier.tscn::PackedScene::5241089024949767324::1794198512::0::1::::<><><>0<>0<><>::uid://0t3d8mxkvmvh::::res://Card Stuff/CPU Deck/Scripts/line_indicator.gd
 cpu_card.tscn::PackedScene::9044444475123940848::1794198512::0::1::::<><><>0<>0<><>::uid://dgyiu0d2k5bm1::::res://Card Stuff/CPU Deck/Scripts/cpu_card.gd<>uid://c000x6xpddcn2::::res://Card Stuff/Sprites/Card Suit Sprites/dtla_cardback.png
 cpu_deck.tscn::PackedScene::1237981253494213452::1794198512::0::1::::<><><>0<>0<><>::uid://bnaiv7ky3qdl3::::res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd<>uid://c000x6xpddcn2::::res://Card Stuff/Sprites/Card Suit Sprites/dtla_cardback.png
-game_manager.tscn::PackedScene::21097542596226389::1794539743::0::1::::<><><>0<>0<><>::uid://58xbwv6xhvlo::::res://Card Stuff/CPU Deck/Scripts/game_manager.gd<>uid://rvxmuff0h46s::::res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn<>uid://bk7hs0d4f4h1g::::res://Card Stuff/Player Deck/Scenes/card_slot.tscn<>uid://gmjxp2uigtrd::::res://Card Stuff/Player Deck/Scenes/deck.tscn<>uid://byj7smmndef74::::res://Card Stuff/Sprites/Button Sprites/column_button_texture.png<>uid://p3qksny7q7pj::::res://Card Stuff/CPU Deck/Scripts/damage_indicator.gd<>uid://par5tqnp814l::::res://Card Stuff/Player Deck/Scripts/input_manager.gd<>uid://dgv4t7j5s86on::::res://Card Stuff/Sprites/Button Sprites/row_button_texture.png<>uid://csa3ufdjcc2ff::::res://Card Stuff/Sprites/Button Sprites/column_button_texture_release.png<>uid://ddddsmw23ds6::::res://Card Stuff/Sprites/Button Sprites/column_button_texture_hover.png<>uid://bxa5q0dckpr4e::::res://Card Stuff/Player Deck/Scripts/player_hand.gd<>uid://opeho03bp384::::res://Card Stuff/Player Deck/Scripts/card_manager.gd<>uid://dcbb32auujmh2::::res://Card Stuff/Sprites/Button Sprites/row_button_texture_hover.png<>uid://c6tni7p5admav::::res://Keychains/Scripts/charm_holder.gd<>uid://1jme0h40wt4l::::res://Card Stuff/Sprites/Button Sprites/row_button_texture_press.png<>uid://br717400hnrva::::res://Card Stuff/Sprites/CardSlot.png<>uid://dlf534isik5b0::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_1.png<>uid://ck1q1qh5rcm3u::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png<>uid://tm8yq0vpov65::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png<>uid://cgw27854dccfk::::res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn<>uid://d023dleygkji5::::res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn
+game_manager.tscn::PackedScene::21097542596226389::1794542188::0::1::::<><><>0<>0<><>::uid://58xbwv6xhvlo::::res://Card Stuff/CPU Deck/Scripts/game_manager.gd<>uid://rvxmuff0h46s::::res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn<>uid://bk7hs0d4f4h1g::::res://Card Stuff/Player Deck/Scenes/card_slot.tscn<>uid://gmjxp2uigtrd::::res://Card Stuff/Player Deck/Scenes/deck.tscn<>uid://byj7smmndef74::::res://Card Stuff/Sprites/Button Sprites/column_button_texture.png<>uid://p3qksny7q7pj::::res://Card Stuff/CPU Deck/Scripts/damage_indicator.gd<>uid://par5tqnp814l::::res://Card Stuff/Player Deck/Scripts/input_manager.gd<>uid://dgv4t7j5s86on::::res://Card Stuff/Sprites/Button Sprites/row_button_texture.png<>uid://csa3ufdjcc2ff::::res://Card Stuff/Sprites/Button Sprites/column_button_texture_release.png<>uid://ddddsmw23ds6::::res://Card Stuff/Sprites/Button Sprites/column_button_texture_hover.png<>uid://bxa5q0dckpr4e::::res://Card Stuff/Player Deck/Scripts/player_hand.gd<>uid://opeho03bp384::::res://Card Stuff/Player Deck/Scripts/card_manager.gd<>uid://dcbb32auujmh2::::res://Card Stuff/Sprites/Button Sprites/row_button_texture_hover.png<>uid://c6tni7p5admav::::res://Keychains/Scripts/charm_holder.gd<>uid://1jme0h40wt4l::::res://Card Stuff/Sprites/Button Sprites/row_button_texture_press.png<>uid://br717400hnrva::::res://Card Stuff/Sprites/CardSlot.png<>uid://dlf534isik5b0::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_1.png<>uid://ck1q1qh5rcm3u::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png<>uid://tm8yq0vpov65::::res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png<>uid://cgw27854dccfk::::res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn<>uid://d023dleygkji5::::res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn<>uid://b40lkd8ccntsb::::res://UI/Sprites/SanityBarOver.png<>uid://ycmgnvxelk50::::res://Card Stuff/CPU Deck/Scenes/texture_progress_bar.gd<>uid://ci4slnng28qq6::::res://Game Management/ProtestRevolution-Regular.ttf<>uid://cq13f1qbtwi5y::::res://UI/Sprites/SanityBarFrame.png<>uid://bqx1dkil5olh0::::res://UI/Sprites/SanityBarFill.png
 row_identifier.tscn::PackedScene::8971427359603843586::1794198512::0::1::::<><><>0<>0<><>::uid://0t3d8mxkvmvh::::res://Card Stuff/CPU Deck/Scripts/line_indicator.gd
-::res://Card Stuff/CPU Deck/Scripts/::1794296522
+::res://Card Stuff/CPU Deck/Scripts/::1794541942
 cpu_card.gd::GDScript::7630462949784629094::1794198512::0::1::::<>Node2D<><>0<>0<><>::
 cpu_deck.gd::GDScript::3299400585925405662::1794198512::0::1::::<>Node2D<><>0<>0<><>::
 damage_indicator.gd::GDScript::1111625528144111175::1794198512::0::1::::<>RichTextLabel<><>0<>0<><>::
-game_manager.gd::GDScript::2175189241046607264::1794296522::0::1::::<>Node<><>0<>0<><>::
+game_manager.gd::GDScript::2175189241046607264::1794541942::0::1::::<>Node<><>0<>0<><>::
 line_indicator.gd::GDScript::1795651454324546857::1794198512::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Card Stuff/Player Deck/::1794198512
 ::res://Card Stuff/Player Deck/Scenes/::1794198512
@@ -74,13 +74,25 @@ dtla_diamond_symbol.png::CompressedTexture2D::723612021431127218::1794198512::17
 dtla_heart_symbol.png::CompressedTexture2D::2263500375010659085::1794198512::1794198947::1::::<><><>0<>0<>b082a98bb03b10f91eb323d3e978275c<>res://.godot/imported/dtla_heart_symbol.png-f0a25b794f91b75329c5109f1efd634d.ctex::
 dtla_spade_symbol.png::CompressedTexture2D::7391977543355949414::1794198512::1794198947::1::::<><><>0<>0<>c2196e0d1d7562412bc38487fb59961e<>res://.godot/imported/dtla_spade_symbol.png-8d524a650694833799bc2e010ed4bde3.ctex::
 ::res://Enemy/::1794198512
-::res://Enemy/Scripts/::1794539743
-bad_guys.gd::GDScript::1603147729598101848::1794539743::0::1::::<>RefCounted<><>0<>0<><>::
-big_jimmy.gd::GDScript::557996360131762091::1794539743::0::1::::<>Node<><>0<>0<><>::
-big_tarry.gd::GDScript::4382456181903775568::1794539743::0::1::::<>Node<><>0<>0<><>::
-the_eye.gd::GDScript::2609919270404668467::1794539743::0::1::::<>Node<><>0<>0<><>::
-timmy.gd::GDScript::9140714607402850583::1794539743::0::1::::<>Node<><>0<>0<><>::
-tony.gd::GDScript::1374452603172526273::1794539743::0::1::::<>Node<><>0<>0<><>::
+::res://Enemy/Scripts/::1794540024
+alex.gd::GDScript::5524854004953322999::1794539957::0::1::::<>Node<><>0<>0<><>::
+a_guy.gd::GDScript::3853616145235951685::1794539957::0::1::::<>Node<><>0<>0<><>::
+bad_guys.gd::GDScript::1603147729598101848::1794539957::0::1::::<>RefCounted<><>0<>0<><>::
+big_jimmy.gd::GDScript::557996360131762091::1794539957::0::1::::<>Node<><>0<>0<><>::
+big_tarry.gd::GDScript::4382456181903775568::1794539957::0::1::::<>Node<><>0<>0<><>::
+black.gd::GDScript::7889544990147545588::1794539957::0::1::::<>Node<><>0<>0<><>::
+club.gd::GDScript::7812226098755005757::1794539957::0::1::::<>Node<><>0<>0<><>::
+dimoen.gd::GDScript::4826653006815649219::1794539957::0::1::::<>Node<><>0<>0<><>::
+enemy.gd::GDScript::125164016756998256::1794539957::0::1::::<>Node2D<><>0<>0<><>::
+good_luck.gd::GDScript::7575803798192967818::1794539957::0::1::::<>Node<><>0<>0<><>::
+heart.gd::GDScript::6857459665867313458::1794539957::0::1::::<>Node<><>0<>0<><>::
+how.gd::GDScript::4237056222971039146::1794539957::0::1::::<>Node<><>0<>0<><>::
+red.gd::GDScript::2942243576112447558::1794539957::0::1::::<>Node<><>0<>0<><>::
+spade.gd::GDScript::5651576827239452018::1794539957::0::1::::<>Node<><>0<>0<><>::
+the_eye.gd::GDScript::2609919270404668467::1794539957::0::1::::<>Node<><>0<>0<><>::
+the_orical.gd::GDScript::5586858647525953548::1794539957::0::1::::<>Node<><>0<>0<><>::
+timmy.gd::GDScript::9140714607402850583::1794540024::0::1::::<>Node<><>0<>0<><>::
+tony.gd::GDScript::1374452603172526273::1794539957::0::1::::<>Node<><>0<>0<><>::
 ::res://Enemy/Sprites/::1794198946
 dtla_enemy_placeholder.webp::CompressedTexture2D::8727418213384726144::1794198512::1794198946::1::::<><><>0<>0<>96cd92322c0ec80f6aa829391aaa8b5e<>res://.godot/imported/dtla_enemy_placeholder.webp-24fb9dbd6533e3b23be78ef2dd2916b4.ctex::
 ::res://Game Management/::1794296094
@@ -90,8 +102,8 @@ global_run_manager.gd::GDScript::896564705236207988::1794296094::0::1::::<>Node<
 ProtestRevolution-Regular.ttf::FontFile::5395332324156963895::1794294190::1794294190::1::::<><><>0<>0<>835ebbb593ea833716627fb1c634fc10<>res://.godot/imported/ProtestRevolution-Regular.ttf-09da0bdad3217062c0eeb85d917e4163.fontdata::
 TooltipControl.gd::GDScript::4922066430717651530::1794294190::0::1::::<>Control<><>0<>0<><>::
 ::res://Keychains/::1794198512
-::res://Keychains/Scenes/::1794296985
-charm.tscn::PackedScene::5308316042236475247::1794296985::0::1::::<><><>0<>0<><>::uid://boktg63l70ica::::res://Keychains/Scripts/charm.gd<>uid://c6q6ycynxjoe8::::res://Card Stuff/Sprites/dtla_charm_placeholder.png
+::res://Keychains/Scenes/::1794540023
+charm.tscn::PackedScene::5308316042236475247::1794540023::0::1::::<><><>0<>0<><>::uid://boktg63l70ica::::res://Keychains/Scripts/charm.gd<>uid://c6q6ycynxjoe8::::res://Card Stuff/Sprites/dtla_charm_placeholder.png
 charm_reward_option.tscn::PackedScene::7978331153502680071::1794294190::0::1::::<><><>0<>0<><>::uid://23aj3psbtalc::::res://Keychains/Scripts/charm_reward_option.gd<>uid://7o770oj5pp23::::res://Keychains/Sprites/dtla_charm_placeholder.png<>uid://ci4slnng28qq6::::res://Game Management/ProtestRevolution-Regular.ttf
 charm_selection_screen.tscn::PackedScene::864286861308012837::1794294190::0::1::::<><><>0<>0<><>::uid://domy4etr1dysp::::res://Keychains/Scripts/charm_selection_screen.gd
 ::res://Keychains/Scripts/::1794539743
@@ -252,3 +264,13 @@ dialogue_manager.gd::GDScript::8258820919646203327::1794198512::0::1::::<>Node<>
 dialogue_player.gd::GDScript::533666358671111940::1794198512::0::1::::<>CanvasLayer<><>0<>0<><>::
 tester_for_dialogue.gd::GDScript::5361179639412657796::1794198512::0::1::::<>Node2D<><>0<>0<><>::
 the_text.gd::GDScript::6437649192564576391::1794198512::0::1::::<>CanvasLayer<><>0<>0<><>::
+::res://UI/::1794542156
+::res://UI/Scenes/::1794542225
+sanity_bar.tscn::PackedScene::1893185054774271429::1794542214::0::1::::<><><>0<>0<><>::uid://b40lkd8ccntsb::::res://UI/Sprites/SanityBarOver.png<>uid://cq13f1qbtwi5y::::res://UI/Sprites/SanityBarFrame.png<>uid://bqx1dkil5olh0::::res://UI/Sprites/SanityBarFill.png<>uid://ycmgnvxelk50::::res://UI/Scripts/texture_progress_bar.gd<>uid://ci4slnng28qq6::::res://Game Management/ProtestRevolution-Regular.ttf
+::res://UI/Scripts/::1794542188
+sanity_bar.gd::GDScript::1689401037792773365::1794541820::0::1::::<>TextureProgressBar<><>0<>0<><>::
+::res://UI/Sprites/::1794542177
+SanityBarFill.png::CompressedTexture2D::3558507407571016547::1794541373::1794542177::1::::<><><>0<>0<>cce0b9bff9753f7a56b4295a057be0db<>res://.godot/imported/SanityBarFill.png-cccc1020659a9b6f26a48137b9e902bf.ctex::
+SanityBarFrame.png::CompressedTexture2D::5951247082362935092::1794541592::1794542177::1::::<><><>0<>0<>918efc4d9d2585d3d7295d3f663d4d3b<>res://.godot/imported/SanityBarFrame.png-6c5e94bfbaf38a248282ed222d59591c.ctex::
+SanityBarOver.png::CompressedTexture2D::4474192546549687865::1794541373::1794542177::1::::<><><>0<>0<>35d71307769a15180b70c96da86ba559<>res://.godot/imported/SanityBarOver.png-2a07689c16c560932900a9806261dd41.ctex::
+SanityBarUnder.png::CompressedTexture2D::2844299699329300268::1794541373::1794542177::1::::<><><>0<>0<>e99616c004bab8dd9b3062e2c341779f<>res://.godot/imported/SanityBarUnder.png-e6c452c4c49c38be74199da1106b3d3c.ctex::
