@@ -1,9 +1,10 @@
 extends Node
-var hp = 530
+var hp = 500
 const rest = ["A","2","3","4","5"]
 const weak =["6","7","8","9","10"]
-var sandamg = 20
-var san
+var sandamg = 25
+var vuible = 6
+var weaked = 2
 
 
 func damge(line_scored):
@@ -39,6 +40,9 @@ func damge(line_scored):
 		damge=damge*4
 	if(same_suit):
 		damge=damge*2
+	if(vuible >0):
+		damge+=3
+		vuible -=1 
 	hp -= damge
 
 
@@ -49,6 +53,9 @@ func check_misjack(Line_score):
 			continue 
 		num += point.get.node("Rank")
 	if(num>21):
+		if(weaked >0):
+			sandamg+=1
+			weaked-=1
 		GlobalRunManager.player_current_sanity-=sandamg
 	else:
 		damge(Line_score)
