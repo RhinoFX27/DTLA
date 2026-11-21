@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://khqdkiqvai4"]
 
+[ext_resource type="Texture2D" uid="uid://dwlvkkerblp3e" path="res://Enemy/Sprites/dtla_enemy_placeholder.webp" id="1_mpeo8"]
+
 [node name="Enemy" type="Node2D" unique_id=1875868613]
 
 [node name="DtlaEnemyPlaceholder" type="Sprite2D" parent="." unique_id=2142474607]
+texture = ExtResource("1_mpeo8")
