@@ -1,16 +1,3 @@
 res://test_first_scene.tscn
-res://Enemy/Scripts/alex.gd
-res://Enemy/Scripts/a_guy.gd
-res://Enemy/Scripts/big_jimmy.gd
-res://Enemy/Scripts/big_tarry.gd
-res://Enemy/Scripts/black.gd
-res://Enemy/Scripts/club.gd
-res://Enemy/Scripts/dimoen.gd
-res://Enemy/Scripts/good_luck.gd
-res://Enemy/Scripts/heart.gd
-res://Enemy/Scripts/how.gd
-res://Enemy/Scripts/red.gd
-res://Enemy/Scripts/spade.gd
-res://Enemy/Scripts/the_eye.gd
-res://Enemy/Scripts/the_orical.gd
-res://Enemy/Scripts/timmy.gd
+res://Enemy/Scene/Enemy.tscn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
