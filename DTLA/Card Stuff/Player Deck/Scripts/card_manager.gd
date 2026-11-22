@@ -37,28 +37,30 @@ func finish_drag():
 	
 	# Ability activation for non-targeting cards.
 	if card_being_dragged.targets == 0:
-		var in_play_area = raycast_check_for_play_area()
+		var in_play_area = raycast_check(COLLISION_MASK_PLAY_AREA)
 		if in_play_area:
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
 			card_being_dragged.ability_script.trigger_ability(main_scene_reference)
 			#player_hand_reference.remove_card_from_hand(card_being_dragged)
 			$"..".update_score()
 		else:
+			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	
 	# Ability activation for card targeting cards.
 	elif card_being_dragged.targets == 1:
-		var card_slot_found = raycast_check_for_card_slot()
+		var card_slot_found = raycast_check(COLLISION_MASK_CARD_SLOT)
 		if card_slot_found and card_slot_found.card_in_slot:
-			card_being_dragged.ability_script.trigger_ability(card_slot_found)
+			card_being_dragged.ability_script.trigger_ability(card_slot_found, main_scene_reference)
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
 			$"..".update_score()
 		else:
+			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	
 	# Ability activation for line targeting cards.
 	elif card_being_dragged.targets == 2:
-		var target_line = raycast_check_for_line_indicator()
+		var target_line = raycast_check(COLLISION_MASK_LINE_INDICATOR)
 		if target_line:
 			if target_line.line_info[0].card_in_slot or target_line.line_info[1].card_in_slot or target_line.line_info[2].card_in_slot:
 				card_being_dragged.ability_script.trigger_ability(target_line.line_info, main_scene_reference)
@@ -67,6 +69,7 @@ func finish_drag():
 			else:
 				player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 		else:
+			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 	
 	card_being_dragged = null
@@ -83,15 +86,17 @@ func on_left_click_released():
 
 # Starts the hover state for cards.
 func on_hovered_over_card(card):
+	print("hovered")
 	if !is_hovering_on_card:
 		is_hovering_on_card = true
 		highlight_card(card, true) # Double check this
 
 # Ends the hover state for cards.
 func on_hovered_off_card(card):
+	print("hovered off")
 	highlight_card(card, false)
 	# Check if hovered off card straight on to another card
-	var new_card_hovered = raycast_check_for_card()
+	var new_card_hovered = raycast_check(COLLISION_MASK_CARD)
 	if new_card_hovered:
 		highlight_card(new_card_hovered, true)
 	else:
@@ -106,52 +111,15 @@ func highlight_card(card, hovered):
 		card.scale = Vector2(0.5, 0.5)
 		card.z_index = 1
 
-# Checks to see if card is clicked on.
-func raycast_check_for_card():
+func raycast_check(collision_layer_check):
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()
 	parameters.position = get_global_mouse_position()
 	parameters.collide_with_areas = true
-	parameters.collision_mask = COLLISION_MASK_CARD
+	parameters.collision_mask = collision_layer_check
 	var result = space_state.intersect_point(parameters)
 	if result.size() > 0:
 		return get_card_with_highest_z_index(result)
-	return null
-
-# Checks to see if card slot is under cursor.
-func raycast_check_for_card_slot():
-	var space_state = get_world_2d().direct_space_state
-	var parameters = PhysicsPointQueryParameters2D.new()
-	parameters.position = get_global_mouse_position()
-	parameters.collide_with_areas = true
-	parameters.collision_mask = COLLISION_MASK_CARD_SLOT
-	var result = space_state.intersect_point(parameters)
-	if result.size() > 0:
-		return result[0].collider.get_parent()
-	return null
-
-# Checks to see if play area is under cursor.
-func raycast_check_for_play_area():
-	var space_state = get_world_2d().direct_space_state
-	var parameters = PhysicsPointQueryParameters2D.new()
-	parameters.position = get_global_mouse_position()
-	parameters.collide_with_areas = true
-	parameters.collision_mask = COLLISION_MASK_PLAY_AREA
-	var result = space_state.intersect_point(parameters)
-	if result.size() > 0:
-		return result[0].collider.get_parent()
-	return null
-
-# Checks to see if line indicator is under cursor.
-func raycast_check_for_line_indicator():
-	var space_state = get_world_2d().direct_space_state
-	var parameters = PhysicsPointQueryParameters2D.new()
-	parameters.position = get_global_mouse_position()
-	parameters.collide_with_areas = true
-	parameters.collision_mask = COLLISION_MASK_LINE_INDICATOR
-	var result = space_state.intersect_point(parameters)
-	if result.size() > 0:
-		return result[0].collider.get_parent()
 	return null
 
 # Finds Highest Z Card

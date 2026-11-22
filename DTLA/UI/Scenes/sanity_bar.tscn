@@ -28,7 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8039216)
 theme_override_fonts/font = ExtResource("5_lden2")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 17
 text = "S
 A
 N

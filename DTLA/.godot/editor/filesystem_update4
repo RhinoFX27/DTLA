@@ -1,11 +1,12 @@
-res://Enemy/Scripts/bad_guys.gd
-res://Enemy/Scripts/big_jimmy.gd
-res://Enemy/Scripts/big_tarry.gd
-res://Enemy/Scripts/the_eye.gd
-res://Enemy/Scripts/timmy.gd
-res://Enemy/Scripts/tony.gd
-res://Keychains/Scenes/charm.tscn
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
-res://Card Stuff/CPU Deck/Scenes/texture_progress_bar.gd
+res://Card Stuff/card_database.gd
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
-res://test_first_scene.tscn
+res://Card Stuff/Player Deck/Scripts/CardEffects/to_clubs.gd
+res://Card Stuff/Player Deck/Scripts/player_deck.gd
+res://Card Stuff/Player Deck/Scripts/card_manager.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/to_diamonds.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/to_hearts.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/to_spades.gd
+res://Card Stuff/Player Deck/Scripts/CardEffects/shelter_from_the_storm.gd
+res://Card Stuff/Player Deck/Scripts/Card.gd
+res://Card Stuff/Player Deck/Scenes/card.tscn

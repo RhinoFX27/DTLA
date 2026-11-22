@@ -23,6 +23,7 @@ var is_targeting = false
 var cpu_deck_reference
 var player_hand_size = 5
 var buttons
+var turns_of_invuln = 0
 
 # Various variable asignments.
 func _ready() -> void:
@@ -173,6 +174,8 @@ func update_turn_button():
 
 # Draws cards for the player at the start of their turn.
 func start_turn():
+	if turns_of_invuln > 0:
+		turns_of_invuln -= 1
 	for i in range(player_hand_size):
 		await start_timer(0.3)
 		draw_card()
@@ -184,7 +187,6 @@ func start_turn():
 # This is a pass through for certain functions.
 func draw_card():
 	$"Player Objects/PlayerDeck".draw_card()
-
 
 func _line_array_to_color_helper(index: int) -> Color:
 	var score = calculate_line_score(line_array[index])
@@ -243,6 +245,8 @@ func score_blackjacks():
 
 # Deals damage to the player.
 func deal_damage_to_player(damage):
+	if turns_of_invuln > 0:
+		return
 	sanity -= damage
 
 # Heals the player.

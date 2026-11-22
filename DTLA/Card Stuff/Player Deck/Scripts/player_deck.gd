@@ -4,7 +4,7 @@ const CARD_SCENE_PATH = "res://Card Stuff/Player Deck/Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
 const HAND_MAX = 10
 
-var player_deck = ["Gain Sanity", "Draw 2", "Shift Card", "Add Number", "Subtract Number", "Shift Card", "Add Number", "Subtract Number", "Remove Card"]
+var player_deck = ["Shelter From The Storm" ,"Gone Digging" ,"Heart Eyes", "In The Clubs", "Diamonds Are Forever", "Nap", "Yard Sale", "Moving Van", "Upper", "Downer", "Moving Van", "Upper", "Downer", "Forget"]
 var card_database_reference
 var player_discard = []
 

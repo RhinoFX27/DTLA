@@ -7,6 +7,9 @@ var starting_position
 var ability_script
 var targets
 
+func _ready() -> void:
+	get_parent().connect_card_signals(self)
+
 func _on_area_2d_mouse_entered() -> void:
 	emit_signal("hovered", self)
 
