@@ -95,8 +95,12 @@ func spawnLayout(room_id: int) -> void:
 func update_room_visuals(room: MapRoom) -> void:
 	room.icon_holder.texture = ICONS.get(room.room_type)
 	
+	if room.room_type == RType.EXPLORED:
+		room.fade_lock = true
+	
 	if room.room_type == RType.INFECTED:
 		room.sprout_tentacles()
+		room.fade_lock = true
 	else:
 		room.retract_tentacles()
 	

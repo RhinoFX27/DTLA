@@ -4,3 +4,4 @@ res://Map Stuff/Scenes/playtest_layout.tscn
 res://Map Stuff/Scenes/layout_1.tscn
 res://Map Stuff/Scenes/map_room.tscn
 res://Map Stuff/Scripts/map_master.gd
+res://Map Stuff/Scripts/map_room.gd

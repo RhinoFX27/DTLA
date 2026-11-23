@@ -17,16 +17,20 @@ signal type_changed(room: MapRoom)
 @export var room_properties: Array[RoomProperty]
 
 @onready var area_holder: Area2D = $Area2D
+@onready var interior_holder: Sprite2D = $Interior
 @onready var icon_holder: Sprite2D = $Icon
 @onready var name_holder: Label = $Name
 @onready var door_holder: MapDoor = $Door
 
-var fade_tween: Tween
+var label_tween: Tween
+var interior_tween: Tween
 var tentacles: Array[MapTentacle] = []
+var fade_lock: bool = false
 
 func _ready() -> void:
 	name_holder.text = get_name()
 	name_holder.modulate.a = 0.0
+	interior_holder.modulate.a = 0.0
 	
 	area_holder.mouse_entered.connect(_on_mouse_entered)
 	area_holder.mouse_exited.connect(_on_mouse_exited)
@@ -46,6 +50,8 @@ func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> vo
 
 func open_door() -> void:
 	await door_holder.swing_open()
+	fade_interior(1.0)
+	fade_lock = true
 	return
 
 func close_door() -> void:
@@ -86,9 +92,11 @@ func retract_tentacles() -> void:
 
 func _on_mouse_entered() -> void:
 	fade_label(1.0)
+	if not fade_lock: fade_interior(0.3)
 
 func _on_mouse_exited() -> void:
 	fade_label(0.0)
+	if not fade_lock: fade_interior(0.0)
 
 func add_property(prop: RoomProperty) -> void:
 	var list: Array[RoomProperty] = []
@@ -106,14 +114,24 @@ func get_property(type: Script) -> bool:
 	return false
 
 func fade_label(target: float) -> void:
-	if fade_tween and fade_tween.is_valid():
-		fade_tween.kill()
+	if label_tween and label_tween.is_valid():
+		label_tween.kill()
 	
-	fade_tween = create_tween()
-	fade_tween.set_trans(Tween.TRANS_SINE)
-	fade_tween.set_ease(Tween.EASE_OUT)
+	label_tween = create_tween()
+	label_tween.set_trans(Tween.TRANS_SINE)
+	label_tween.set_ease(Tween.EASE_OUT)
 	
-	fade_tween.tween_property(name_holder, "modulate:a", target, 0.3)
+	label_tween.tween_property(name_holder, "modulate:a", target, 0.3)
+	
+func fade_interior(target: float) -> void:
+	if interior_tween and interior_tween.is_valid():
+		interior_tween.kill()
+	
+	interior_tween = create_tween()
+	interior_tween.set_trans(Tween.TRANS_SINE)
+	interior_tween.set_ease(Tween.EASE_OUT)
+	
+	interior_tween.tween_property(interior_holder, "modulate:a", target, 0.3)
 	
 func float_icon() -> void:
 	var base_y: int = icon_holder.position.y

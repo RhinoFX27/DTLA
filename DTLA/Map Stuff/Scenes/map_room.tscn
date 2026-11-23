@@ -15,6 +15,9 @@ script = ExtResource("1_fmxb3")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1850921124]
 polygon = PackedVector2Array(-100, -100, 100, -100, 100, 100, -100, 100)
 
+[node name="Interior" type="Sprite2D" parent="." unique_id=1925561813]
+scale = Vector2(0.4, 0.4)
+
 [node name="Icon" type="Sprite2D" parent="." unique_id=954787101]
 
 [node name="Door" type="Line2D" parent="." unique_id=161580718]
