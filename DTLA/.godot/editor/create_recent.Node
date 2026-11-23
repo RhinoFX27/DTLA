@@ -1,11 +1,14 @@
+AnimatedSprite2D
+Camera2D
+ColorRect
+CanvasLayer
 Node2D
+Sprite2D
+TextureRect
 Node
 MapDoor
-Sprite2D
 Label
 CollisionPolygon2D
 Area2D
 CollisionShape2D
 Control
-AnimatedSprite2D
-TextureButton

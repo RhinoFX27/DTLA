@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://dkr5dgfbijbbq"]
+
+[ext_resource type="Texture2D" uid="uid://b83ggw58p6p24" path="res://Map Stuff/Sprites/Layouts/1/layout_1.png" id="1_6prim"]
+[ext_resource type="PackedScene" uid="uid://c0oivr0p4e022" path="res://Map Stuff/Scenes/map_room.tscn" id="2_almj2"]
+[ext_resource type="Script" uid="uid://be5nrt6egsq64" path="res://Map Stuff/Scripts/apex_node.gd" id="3_dwtf7"]
+
+[node name="Layout1" type="Node2D" unique_id=258996246]
+
+[node name="FloorPlan" type="Sprite2D" parent="." unique_id=532524417]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_6prim")
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1462421024]
+
+[node name="Ryan\'s Suite" parent="Rooms" unique_id=1205555746 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(-430, -199)
+snag_outer = Vector2(-345, -100)
+snag_inner = Vector2(-395, -100)
+room_apex = NodePath("../../ApexNodes/Apex1")
+
+[node name="CollisionPolygon2D" parent="Rooms/Ryan\'s Suite/Area2D" parent_id_path=PackedInt32Array(1205555746, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-103, -104, 100, -104, 100, 74, 66, 74, 66, 121, 9, 121, 9, 112, -105, 112)
+
+[node name="Door" parent="Rooms/Ryan\'s Suite" index="2" unique_id=161580718]
+position = Vector2(68, 118)
+points = PackedVector2Array(0, -1, 0, -36)
+open_deg = -90
+
+[node name="Lemming\'s Room" parent="Rooms" unique_id=112612438 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(-262, -218)
+snag_outer = Vector2(-225, -100)
+snag_inner = Vector2(-225, -150)
+room_apex = NodePath("../../ApexNodes/Apex1")
+
+[node name="CollisionPolygon2D" parent="Rooms/Lemming\'s Room/Area2D" parent_id_path=PackedInt32Array(112612438, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-63, -85, 65, -85, 64, 92, -63, 92)
+
+[node name="Door" parent="Rooms/Lemming\'s Room" index="2" unique_id=161580718]
+position = Vector2(24, 95)
+points = PackedVector2Array(0, -1, 34, -1)
+open_deg = -90
+
+[node name="Smith\'s Room" parent="Rooms" unique_id=1840721508 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(-125, -216)
+snag_outer = Vector2(-175, -100)
+snag_inner = Vector2(-175, -150)
+room_apex = NodePath("../../ApexNodes/Apex1")
+
+[node name="CollisionPolygon2D" parent="Rooms/Smith\'s Room/Area2D" parent_id_path=PackedInt32Array(1840721508, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-72, -87, 66, -87, 66, 90, -72, 90)
+
+[node name="Door" parent="Rooms/Smith\'s Room" index="2" unique_id=161580718]
+position = Vector2(-63, 92)
+points = PackedVector2Array(0, 0, 33, 0)
+open_deg = -90
+
+[node name="Name" parent="Rooms/Smith\'s Room" index="3" unique_id=573495838]
+offset_left = -61.0
+offset_top = 22.0
+offset_right = 177.0
+offset_bottom = 66.0
+
+[node name="Vazquez\'s Room" parent="Rooms" unique_id=475625137 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(125, -216)
+snag_outer = Vector2(165, -100)
+snag_inner = Vector2(165, -150)
+room_apex = NodePath("../../ApexNodes/Apex1")
+
+[node name="CollisionPolygon2D" parent="Rooms/Vazquez\'s Room/Area2D" parent_id_path=PackedInt32Array(475625137, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-73, -87, 61, -87, 62, 89, -70, 89)
+
+[node name="Door" parent="Rooms/Vazquez\'s Room" index="2" unique_id=161580718]
+position = Vector2(24, 92)
+points = PackedVector2Array(-1, 0, 34, 0)
+open_deg = -90
+
+[node name="Jackson\'s Room" parent="Rooms" unique_id=111171692 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(257, -216)
+snag_outer = Vector2(215, -100)
+snag_inner = Vector2(215, -100)
+room_apex = NodePath("../../ApexNodes/Apex1")
+
+[node name="CollisionPolygon2D" parent="Rooms/Jackson\'s Room/Area2D" parent_id_path=PackedInt32Array(111171692, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-64, -88, 63, -87, 63, 89, -64, 89)
+
+[node name="Door" parent="Rooms/Jackson\'s Room" index="2" unique_id=161580718]
+position = Vector2(-59, 93)
+points = PackedVector2Array(0, -1, 34, -1)
+open_deg = -90
+
+[node name="Tyler\'s Suite" parent="Rooms" unique_id=858265424 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(435, -200)
+snag_outer = Vector2(335, -100)
+snag_inner = Vector2(390, -100)
+room_apex = NodePath("../../ApexNodes/Apex1")
+
+[node name="CollisionPolygon2D" parent="Rooms/Tyler\'s Suite/Area2D" parent_id_path=PackedInt32Array(858265424, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-109, -103, 100, -104, 98, 113, -18, 113, -17, 122, -70.489624, 122, -70, 71, -109, 70)
+
+[node name="Door" parent="Rooms/Tyler\'s Suite" index="2" unique_id=161580718]
+position = Vector2(-75, 118)
+points = PackedVector2Array(0, -1, 0, -34)
+open_deg = 90
+
+[node name="De Mayo\'s Room" parent="Rooms" unique_id=1949532782 instance=ExtResource("2_almj2")]
+position = Vector2(-447, 8)
+room_type = 5
+
+[node name="CollisionPolygon2D" parent="Rooms/De Mayo\'s Room/Area2D" parent_id_path=PackedInt32Array(1949532782, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-87, -91, 22, -91, 22, -80, 83, -80, 83, 111, 24, 111, 24, 74, -87, 74)
+
+[node name="Door" parent="Rooms/De Mayo\'s Room" index="2" unique_id=161580718]
+position = Vector2(85, 81)
+points = PackedVector2Array(0, 0, 0, -32)
+
+[node name="Crawford\'s Room" parent="Rooms" unique_id=1793750188 instance=ExtResource("2_almj2")]
+position = Vector2(452, 8)
+room_type = 5
+
+[node name="CollisionPolygon2D" parent="Rooms/Crawford\'s Room/Area2D" parent_id_path=PackedInt32Array(1793750188, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-88, -81, -28, -82, -28, -92.05408, 82, -93, 81, 72, -20.182617, 72, -20, 110, -89, 110)
+
+[node name="Door" parent="Rooms/Crawford\'s Room" index="2" unique_id=161580718]
+position = Vector2(-92, 81)
+points = PackedVector2Array(-1, 0, -1, -33)
+
+[node name="Hugo\'s Suite" parent="Rooms" unique_id=1563636214 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(-422, 195)
+snag_outer = Vector2(-340, 90)
+snag_inner = Vector2(-340, 145)
+room_apex = NodePath("../../ApexNodes/Apex2")
+
+[node name="CollisionPolygon2D" parent="Rooms/Hugo\'s Suite/Area2D" parent_id_path=PackedInt32Array(1563636214, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-111, -107, -6.9093933, -108, -7, -72, 62, -71, 62, -83, 104, -82, 103, 109, -112, 110)
+
+[node name="Door" parent="Rooms/Hugo\'s Suite" index="2" unique_id=161580718]
+position = Vector2(67, -85)
+points = PackedVector2Array(0, 0, 34, 0)
+open_deg = 90
+
+[node name="Wither\'s Room" parent="Rooms" unique_id=1871939175 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(-238, 202)
+snag_outer = Vector2(-225, 90)
+snag_inner = Vector2(-225, 145)
+room_apex = NodePath("../../ApexNodes/Apex2")
+
+[node name="CollisionPolygon2D" parent="Rooms/Wither\'s Room/Area2D" parent_id_path=PackedInt32Array(1871939175, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-73, -89, 68, -89, 68, 100, -74, 100)
+
+[node name="Door" parent="Rooms/Wither\'s Room" index="2" unique_id=161580718]
+position = Vector2(-6, -92)
+points = PackedVector2Array(0, -1, 35, -1)
+open_deg = 90
+
+[node name="Smiles\' Room" parent="Rooms" unique_id=2106538514 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(-83, 202)
+snag_outer = Vector2(-110, 90)
+snag_inner = Vector2(-110, 145)
+room_apex = NodePath("../../ApexNodes/Apex2")
+
+[node name="CollisionPolygon2D" parent="Rooms/Smiles\' Room/Area2D" parent_id_path=PackedInt32Array(2106538514, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-79, -90, 77, -90, 77, 100, -79, 100)
+
+[node name="Door" parent="Rooms/Smiles\' Room" index="2" unique_id=161580718]
+position = Vector2(-43, -93)
+points = PackedVector2Array(1, 0, 35, 0)
+open_deg = 90
+
+[node name="Hernandez\'s Room" parent="Rooms" unique_id=2089168854 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(84, 202)
+snag_outer = Vector2(105, 90)
+snag_inner = Vector2(105, 145)
+room_apex = NodePath("../../ApexNodes/Apex2")
+
+[node name="CollisionPolygon2D" parent="Rooms/Hernandez\'s Room/Area2D" parent_id_path=PackedInt32Array(2089168854, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-81, -89, 76, -89, 75, 100, -81, 100)
+
+[node name="Door" parent="Rooms/Hernandez\'s Room" index="2" unique_id=161580718]
+position = Vector2(4, -92)
+points = PackedVector2Array(-1, -1, 35, -1)
+open_deg = 90
+
+[node name="Thompson\'s Room" parent="Rooms" unique_id=2051341601 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(238, 204)
+snag_outer = Vector2(225, 90)
+snag_inner = Vector2(225, 145)
+room_apex = NodePath("../../ApexNodes/Apex2")
+
+[node name="CollisionPolygon2D" parent="Rooms/Thompson\'s Room/Area2D" parent_id_path=PackedInt32Array(2051341601, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-70, -90, 72, -91, 71, 100, -71, 100)
+
+[node name="Door" parent="Rooms/Thompson\'s Room" index="2" unique_id=161580718]
+position = Vector2(-32, -95)
+points = PackedVector2Array(0, 0, 35, 0)
+open_deg = 90
+
+[node name="Nathan\'s Suite" parent="Rooms" unique_id=610737555 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(425, 194)
+snag_outer = Vector2(335, 90)
+snag_inner = Vector2(335, 145)
+room_apex = NodePath("../../ApexNodes/Apex2")
+
+[node name="CollisionPolygon2D" parent="Rooms/Nathan\'s Suite/Area2D" parent_id_path=PackedInt32Array(610737555, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-107, -82, -67, -81, -67, -68, 14, -69, 13.46521, -107, 107, -107, 108, 107, -109, 107)
+
+[node name="Door" parent="Rooms/Nathan\'s Suite" index="2" unique_id=161580718]
+position = Vector2(-106, -85)
+points = PackedVector2Array(0, 0, 34, 0)
+open_deg = 90
+
+[node name="ApexNodes" type="Node2D" parent="." unique_id=1406373654]
+
+[node name="Apex1" type="Marker2D" parent="ApexNodes" unique_id=1535707894 node_paths=PackedStringArray("points_to", "comes_from")]
+position = Vector2(1, -94)
+script = ExtResource("3_dwtf7")
+points_to = [NodePath("../Apex2")]
+comes_from = [NodePath("../Apex2")]
+
+[node name="Apex2" type="Marker2D" parent="ApexNodes" unique_id=1564247238 node_paths=PackedStringArray("points_to", "comes_from")]
+position = Vector2(0, 78)
+script = ExtResource("3_dwtf7")
+points_to = [NodePath("../Apex1")]
+comes_from = [NodePath("../Apex1")]
+metadata/_custom_type_script = "uid://be5nrt6egsq64"
+
+[editable path="Rooms/Ryan\'s Suite"]
+[editable path="Rooms/Lemming\'s Room"]
+[editable path="Rooms/Smith\'s Room"]
+[editable path="Rooms/Vazquez\'s Room"]
+[editable path="Rooms/Jackson\'s Room"]
+[editable path="Rooms/Tyler\'s Suite"]
+[editable path="Rooms/De Mayo\'s Room"]
+[editable path="Rooms/Crawford\'s Room"]
+[editable path="Rooms/Hugo\'s Suite"]
+[editable path="Rooms/Wither\'s Room"]
+[editable path="Rooms/Smiles\' Room"]
+[editable path="Rooms/Hernandez\'s Room"]
+[editable path="Rooms/Thompson\'s Room"]
+[editable path="Rooms/Nathan\'s Suite"]

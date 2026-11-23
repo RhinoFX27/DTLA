@@ -4,22 +4,27 @@ class_name MapMaster
 enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, INFECTED, EXPLORED}
 
 const ICONS: Dictionary[RType, Resource] = {
-	RType.COMBAT: preload("res://Map Stuff/Sprites/combat_icon.svg"),
-	RType.E_COMBAT: preload("res://Map Stuff/Sprites/elite_icon.svg"),
-	RType.EVENT: preload("res://Map Stuff/Sprites/event_icon.svg"),
-	RType.BOSS: preload("res://Map Stuff/Sprites/boss_icon.svg"),
-	RType.INFECTED: preload("res://Map Stuff/Sprites/infected_icon.svg"),
-	RType.EXPLORED: preload("res://Map Stuff/Sprites/explored_icon.svg"),
+	RType.COMBAT: preload("res://Map Stuff/Sprites/Icons/combat_icon.svg"),
+	RType.E_COMBAT: preload("res://Map Stuff/Sprites/Icons/elite_icon.svg"),
+	RType.EVENT: preload("res://Map Stuff/Sprites/Icons/event_icon.svg"),
+	RType.BOSS: preload("res://Map Stuff/Sprites/Icons/boss_icon.svg"),
+	RType.INFECTED: preload("res://Map Stuff/Sprites/Icons/infected_icon.svg"),
+	RType.EXPLORED: preload("res://Map Stuff/Sprites/Icons/explored_icon.svg"),
+}
+
+# Paths to floor layout scenes {FloorID, Path}
+const LAYOUTS: Dictionary[int, String] = {
+	1 : "res://Map Stuff/Scenes/layout_1.tscn", 
+}
+
+const BACKGROUNDS: Dictionary[int, String] = {
+	1: "res://Map Stuff/Scenes/Backgrounds/map_background_1.tscn"
 }
 
 const INFECTABLE: Array[RType] = [RType.COMBAT, RType.EVENT, RType.E_COMBAT]
 
 @onready var player_star: PlayerStar = $PlayerStar
-
-# Paths to floor layout scenes {FloorID, Path}
-var layout_dict: Dictionary[int, String] = {
-	1 : "res://Map Stuff/Scenes/playtest_layout.tscn", # Playtest Layout
-}
+@onready var scene_cam: Camera2D = $Camera2D
 
 # Weights for how common a RType is chosen, weights adding too 100 are represented as percents
 var layout_weights: Dictionary[RType, int] = {
@@ -34,21 +39,33 @@ var test_harness : PackedScene = preload("res://test_first_scene.tscn")
 var room_bank: Array[Node] = []
 var curr_room: MapRoom
 var curr_layout: Node2D
+var curr_background: Background
 
 var rng := RandomNumberGenerator.new()
+var camera_pos: Vector2 = Vector2.ZERO
+var camera_zoom: Vector2 = Vector2.ONE
 var control_lock: bool = true
 
 # For Debug purposes, randomly loads a possible layout off opening the scene
 func _ready() -> void:
-	var init_layout: int = randi_range(1, layout_dict.size())
+	var init_layout: int = randi_range(1, LAYOUTS.size())
+	var init_bg: int = randi_range(1, BACKGROUNDS.size())
+	var bg: Background = load(BACKGROUNDS[init_bg]).instantiate()
+	
 	
 	player_star.visible = false
+	camera_pos = scene_cam.global_position
+	
+	add_child(bg)
+	curr_background = bg
 	
 	spawnLayout(init_layout)
+	
+	
 
 # Spawns new floor layout from "layout_dict" from FloorID
 func spawnLayout(room_id: int) -> void:
-	var layout_scene: PackedScene = load(layout_dict[room_id])
+	var layout_scene: PackedScene = load(LAYOUTS[room_id])
 	var scene := layout_scene.instantiate()
 	
 	add_child(scene)
@@ -120,11 +137,17 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	player_star.visible = false
 	
 	# Tween to animate Map closing / shrinking down
-	await tween_map("Shrink")
+	await tween_map("In")
+	
+	camera_pos = scene_cam.global_position
+	camera_zoom = scene_cam.zoom
 	
 	#add_child(inst)
 	
-	#$Camera2D.position = Vector2(960, 480)
+	#scene_cam.position = Vector2(960, 480)
+	#scene_cam.zoom = Vector2.ONE
+	
+	await get_tree().create_timer(1.0).timeout
 	
 	_on_encounter_resolved()
 
@@ -159,11 +182,12 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 	return config
 
 func _on_encounter_resolved() -> void:
-	$Camera2D.position = Vector2.ZERO
+	scene_cam.position = camera_pos
+	scene_cam.zoom = camera_zoom
 	
 	
 	
-	await tween_map("Grow")
+	await tween_map("Out")
 	pass_turn()
 	# Move player star back out of the current room
 	player_star.visible = true
@@ -195,20 +219,27 @@ func infect_room() -> void:
 		candidates.pick_random().add_property(InfectionProperty.new())
 
 func tween_map(direction: String):
-	var dir: Vector2
+	var target_pos: Vector2
+	var target_zoom: Vector2
+	var target_alpha: float
 	
 	match direction:
-		"Shrink":
-			dir = Vector2(0.001, 0.001)
-		"Grow":
-			dir = Vector2.ONE
-		_:
-			return
+		"In":
+			target_pos = player_star.global_position
+			target_zoom = Vector2(3.0, 3.0)
+			target_alpha = 0.0
+		"Out":
+			target_pos = Vector2.ZERO
+			target_zoom = Vector2.ONE
+			target_alpha = 1.0
 	
 	var tween: Tween = create_tween()
 	
+	tween.set_parallel(true)
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(curr_layout, "scale", dir, 0.5)
+	tween.tween_property(scene_cam, "global_position", target_pos, 0.5)
+	tween.tween_property(scene_cam, "zoom", target_zoom, 0.5)
+	tween.tween_property(curr_layout, "modulate:a", target_alpha, 0.5)
 	
 	return tween.finished

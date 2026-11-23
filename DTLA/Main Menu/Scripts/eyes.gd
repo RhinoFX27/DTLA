@@ -1,5 +1,4 @@
 extends Node2D
-
 @export var max_look_distance: float = 25.0 
 @export var smooth_speed: float = 15.0  
 
