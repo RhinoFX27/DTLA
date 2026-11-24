@@ -18,3 +18,5 @@ script = ExtResource("3_osid0")
 position = Vector2(960, 480)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=176464125]
+
+[node name="LinkConfirmation" type="ConfirmationDialog" parent="." unique_id=1426055098]

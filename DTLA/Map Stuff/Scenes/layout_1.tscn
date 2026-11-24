@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dr6iubsyx3vta" path="res://Map Stuff/Resources/prop_inner_room.gd" id="4_u21dq"]
 [ext_resource type="Texture2D" uid="uid://cwlh3vmjkjrat" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c2.png" id="4_wf6dd"]
 [ext_resource type="Texture2D" uid="uid://bhsr4bf53agem" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c3.png" id="5_a1bn2"]
+[ext_resource type="Script" uid="uid://dsxwm1nb7g033" path="res://Map Stuff/Resources/prop_linked.gd" id="6_110bd"]
 [ext_resource type="Texture2D" uid="uid://rerw4irxvi8n" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c4.png" id="6_u21dq"]
 [ext_resource type="Texture2D" uid="uid://witfiflocj0b" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c5.png" id="7_110bd"]
 [ext_resource type="Texture2D" uid="uid://b5ljv0t50pdax" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c6.png" id="8_h4jpc"]
@@ -28,9 +29,29 @@ script = ExtResource("4_u21dq")
 inner_path = NodePath("../../Inner Rooms/Ryan\'s Closet")
 metadata/_custom_type_script = "uid://dr6iubsyx3vta"
 
+[sub_resource type="Resource" id="Resource_h4jpc"]
+script = ExtResource("6_110bd")
+linked_path = NodePath("../Smith\'s Room")
+metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+
+[sub_resource type="Resource" id="Resource_ddk5i"]
+script = ExtResource("6_110bd")
+linked_path = NodePath("../Lemming\'s Room")
+metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+
+[sub_resource type="Resource" id="Resource_110bd"]
+script = ExtResource("6_110bd")
+linked_path = NodePath("../Ryan\'s Closet")
+metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+
 [sub_resource type="LabelSettings" id="LabelSettings_u21dq"]
 font_size = 18
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_ntyl8"]
+script = ExtResource("6_110bd")
+linked_path = NodePath("../Ryan\'s Bathroom")
+metadata/_custom_type_script = "uid://dsxwm1nb7g033"
 
 [node name="Layout1" type="Node2D" unique_id=258996246]
 
@@ -66,6 +87,7 @@ position = Vector2(-262, -218)
 snag_outer = Vector2(-225, -100)
 snag_inner = Vector2(-225, -150)
 room_apex = NodePath("../../ApexNodes/Apex1")
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_h4jpc")])
 
 [node name="CollisionPolygon2D" parent="Rooms/Lemming\'s Room/Area2D" parent_id_path=PackedInt32Array(112612438, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-63, -85, 65, -85, 64, 92, -63, 92)
@@ -86,6 +108,7 @@ position = Vector2(-125, -216)
 snag_outer = Vector2(-175, -100)
 snag_inner = Vector2(-175, -150)
 room_apex = NodePath("../../ApexNodes/Apex1")
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_ddk5i")])
 
 [node name="CollisionPolygon2D" parent="Rooms/Smith\'s Room/Area2D" parent_id_path=PackedInt32Array(1840721508, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-72, -87, 66, -87, 66, 90, -72, 90)
@@ -304,6 +327,7 @@ open_deg = 90
 position = Vector2(-479, -122)
 snag_outer = Vector2(-480, -170)
 snag_inner = Vector2(-480, -122)
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_110bd")])
 
 [node name="CollisionPolygon2D" parent="Inner Rooms/Ryan\'s Bathroom/Area2D" parent_id_path=PackedInt32Array(2144352791, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-51, -26, 51, -26, 51, 32, -51, 32)
@@ -328,6 +352,7 @@ label_settings = SubResource("LabelSettings_u21dq")
 position = Vector2(-360, -255)
 snag_outer = Vector2(-415, -225)
 snag_inner = Vector2(-375, -255)
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_ntyl8")])
 
 [node name="CollisionPolygon2D" parent="Inner Rooms/Ryan\'s Closet/Area2D" parent_id_path=PackedInt32Array(451812356, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-29, -46, 30, -46, 30, 46, -28, 47)

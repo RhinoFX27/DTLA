@@ -25,6 +25,9 @@ signal type_changed(room: MapRoom)
 var label_tween: Tween
 var interior_tween: Tween
 
+var link_highlight: bool
+var saved_icon_mod: Color
+
 var tentacles: Array[MapTentacle] = []
 
 var fade_lock: bool = false
@@ -62,38 +65,6 @@ func open_door() -> void:
 func close_door() -> void:
 	await door_holder.swing_closed()
 	return
-
-func sprout_tentacles(spacing: float = 28.0, size: float = 1.0) -> void:
-	if not tentacles.is_empty():
-		grow_tentacles(size)
-		return
-	
-	var poly := ShapeUtil.get_local_polygon(area_holder)
-	for point in ShapeUtil.sample_perimeter(poly, spacing):
-		var t := MapTentacle.new()
-		t.polygon = poly
-		t.base = point.pos
-		t.normal = point.normal
-		t.tangent = point.tangent
-		t.max_length = randf_range(35.0, 70.0)
-		add_child(t)
-		tentacles.append(t)
-		var tween := create_tween()
-		tween.tween_interval(randf() * 0.3)
-		tween.set_trans(Tween.TRANS_BACK)
-		tween.set_ease(Tween.EASE_OUT)
-		tween.tween_property(t, "grow", size, 0.6)
-
-func grow_tentacles(size: float) -> void:
-	for t in tentacles:
-		create_tween().tween_property(t, "grow", size, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-func retract_tentacles() -> void:
-	for t in tentacles:
-		var tw := create_tween()
-		tw.tween_property(t, "grow", 0.0, 0.4)
-		tw.tween_callback(t.queue_free)
-	tentacles.clear()
 
 func _on_mouse_entered() -> void:
 	fade_label(1.0)
@@ -144,6 +115,61 @@ func get_property(type: Script) -> bool:
 		if is_instance_of(prop, type):
 			return true
 	return false
+
+func sprout_tentacles(spacing: float = 28.0, size: float = 1.0) -> void:
+	if not tentacles.is_empty():
+		grow_tentacles(size)
+		return
+	
+	var poly := ShapeUtil.get_local_polygon(area_holder)
+	for point in ShapeUtil.sample_perimeter(poly, spacing):
+		var t := MapTentacle.new()
+		t.polygon = poly
+		t.base = point.pos
+		t.normal = point.normal
+		t.tangent = point.tangent
+		t.max_length = randf_range(35.0, 70.0)
+		add_child(t)
+		tentacles.append(t)
+		var tween := create_tween()
+		tween.tween_interval(randf() * 0.3)
+		tween.set_trans(Tween.TRANS_BACK)
+		tween.set_ease(Tween.EASE_OUT)
+		tween.tween_property(t, "grow", size, 0.6)
+
+func grow_tentacles(size: float) -> void:
+	for t in tentacles:
+		create_tween().tween_property(t, "grow", size, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func retract_tentacles() -> void:
+	for t in tentacles:
+		var tw := create_tween()
+		tw.tween_property(t, "grow", 0.0, 0.4)
+		tw.tween_callback(t.queue_free)
+	tentacles.clear()
+
+func set_link_highlight(enabled: bool) -> void:
+	if enabled:
+		if link_highlight:
+			return
+		
+		link_highlight = true
+		saved_icon_mod = icon_holder.modulate
+		
+		var highlight_color: Color = saved_icon_mod
+		highlight_color.r = 1.0
+		highlight_color.g = 0.8
+		highlight_color.b = 0.2
+		highlight_color.a = max(highlight_color.a, 0.8)
+		
+		icon_holder.modulate = highlight_color
+	else:
+		if not link_highlight:
+			return
+		
+		link_highlight = false
+		icon_holder.modulate = saved_icon_mod
+
 
 func fade_label(target: float) -> void:
 	if label_tween and label_tween.is_valid():

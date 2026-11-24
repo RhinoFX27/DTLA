@@ -25,6 +25,7 @@ const INFECTABLE: Array[RType] = [RType.COMBAT, RType.EVENT, RType.E_COMBAT]
 
 @onready var player_star: PlayerStar = $PlayerStar
 @onready var scene_cam: Camera2D = $Camera2D
+@onready var link_confirmation: ConfirmationDialog = $LinkConfirmation
 
 # Weights for how common a RType is chosen, weights adding too 100 are represented as percents
 var layout_weights: Dictionary[RType, int] = {
@@ -44,6 +45,9 @@ var curr_background: Background
 var main_room: MapRoom
 var in_inner_room: bool = false
 
+var pending_room: MapRoom
+var pending_link_rooms: Array[MapRoom] = []
+
 var rng := RandomNumberGenerator.new()
 var camera_pos: Vector2 = Vector2.ZERO
 var camera_zoom: Vector2 = Vector2.ONE
@@ -55,7 +59,6 @@ func _ready() -> void:
 	var init_bg: int = randi_range(1, BACKGROUNDS.size())
 	var bg: Background = load(BACKGROUNDS[init_bg]).instantiate()
 	
-	
 	player_star.visible = false
 	camera_pos = scene_cam.global_position
 	
@@ -64,7 +67,9 @@ func _ready() -> void:
 	
 	spawnLayout(init_layout)
 	
-	
+	link_confirmation.confirmed.connect(_on_link_confirmed)
+	link_confirmation.canceled.connect(_on_link_canceled)
+	link_confirmation.close_requested.connect(_on_link_canceled)
 
 # Spawns new floor layout from "layout_dict" from FloorID
 func spawnLayout(room_id: int) -> void:
@@ -142,17 +147,48 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	if control_lock:
 		return
 	
-	control_lock = true
+	var linked_rooms:= get_linked_rooms(room)
 	
-	if curr_room and curr_room.get_property(InnerRoomProperty):
+	if not linked_rooms.is_empty():
+		control_lock = true
+		
+		pending_room = room
+		pending_link_rooms = linked_rooms
+		
+		for linked_room: MapRoom in pending_link_rooms:
+			linked_room.set_link_highlight(true)
+			
+		var linked_names: PackedStringArray = []
+			
+		for linked_room: MapRoom in pending_link_rooms:
+			linked_names.append(linked_room.name)
+		
+		link_confirmation.title = "WAIT!"
+		
+		link_confirmation.dialog_text = (
+			"%s and %s are linked!\n\nGoing in will close the other off... are you sure?"
+			% [room.name, ", ".join(linked_names)]
+		)
+		
+		link_confirmation.popup_centered()
+		return
+		
+	await enter_room(room)
+	
+func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoom = null) -> void:
+	if forced_inner:
 		in_inner_room = true
+		main_room = forced_parent
 	else:
-		in_inner_room = false
-	
-	if in_inner_room:
-		main_room = curr_room
-	else:
-		main_room = null
+		if curr_room and curr_room.get_property(InnerRoomProperty):
+			in_inner_room = true
+		else:
+			in_inner_room = false
+		
+		if in_inner_room:
+			main_room = curr_room
+		else:
+			main_room = null
 	
 	curr_room = room
 	
@@ -305,6 +341,15 @@ func infect_room() -> void:
 	if not candidates.is_empty():
 		candidates.pick_random().add_property(InfectionProperty.new())
 
+func instant_infect(room: MapRoom) -> void:
+	if room == null:
+		return
+	
+	for possible_parent: MapRoom in get_all_rooms():
+		possible_parent.remove_inner_property_for(room)
+	
+	room.room_type = RType.INFECTED
+
 func tween_map(direction: String):
 	var target_pos: Vector2
 	var target_zoom: Vector2
@@ -334,3 +379,93 @@ func tween_map(direction: String):
 	tween.tween_property(curr_layout, "modulate:a", target_alpha, 0.5)
 	
 	return tween.finished
+
+func _on_link_confirmed() -> void:
+	if pending_room == null:
+		return
+
+	var selected_room: MapRoom = pending_room
+	var linked_rooms: Array[MapRoom] = pending_link_rooms.duplicate()
+
+	# Save this before infection removes any inner-room properties.
+	var selected_is_inner: bool = curr_room != null \
+		and curr_room.get_property(InnerRoomProperty)
+
+	var selected_main_room: MapRoom = curr_room \
+		if selected_is_inner else null
+
+	clear_link_prompt()
+
+	# Linked rooms are infected immediately.
+	for linked_room: MapRoom in linked_rooms:
+		instant_infect(linked_room)
+
+	await enter_room(
+		selected_room,
+		selected_is_inner,
+		selected_main_room
+	)
+
+
+func _on_link_canceled() -> void:
+	if pending_room == null:
+		return
+
+	clear_link_prompt()
+	control_lock = false
+
+
+func clear_link_prompt() -> void:
+	for linked_room: MapRoom in pending_link_rooms:
+		linked_room.set_link_highlight(false)
+
+	pending_room = null
+	pending_link_rooms.clear()
+
+func get_all_rooms() -> Array[MapRoom]:
+	var all_rooms: Array[MapRoom] = []
+
+	for node in room_bank:
+		var room := node as MapRoom
+
+		if room != null:
+			all_rooms.append(room)
+
+	for node in curr_layout.get_node("Inner Rooms").get_children():
+		var room := node as MapRoom
+
+		if room != null:
+			all_rooms.append(room)
+
+	return all_rooms
+
+func get_linked_rooms(room: MapRoom) -> Array[MapRoom]:
+	var linked_rooms: Array[MapRoom] = []
+	
+	for property: RoomProperty in room.room_properties:
+		var link_property = property as LinkedProperty
+		
+		if link_property == null or link_property.linked_room == null:
+			continue
+		
+		var linked_room: MapRoom = link_property.linked_room
+		if linked_room.room_type == RType.INFECTED:
+			room.remove_property(LinkedProperty)
+			linked_room.remove_property(LinkedProperty)
+			continue
+		
+		# Require the other room to link back.
+		if has_link_to(link_property.linked_room, room):
+			if not linked_rooms.has(link_property.linked_room):
+				linked_rooms.append(link_property.linked_room)
+	
+	return linked_rooms
+
+func has_link_to(room: MapRoom, target_room: MapRoom) -> bool:
+	for property: RoomProperty in room.room_properties:
+		var link_property = property as LinkedProperty
+		
+		if link_property != null and link_property.linked_room == target_room:
+			return true
+		
+	return false
