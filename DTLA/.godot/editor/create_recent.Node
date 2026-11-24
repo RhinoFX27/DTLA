@@ -1,3 +1,4 @@
+CanvasLayer
 TextureRect
 Label
 Sprite2D
@@ -11,4 +12,3 @@ TextureButton
 HBoxContainer
 Panel
 Control
-CanvasLayer

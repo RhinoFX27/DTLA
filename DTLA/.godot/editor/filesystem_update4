@@ -1,2 +1,2 @@
-res://UI/Scenes/sanity_bar.tscn
-res://UI/Scripts/sanity_bar.gd
+res://Keychains/Scenes/charm_reward_option.tscn
+res://Keychains/Scripts/charm_reward_option.gd
