@@ -24,6 +24,7 @@ scale = Vector2(0.4, 0.4)
 width = 5.0
 default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_ki6qd")
+open_deg = -90
 metadata/_custom_type_script = "uid://dng2j85kqwun3"
 
 [node name="Name" type="Label" parent="." unique_id=573495838]

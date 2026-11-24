@@ -29,15 +29,15 @@ script = ExtResource("4_u21dq")
 inner_path = NodePath("../../Inner Rooms/Ryan\'s Closet")
 metadata/_custom_type_script = "uid://dr6iubsyx3vta"
 
-[sub_resource type="Resource" id="Resource_h4jpc"]
-script = ExtResource("6_110bd")
-linked_path = NodePath("../Smith\'s Room")
-metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+[sub_resource type="Resource" id="Resource_y4vvc"]
+script = ExtResource("4_u21dq")
+inner_path = NodePath("../../Inner Rooms/Tyler\'s Bathroom")
+metadata/_custom_type_script = "uid://dr6iubsyx3vta"
 
-[sub_resource type="Resource" id="Resource_ddk5i"]
-script = ExtResource("6_110bd")
-linked_path = NodePath("../Lemming\'s Room")
-metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+[sub_resource type="Resource" id="Resource_reiv2"]
+script = ExtResource("4_u21dq")
+inner_path = NodePath("../../Inner Rooms/Tyler\'s Closet")
+metadata/_custom_type_script = "uid://dr6iubsyx3vta"
 
 [sub_resource type="Resource" id="Resource_110bd"]
 script = ExtResource("6_110bd")
@@ -52,6 +52,28 @@ font_color = Color(0, 0, 0, 1)
 script = ExtResource("6_110bd")
 linked_path = NodePath("../Ryan\'s Bathroom")
 metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+
+[sub_resource type="LabelSettings" id="LabelSettings_110bd"]
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_ddk5i"]
+script = ExtResource("6_110bd")
+linked_path = NodePath("../Tyler\'s Closet")
+metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+
+[sub_resource type="LabelSettings" id="LabelSettings_h4jpc"]
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_ql6ke"]
+script = ExtResource("6_110bd")
+linked_path = NodePath("../Tyler\'s Bathroom")
+metadata/_custom_type_script = "uid://dsxwm1nb7g033"
+
+[sub_resource type="LabelSettings" id="LabelSettings_xbspf"]
+font_size = 18
+font_color = Color(0, 0, 0, 1)
 
 [node name="Layout1" type="Node2D" unique_id=258996246]
 
@@ -80,14 +102,12 @@ region_rect = Rect2(0, 0, 414, 445.21622)
 [node name="Door" parent="Rooms/Ryan\'s Suite" index="3" unique_id=161580718]
 position = Vector2(68, 118)
 points = PackedVector2Array(0, -1, 0, -36)
-open_deg = -90
 
 [node name="Lemming\'s Room" parent="Rooms" unique_id=112612438 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
 position = Vector2(-262, -218)
 snag_outer = Vector2(-225, -100)
 snag_inner = Vector2(-225, -150)
 room_apex = NodePath("../../ApexNodes/Apex1")
-room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_h4jpc")])
 
 [node name="CollisionPolygon2D" parent="Rooms/Lemming\'s Room/Area2D" parent_id_path=PackedInt32Array(112612438, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-63, -85, 65, -85, 64, 92, -63, 92)
@@ -101,14 +121,12 @@ region_rect = Rect2(173.11789, 0, 345.8821, 652)
 [node name="Door" parent="Rooms/Lemming\'s Room" index="3" unique_id=161580718]
 position = Vector2(24, 95)
 points = PackedVector2Array(0, -1, 34, -1)
-open_deg = -90
 
 [node name="Smith\'s Room" parent="Rooms" unique_id=1840721508 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
 position = Vector2(-125, -216)
 snag_outer = Vector2(-175, -100)
 snag_inner = Vector2(-175, -150)
 room_apex = NodePath("../../ApexNodes/Apex1")
-room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_ddk5i")])
 
 [node name="CollisionPolygon2D" parent="Rooms/Smith\'s Room/Area2D" parent_id_path=PackedInt32Array(1840721508, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-72, -87, 66, -87, 66, 90, -72, 90)
@@ -122,7 +140,6 @@ region_rect = Rect2(129.71002, 0, 337.28998, 652)
 [node name="Door" parent="Rooms/Smith\'s Room" index="3" unique_id=161580718]
 position = Vector2(-63, 92)
 points = PackedVector2Array(0, 0, 33, 0)
-open_deg = -90
 
 [node name="Name" parent="Rooms/Smith\'s Room" index="4" unique_id=573495838]
 offset_left = -61.0
@@ -146,7 +163,6 @@ texture = ExtResource("6_u21dq")
 [node name="Door" parent="Rooms/Vazquez\'s Room" index="3" unique_id=161580718]
 position = Vector2(24, 92)
 points = PackedVector2Array(-1, 0, 34, 0)
-open_deg = -90
 
 [node name="Jackson\'s Room" parent="Rooms" unique_id=111171692 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
 position = Vector2(257, -216)
@@ -164,13 +180,13 @@ texture = ExtResource("7_110bd")
 [node name="Door" parent="Rooms/Jackson\'s Room" index="3" unique_id=161580718]
 position = Vector2(-59, 93)
 points = PackedVector2Array(0, -1, 34, -1)
-open_deg = -90
 
 [node name="Tyler\'s Suite" parent="Rooms" unique_id=858265424 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
 position = Vector2(435, -200)
 snag_outer = Vector2(335, -100)
 snag_inner = Vector2(390, -100)
 room_apex = NodePath("../../ApexNodes/Apex1")
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_y4vvc"), SubResource("Resource_reiv2")])
 
 [node name="CollisionPolygon2D" parent="Rooms/Tyler\'s Suite/Area2D" parent_id_path=PackedInt32Array(858265424, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-109, -103, 100, -104, 98, 113, -18, 113, -17, 122, -70.489624, 122, -70, 71, -109, 70)
@@ -341,7 +357,6 @@ region_rect = Rect2(229.54639, 458.8675, 109.51465, 103.07269)
 [node name="Door" parent="Inner Rooms/Ryan\'s Bathroom" index="3" unique_id=161580718]
 position = Vector2(-14, -30)
 points = PackedVector2Array(-1, 0, 28, 0)
-open_deg = -90
 
 [node name="Name" parent="Inner Rooms/Ryan\'s Bathroom" index="4" unique_id=573495838]
 offset_top = 10.0
@@ -350,7 +365,7 @@ label_settings = SubResource("LabelSettings_u21dq")
 
 [node name="Ryan\'s Closet" parent="Inner Rooms" unique_id=451812356 instance=ExtResource("2_almj2")]
 position = Vector2(-360, -255)
-snag_outer = Vector2(-415, -225)
+snag_outer = Vector2(-415, -255)
 snag_inner = Vector2(-375, -255)
 room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_ntyl8")])
 
@@ -363,7 +378,51 @@ region_enabled = true
 [node name="Door" parent="Inner Rooms/Ryan\'s Closet" index="3" unique_id=161580718]
 position = Vector2(-33, 16)
 points = PackedVector2Array(0, 0, 0, -29)
-open_deg = -90
+
+[node name="Name" parent="Inner Rooms/Ryan\'s Closet" index="4" unique_id=573495838]
+label_settings = SubResource("LabelSettings_110bd")
+
+[node name="Tyler\'s Bathroom" parent="Inner Rooms" unique_id=449034261 instance=ExtResource("2_almj2")]
+position = Vector2(356, -251)
+snag_outer = Vector2(410, -255)
+snag_inner = Vector2(365, -255)
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_ddk5i")])
+
+[node name="CollisionPolygon2D" parent="Inner Rooms/Tyler\'s Bathroom/Area2D" parent_id_path=PackedInt32Array(449034261, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-30, -51, 29, -51, 29, 46, -30, 46)
+
+[node name="Interior" parent="Inner Rooms/Tyler\'s Bathroom" index="1" unique_id=1925561813]
+position = Vector2(-7, -19.99997)
+texture = ExtResource("8_h4jpc")
+region_enabled = true
+region_rect = Rect2(0, 401.41345, 240.5, 250.58655)
+
+[node name="Door" parent="Inner Rooms/Tyler\'s Bathroom" index="3" unique_id=161580718]
+position = Vector2(32, -16)
+points = PackedVector2Array(0, 1, 0, 27)
+
+[node name="Name" parent="Inner Rooms/Tyler\'s Bathroom" index="4" unique_id=573495838]
+offset_top = 10.0
+offset_bottom = 65.0
+label_settings = SubResource("LabelSettings_h4jpc")
+
+[node name="Tyler\'s Closet" parent="Inner Rooms" unique_id=393425462 instance=ExtResource("2_almj2")]
+position = Vector2(480, -121)
+snag_outer = Vector2(485, -175)
+snag_inner = Vector2(485, -125)
+room_properties = Array[ExtResource("3_a1bn2")]([SubResource("Resource_ql6ke")])
+
+[node name="CollisionPolygon2D" parent="Inner Rooms/Tyler\'s Closet/Area2D" parent_id_path=PackedInt32Array(393425462, 116736697) index="0" unique_id=1850921124]
+polygon = PackedVector2Array(-53, -27, 50, -27, 50, 30, -52, 30)
+
+[node name="Door" parent="Inner Rooms/Tyler\'s Closet" index="3" unique_id=161580718]
+position = Vector2(20, -32)
+points = PackedVector2Array(-1, -1, -28, -1)
+
+[node name="Name" parent="Inner Rooms/Tyler\'s Closet" index="4" unique_id=573495838]
+offset_top = 2.0
+offset_bottom = 57.0
+label_settings = SubResource("LabelSettings_xbspf")
 
 [node name="ApexNodes" type="Node2D" parent="." unique_id=1406373654]
 
@@ -396,3 +455,5 @@ metadata/_custom_type_script = "uid://be5nrt6egsq64"
 [editable path="Rooms/Nathan\'s Suite"]
 [editable path="Inner Rooms/Ryan\'s Bathroom"]
 [editable path="Inner Rooms/Ryan\'s Closet"]
+[editable path="Inner Rooms/Tyler\'s Bathroom"]
+[editable path="Inner Rooms/Tyler\'s Closet"]

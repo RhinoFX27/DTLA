@@ -1,7 +1,3 @@
-res://Map Stuff/Scenes/layout_1.tscn
+res://Map Stuff/Scenes/map_room.tscn
 res://Map Stuff/Resources/testglow.gdshader
-res://Map Stuff/Scripts/map_master.gd
-res://Map Stuff/Resources/prop_inner_room.gd
-res://Map Stuff/Scripts/map_room.gd
-res://Map Stuff/Resources/prop_linked.gd
-res://Map Stuff/Scenes/map_master.tscn
+res://Map Stuff/Scenes/layout_1.tscn
