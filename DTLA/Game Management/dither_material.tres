@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dnytmppwn80gw"]
+
+[ext_resource type="Shader" uid="uid://igja7up0fidr" path="res://Game Management/dither_shader.gdshader" id="1_ckpw1"]
+
+[resource]
+shader = ExtResource("1_ckpw1")
+shader_parameter/edge_spread = 2.5
+shader_parameter/dither_intensity = 0.3150000149625
+shader_parameter/pixel_scale = 2.1070000525825
