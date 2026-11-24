@@ -1,8 +1,10 @@
 extends Node2D
 class_name MapMaster
 
+# Room Types
 enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, INFECTED, EXPLORED}
 
+# Icon Preloads
 const ICONS: Dictionary[RType, Resource] = {
 	RType.COMBAT: preload("res://Map Stuff/Sprites/Icons/combat_icon.svg"),
 	RType.E_COMBAT: preload("res://Map Stuff/Sprites/Icons/elite_icon.svg"),
@@ -12,48 +14,55 @@ const ICONS: Dictionary[RType, Resource] = {
 	RType.EXPLORED: preload("res://Map Stuff/Sprites/Icons/explored_icon.svg"),
 }
 
-# Paths to floor layout scenes {FloorID, Path}
+# Paths to floor layout scenes {ID, Path}
 const LAYOUTS: Dictionary[int, String] = {
 	1 : "res://Map Stuff/Scenes/layout_1.tscn", 
 }
 
+# Paths to floor backgrounds {ID, Path}
 const BACKGROUNDS: Dictionary[int, String] = {
 	1: "res://Map Stuff/Scenes/Backgrounds/map_background_1.tscn"
 }
 
+# Room types that can be chosen for RANDOM Infection
 const INFECTABLE: Array[RType] = [RType.COMBAT, RType.EVENT, RType.E_COMBAT]
 
 @onready var player_star: PlayerStar = $PlayerStar
 @onready var scene_cam: Camera2D = $Camera2D
 @onready var link_confirmation: ConfirmationDialog = $LinkConfirmation
 
-# Weights for how common a RType is chosen, weights adding too 100 are represented as percents
+# Weights for Random room type selection, greater numbers = greater odds
 var layout_weights: Dictionary[RType, int] = {
 	RType.COMBAT : 50,
 	RType.EVENT : 30,
 	RType.E_COMBAT : 20,
 }
 
-# Debug Harness
+# Debug Harness - REPLACE ON MERGE IF NEEDED
 var test_harness : PackedScene = preload("res://test_first_scene.tscn")
 
 var room_bank: Array[Node] = []
+var inner_room_bank: Array[Node] = []
+
 var curr_room: MapRoom
 var curr_layout: Node2D
 var curr_background: Background
 
+# Inner Room Vars
 var main_room: MapRoom
 var in_inner_room: bool = false
 
+# Linked Room Vars
 var pending_room: MapRoom
 var pending_link_rooms: Array[MapRoom] = []
 
+# Misc Helper Vars
 var rng := RandomNumberGenerator.new()
 var camera_pos: Vector2 = Vector2.ZERO
 var camera_zoom: Vector2 = Vector2.ONE
 var control_lock: bool = true
 
-# For Debug purposes, randomly loads a possible layout off opening the scene
+# On Startup, load an inital scene with background
 func _ready() -> void:
 	var init_layout: int = randi_range(1, LAYOUTS.size())
 	var init_bg: int = randi_range(1, BACKGROUNDS.size())
@@ -71,78 +80,44 @@ func _ready() -> void:
 	link_confirmation.canceled.connect(_on_link_canceled)
 	link_confirmation.close_requested.connect(_on_link_canceled)
 
-# Spawns new floor layout from "layout_dict" from FloorID
-func spawnLayout(room_id: int) -> void:
-	var layout_scene: PackedScene = load(LAYOUTS[room_id])
+# ===== Main Functions ===== 
+
+# Spawns new floor layout from "layout_dict" from FloorID and sets up room types
+func spawnLayout(floor_id: int) -> void:
+	var layout_scene: PackedScene = load(LAYOUTS[floor_id])
 	var scene := layout_scene.instantiate()
 	
 	add_child(scene)
 	curr_layout = scene
 	
 	room_bank = scene.get_node("Rooms").get_children()
+	inner_room_bank = scene.get_node("Inner Rooms").get_children()
+	
 	var init_apex: ApexNode = scene.get_node("ApexNodes/Apex1")
 	
 	player_star.global_position = init_apex.global_position
 	player_star.curr_apex = init_apex
-	player_star.apex_bank = scene.get_node("ApexNodes").get_children()
 	player_star.visible = true
 	
 	# Randomly asign room types to existing rooms, scales to added types automatically
-	for child: MapRoom in room_bank:
-		if child.room_type == RType.NONE:
-			child.room_type = get_room()
-			
-		update_room_visuals(child)
-		child.roomClicked.connect(_on_room_clicked)
-		child.type_changed.connect(update_room_visuals)
+	for room: MapRoom in get_all_rooms():
+		room.roomClicked.connect(_on_room_clicked)
+		room.type_changed.connect(update_room_icon)
 		
-		for prop: RoomProperty in child.room_properties:
-			prop.on_prop_applied(child)
+		if room.room_type == RType.NONE:
+			room.room_type = get_room()
+		
+		update_room_icon(room)
 	
-	for child: MapRoom in scene.get_node("Inner Rooms").get_children():
-		if child.room_type == RType.NONE:
-			child.room_type = get_room()
-			
-		update_room_visuals(child)
-		child.roomClicked.connect(_on_room_clicked)
-		child.type_changed.connect(update_room_visuals)
-		
-		for prop: RoomProperty in child.room_properties:
-			prop.on_prop_applied(child)
+	for room: MapRoom in get_all_rooms():
+		for prop: RoomProperty in room.room_properties:
+			prop.on_prop_applied(room)
 		
 	infect_room()
 	control_lock = false
 
-# Updates icon texture for a specified room based on assigned RType
-func update_room_visuals(room: MapRoom) -> void:
-	room.icon_holder.texture = ICONS.get(room.room_type)
-	
-	if room.room_type == RType.EXPLORED:
-		room.fade_lock = true
-	
-	if room.room_type == RType.INFECTED:
-		room.sprout_tentacles()
-		room.fade_lock = true
-	else:
-		room.retract_tentacles()
-	
-# Helper function to assign RTypes
-func get_room() -> RType:
-	var weighted_sum: int = 0
-	
-	for n in layout_weights:
-		weighted_sum += layout_weights[n]
-	
-	var type: int = rng.randi_range(0, weighted_sum - 1)
-	
-	for n in layout_weights:
-		if type < layout_weights[n]:
-			return n
-		type -= layout_weights[n]
-	
-	return RType.NONE
-
-# Reciving Function for layout rooms being clicked; Adjust function as needed (Scene shifts, etc.)
+# Reciving Function for layout rooms being clicked; Checked if room is Linked beofre procceding
+# Calls on_linked_confrimed/cancled if link exists
 func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	if control_lock:
 		return
@@ -155,9 +130,6 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 		pending_room = room
 		pending_link_rooms = linked_rooms
 		
-		for linked_room: MapRoom in pending_link_rooms:
-			linked_room.set_link_highlight(true)
-			
 		var linked_names: PackedStringArray = []
 			
 		for linked_room: MapRoom in pending_link_rooms:
@@ -174,7 +146,9 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 		return
 		
 	await enter_room(room)
-	
+
+# Room Transition Code INTO a room, adjusting map state if room is a nested/inner Room
+# Adjust Transition to Combat/Boss/Event Scenes as Needed
 func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoom = null) -> void:
 	if forced_inner:
 		in_inner_room = true
@@ -220,36 +194,8 @@ func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoo
 	
 	_on_encounter_resolved()
 
-func get_random_config(type: RType) -> CombatDialogueConfig:
-	var config = CombatDialogueConfig.new()
-	
-	match (type):
-		RType.COMBAT:
-			var i = randi_range(1, 2)
-			if i == 1:
-				config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/test6.json"
-				config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/test7.json"
-				config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/test5.json"
-				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/test8.json"
-			else:
-				config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_basic_hurt_variation1.json"
-				config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_basic_defeat_variation1.json"
-				config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
-				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation1.json"
-				config.low_sanity_threshold = 90
-		RType.E_COMBAT:
-			config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_hurt_variation1.json"
-			config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_defeat_variation1.json"
-			config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
-			config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation2.json"
-			config.enemy_first_time_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_intro_variation1.json"
-			config.critical_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_critical_sanity_variation1.json"
-		RType.EVENT:
-			config.instant_event_dialogue = "res://Text Box Stuff/Dialogue Files/test1.json"
-		RType.BOSS:
-			pass
-	return config
-
+# Room Transition Code OUT of a room, Updates the map after the turn and adjusts map state  
+# depending if Inner Rooms exist 
 func _on_encounter_resolved() -> void:
 	scene_cam.position = camera_pos
 	scene_cam.zoom = camera_zoom
@@ -321,6 +267,13 @@ func _on_encounter_resolved() -> void:
 	
 	control_lock = false
 
+# ===== Primary Map Helpers =====
+
+# Called from room type_changed Signal, updates the icon
+func update_room_icon(room: MapRoom) -> void:
+	room.icon_holder.texture = ICONS.get(room.room_type)
+
+# Upon exiting a room, sets to explored, calls any proprties that have effects on pass turn, infects 2 rooms
 func pass_turn() -> void:
 	if curr_room:
 		curr_room.room_type = RType.EXPLORED
@@ -332,6 +285,7 @@ func pass_turn() -> void:
 	infect_room()
 	infect_room()
 
+# Apply the infection property to a random infectable room, will become type INFECTED next turn
 func infect_room() -> void:
 	var candidates: Array[Node] = []
 	for room in room_bank:
@@ -341,6 +295,7 @@ func infect_room() -> void:
 	if not candidates.is_empty():
 		candidates.pick_random().add_property(InfectionProperty.new())
 
+# Changes a specific room to INFECTED, removing any links that exist
 func instant_infect(room: MapRoom) -> void:
 	if room == null:
 		return
@@ -350,6 +305,7 @@ func instant_infect(room: MapRoom) -> void:
 	
 	room.room_type = RType.INFECTED
 
+# Map visual tranision code
 func tween_map(direction: String):
 	var target_pos: Vector2
 	var target_zoom: Vector2
@@ -377,25 +333,29 @@ func tween_map(direction: String):
 	tween.tween_property(scene_cam, "global_position", target_pos, 0.5)
 	tween.tween_property(scene_cam, "zoom", target_zoom, 0.5)
 	tween.tween_property(curr_layout, "modulate:a", target_alpha, 0.5)
+	tween.tween_property(curr_background.bg_elements, "modulate:a", target_alpha, 0.5)
 	
 	return tween.finished
 
+# ===== Link Room helpers =====
+
+# If Room is linked, set proper map state, INFECT partner room and enter room
 func _on_link_confirmed() -> void:
 	if pending_room == null:
 		return
-
+	
 	var selected_room: MapRoom = pending_room
 	var linked_rooms: Array[MapRoom] = pending_link_rooms.duplicate()
-
+	
 	# Save this before infection removes any inner-room properties.
 	var selected_is_inner: bool = curr_room != null \
 		and curr_room.get_property(InnerRoomProperty)
-
+	
 	var selected_main_room: MapRoom = curr_room \
 		if selected_is_inner else null
-
+	
 	clear_link_prompt()
-
+	
 	# Linked rooms are infected immediately.
 	for linked_room: MapRoom in linked_rooms:
 		instant_infect(linked_room)
@@ -406,7 +366,7 @@ func _on_link_confirmed() -> void:
 		selected_main_room
 	)
 
-
+# If Room is linked and confirmation is cnacled, undo control lock and do nothing
 func _on_link_canceled() -> void:
 	if pending_room == null:
 		return
@@ -414,31 +374,44 @@ func _on_link_canceled() -> void:
 	clear_link_prompt()
 	control_lock = false
 
+# Check if room with link Property's partner is pointing to it too
+func has_link_to(room: MapRoom, target_room: MapRoom) -> bool:
+	for property: RoomProperty in room.room_properties:
+		var link_property = property as LinkedProperty
+		
+		if link_property != null and link_property.linked_room == target_room:
+			return true
+		
+	return false
 
+# Remove confrimation box and associated check variables
 func clear_link_prompt() -> void:
-	for linked_room: MapRoom in pending_link_rooms:
-		linked_room.set_link_highlight(false)
-
 	pending_room = null
 	pending_link_rooms.clear()
 
-func get_all_rooms() -> Array[MapRoom]:
-	var all_rooms: Array[MapRoom] = []
+# ===== Misc Helpers =====
 
-	for node in room_bank:
-		var room := node as MapRoom
+# Set random Room Type from layout weights
+func get_room() -> RType:
+	var weighted_sum: int = 0
+	
+	for n in layout_weights:
+		weighted_sum += layout_weights[n]
+	
+	var type: int = rng.randi_range(0, weighted_sum - 1)
+	
+	for n in layout_weights:
+		if type < layout_weights[n]:
+			return n
+		type -= layout_weights[n]
+	
+	return RType.NONE
 
-		if room != null:
-			all_rooms.append(room)
+# Returns an array containing all inner and main rooms
+func get_all_rooms() -> Array[Node]:
+	return room_bank + inner_room_bank
 
-	for node in curr_layout.get_node("Inner Rooms").get_children():
-		var room := node as MapRoom
-
-		if room != null:
-			all_rooms.append(room)
-
-	return all_rooms
-
+# Provide partner rooms the passed room is linked too, removing links if partner is INFECTED
 func get_linked_rooms(room: MapRoom) -> Array[MapRoom]:
 	var linked_rooms: Array[MapRoom] = []
 	
@@ -461,11 +434,33 @@ func get_linked_rooms(room: MapRoom) -> Array[MapRoom]:
 	
 	return linked_rooms
 
-func has_link_to(room: MapRoom, target_room: MapRoom) -> bool:
-	for property: RoomProperty in room.room_properties:
-		var link_property = property as LinkedProperty
-		
-		if link_property != null and link_property.linked_room == target_room:
-			return true
-		
-	return false
+# Random Config Setter for combat dialog on scene change to combat scene
+func get_random_config(type: RType) -> CombatDialogueConfig:
+	var config = CombatDialogueConfig.new()
+	
+	match (type):
+		RType.COMBAT:
+			var i = randi_range(1, 2)
+			if i == 1:
+				config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/test6.json"
+				config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/test7.json"
+				config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/test5.json"
+				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/test8.json"
+			else:
+				config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_basic_hurt_variation1.json"
+				config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_basic_defeat_variation1.json"
+				config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
+				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation1.json"
+				config.low_sanity_threshold = 90
+		RType.E_COMBAT:
+			config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_hurt_variation1.json"
+			config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_defeat_variation1.json"
+			config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
+			config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation2.json"
+			config.enemy_first_time_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_intro_variation1.json"
+			config.critical_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_critical_sanity_variation1.json"
+		RType.EVENT:
+			config.instant_event_dialogue = "res://Text Box Stuff/Dialogue Files/test1.json"
+		RType.BOSS:
+			pass
+	return config

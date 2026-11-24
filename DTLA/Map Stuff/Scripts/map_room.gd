@@ -12,7 +12,10 @@ signal type_changed(room: MapRoom)
 @export var room_type: MapMaster.RType = MapMaster.RType.NONE:
 	set(value):
 		room_type = value
-		type_changed.emit(self)
+		
+		if is_node_ready():
+			update_visuals()
+			type_changed.emit(self)
 
 @export var room_properties: Array[RoomProperty]
 
@@ -24,9 +27,6 @@ signal type_changed(room: MapRoom)
 
 var label_tween: Tween
 var interior_tween: Tween
-
-var link_highlight: bool
-var saved_icon_mod: Color
 
 var tentacles: Array[MapTentacle] = []
 
@@ -42,6 +42,7 @@ func _ready() -> void:
 	area_holder.mouse_exited.connect(_on_mouse_exited)
 	area_holder.input_event.connect(_on_area_input)
 	
+	update_visuals()
 	float_icon()
 
 # Gets called when room Area2D is clicked, emits signal to MapMaster, handles input
@@ -49,12 +50,28 @@ func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> vo
 	if event is InputEventMouseButton:
 		if not (event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
 			return
-		if not (room_type != MapMaster.RType.EXPLORED and room_type != MapMaster.RType.INFECTED):
+		if room_type == MapMaster.RType.EXPLORED or room_type == MapMaster.RType.INFECTED:
 			return
 		if click_lock:
 			return
 		roomClicked.emit(self, room_type)
 		viewport.set_input_as_handled()
+
+# ===== Visual and Signal Connect Functions =====
+
+func update_visuals() -> void:
+	if room_type == MapMaster.RType.EXPLORED:
+		retract_tentacles()
+		fade_lock = true
+		click_lock = true
+	elif room_type == MapMaster.RType.INFECTED:
+		sprout_tentacles()
+		fade_lock = true
+		click_lock = true
+	else:
+		retract_tentacles()
+		click_lock = false
+		fade_lock = false
 
 func open_door() -> void:
 	await door_holder.swing_open()
@@ -79,6 +96,8 @@ func _on_mouse_exited() -> void:
 	
 	for prop in room_properties:
 		prop.on_hover_exit(self)
+
+# ===== Room Property related Helper Functions =====
 
 func add_property(prop: RoomProperty) -> void:
 	var list: Array[RoomProperty] = []
@@ -116,6 +135,8 @@ func get_property(type: Script) -> bool:
 			return true
 	return false
 
+# ===== Tentacle visuals realted functions =====
+
 func sprout_tentacles(spacing: float = 28.0, size: float = 1.0) -> void:
 	if not tentacles.is_empty():
 		grow_tentacles(size)
@@ -148,28 +169,7 @@ func retract_tentacles() -> void:
 		tw.tween_callback(t.queue_free)
 	tentacles.clear()
 
-func set_link_highlight(enabled: bool) -> void:
-	if enabled:
-		if link_highlight:
-			return
-		
-		link_highlight = true
-		saved_icon_mod = icon_holder.modulate
-		
-		var highlight_color: Color = saved_icon_mod
-		highlight_color.r = 1.0
-		highlight_color.g = 0.8
-		highlight_color.b = 0.2
-		highlight_color.a = max(highlight_color.a, 0.8)
-		
-		icon_holder.modulate = highlight_color
-	else:
-		if not link_highlight:
-			return
-		
-		link_highlight = false
-		icon_holder.modulate = saved_icon_mod
-
+# ===== Fade and Float Tween Functions =====
 
 func fade_label(target: float) -> void:
 	if label_tween and label_tween.is_valid():

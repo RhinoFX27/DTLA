@@ -46,41 +46,43 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Eyes" type="Node2D" parent="." unique_id=1913403847]
+[node name="BG Elements" type="Node2D" parent="." unique_id=267670814]
+
+[node name="Eyes" type="Node2D" parent="BG Elements" unique_id=1913403847]
 script = ExtResource("3_nxldn")
 
-[node name="Back" type="Sprite2D" parent="Eyes" unique_id=2104880469]
+[node name="Back" type="Sprite2D" parent="BG Elements/Eyes" unique_id=2104880469]
 position = Vector2(-39, -536)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_b2iw0")
 
-[node name="EyeBack" type="Sprite2D" parent="Eyes" unique_id=1757728178]
+[node name="EyeBack" type="Sprite2D" parent="BG Elements/Eyes" unique_id=1757728178]
 position = Vector2(-8, -412)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_lsa5l")
 
-[node name="Front" type="Sprite2D" parent="Eyes" unique_id=928822926]
+[node name="Front" type="Sprite2D" parent="BG Elements/Eyes" unique_id=928822926]
 position = Vector2(-40, -520)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_sdjff")
 
-[node name="Hands1" type="AnimatedSprite2D" parent="." unique_id=486479609]
+[node name="Hands1" type="AnimatedSprite2D" parent="BG Elements" unique_id=486479609]
 position = Vector2(-776, 384)
 sprite_frames = SubResource("SpriteFrames_sbf4i")
 autoplay = "default"
 frame = 1
 frame_progress = 0.2673776
 
-[node name="Hands2" type="AnimatedSprite2D" parent="." unique_id=85846864]
+[node name="Hands2" type="AnimatedSprite2D" parent="BG Elements" unique_id=85846864]
 position = Vector2(-888, 336)
-rotation = -0.47996554
-scale = Vector2(0.79487157, 0.79487157)
+rotation = -0.47996557
+scale = Vector2(0.7948715, 0.7948715)
 sprite_frames = SubResource("SpriteFrames_sbf4i")
 autoplay = "default"
 frame = 1
 frame_progress = 0.2673776
 
-[node name="Hands3" type="AnimatedSprite2D" parent="." unique_id=892941056]
+[node name="Hands3" type="AnimatedSprite2D" parent="BG Elements" unique_id=892941056]
 position = Vector2(-776, 535.99994)
 rotation = 0.37175512
 scale = Vector2(0.79487157, 0.79487157)
@@ -89,7 +91,7 @@ autoplay = "default"
 frame = 1
 frame_progress = 0.2673776
 
-[node name="Hands4" type="AnimatedSprite2D" parent="." unique_id=137245580]
+[node name="Hands4" type="AnimatedSprite2D" parent="BG Elements" unique_id=137245580]
 position = Vector2(792.00006, -376)
 rotation = -2.099631
 sprite_frames = SubResource("SpriteFrames_sbf4i")
@@ -97,7 +99,7 @@ autoplay = "default"
 frame_progress = 0.96329147
 flip_h = true
 
-[node name="Hands5" type="AnimatedSprite2D" parent="." unique_id=1636284461]
+[node name="Hands5" type="AnimatedSprite2D" parent="BG Elements" unique_id=1636284461]
 position = Vector2(704, -456.00006)
 rotation = -1.4503686
 scale = Vector2(0.64162475, 0.64162475)
@@ -106,10 +108,10 @@ autoplay = "default"
 frame_progress = 0.40882406
 flip_h = true
 
-[node name="Hands6" type="AnimatedSprite2D" parent="." unique_id=1471715155]
+[node name="Hands6" type="AnimatedSprite2D" parent="BG Elements" unique_id=1471715155]
 position = Vector2(888.0001, -479.99997)
 rotation = -2.8291788
-scale = Vector2(0.64162475, 0.64162475)
+scale = Vector2(0.6416247, 0.6416247)
 sprite_frames = SubResource("SpriteFrames_sbf4i")
 autoplay = "default"
 frame_progress = 0.40882406
