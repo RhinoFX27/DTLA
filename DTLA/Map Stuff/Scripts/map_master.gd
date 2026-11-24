@@ -152,7 +152,7 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 	inst.encounter_finished.connect(_on_encounter_resolved)
 	add_child(inst)
 	
-	$Camera2D.position = Vector2(960, 480)
+	$Camera2D.position = Vector2(960, 540)
 
 func get_random_config(type: RType) -> CombatDialogueConfig:
 	var config = CombatDialogueConfig.new()

@@ -1,1 +1,4 @@
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Map Stuff/Scenes/map_master.tscn
+res://Map Stuff/Scripts/map_master.gd
