@@ -24,6 +24,7 @@ var cpu_deck_reference
 var player_hand_size = 5
 var buttons
 var turns_of_invuln = 0
+var player_turn = false
 
 # Various variable asignments.
 func _ready() -> void:
@@ -174,6 +175,7 @@ func update_turn_button():
 
 # Draws cards for the player at the start of their turn.
 func start_turn():
+	player_turn = true
 	if turns_of_invuln > 0:
 		turns_of_invuln -= 1
 	for i in range(player_hand_size):
@@ -311,7 +313,7 @@ func _on_pass_turn_pressed() -> void:
 	for button in buttons:
 		button.disabled = true
 	score_blackjacks()
-	
+	player_turn = false
 	await start_timer(1.0)
 	
 	for i in range($"Player Objects/PlayerHand".player_hand.size()):

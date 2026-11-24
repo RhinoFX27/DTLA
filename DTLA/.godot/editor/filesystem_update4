@@ -1,2 +1,1 @@
-res://Keychains/Scenes/charm_reward_option.tscn
-res://Keychains/Scripts/charm_reward_option.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
