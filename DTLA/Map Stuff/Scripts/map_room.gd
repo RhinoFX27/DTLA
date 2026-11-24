@@ -24,8 +24,11 @@ signal type_changed(room: MapRoom)
 
 var label_tween: Tween
 var interior_tween: Tween
+
 var tentacles: Array[MapTentacle] = []
+
 var fade_lock: bool = false
+var click_lock: bool = false
 
 func _ready() -> void:
 	name_holder.text = get_name()
@@ -45,12 +48,14 @@ func _on_area_input(viewport: Viewport, event: InputEvent, shape_idx: int) -> vo
 			return
 		if not (room_type != MapMaster.RType.EXPLORED and room_type != MapMaster.RType.INFECTED):
 			return
+		if click_lock:
+			return
 		roomClicked.emit(self, room_type)
 		viewport.set_input_as_handled()
 
 func open_door() -> void:
 	await door_holder.swing_open()
-	fade_interior(1.0)
+	fade_interior(0.7)
 	fade_lock = true
 	return
 
@@ -93,19 +98,46 @@ func retract_tentacles() -> void:
 func _on_mouse_entered() -> void:
 	fade_label(1.0)
 	if not fade_lock: fade_interior(0.3)
+	
+	for prop in room_properties:
+		prop.on_hover_enter(self)
 
 func _on_mouse_exited() -> void:
 	fade_label(0.0)
 	if not fade_lock: fade_interior(0.0)
+	
+	for prop in room_properties:
+		prop.on_hover_exit(self)
 
 func add_property(prop: RoomProperty) -> void:
 	var list: Array[RoomProperty] = []
 	list.assign(room_properties)
-	list.append(prop)
+	list.push_front(prop)
 	room_properties = list
 	
-	for item in room_properties:
-		item.on_prop_applied(self)
+	room_properties[0].on_prop_applied(self)
+	
+func remove_property(prop: Script) -> void:
+	var list: Array[RoomProperty] = []
+	list.assign(room_properties)
+	
+	for i in range(list.size() - 1, -1):
+		if is_instance_of(list[i], prop):
+			list.remove_at(i)
+	
+	room_properties = list
+
+func remove_inner_property_for(target_inner_room: MapRoom) -> void:
+	var list: Array[RoomProperty] = []
+	list.assign(room_properties)
+	
+	for i in range(list.size() - 1, -1, -1):
+		var property := list[i] as InnerRoomProperty
+		
+		if property != null and property.inner_room == target_inner_room:
+			list.remove_at(i)
+			room_properties = list
+			return
 
 func get_property(type: Script) -> bool:
 	for prop in room_properties:
@@ -134,7 +166,7 @@ func fade_interior(target: float) -> void:
 	interior_tween.tween_property(interior_holder, "modulate:a", target, 0.3)
 	
 func float_icon() -> void:
-	var base_y: int = icon_holder.position.y
+	var base_y: float = icon_holder.position.y
 	
 	await get_tree().create_timer(randf_range(0.0, 1.5)).timeout
 	

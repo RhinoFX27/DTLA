@@ -41,6 +41,9 @@ var curr_room: MapRoom
 var curr_layout: Node2D
 var curr_background: Background
 
+var main_room: MapRoom
+var in_inner_room: bool = false
+
 var rng := RandomNumberGenerator.new()
 var camera_pos: Vector2 = Vector2.ZERO
 var camera_zoom: Vector2 = Vector2.ONE
@@ -80,13 +83,27 @@ func spawnLayout(room_id: int) -> void:
 	player_star.visible = true
 	
 	# Randomly asign room types to existing rooms, scales to added types automatically
-	for child in room_bank:
+	for child: MapRoom in room_bank:
 		if child.room_type == RType.NONE:
 			child.room_type = get_room()
 			
 		update_room_visuals(child)
 		child.roomClicked.connect(_on_room_clicked)
 		child.type_changed.connect(update_room_visuals)
+		
+		for prop: RoomProperty in child.room_properties:
+			prop.on_prop_applied(child)
+	
+	for child: MapRoom in scene.get_node("Inner Rooms").get_children():
+		if child.room_type == RType.NONE:
+			child.room_type = get_room()
+			
+		update_room_visuals(child)
+		child.roomClicked.connect(_on_room_clicked)
+		child.type_changed.connect(update_room_visuals)
+		
+		for prop: RoomProperty in child.room_properties:
+			prop.on_prop_applied(child)
 		
 	infect_room()
 	control_lock = false
@@ -125,8 +142,20 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	if control_lock:
 		return
 	
-	curr_room = room
 	control_lock = true
+	
+	if curr_room and curr_room.get_property(InnerRoomProperty):
+		in_inner_room = true
+	else:
+		in_inner_room = false
+	
+	if in_inner_room:
+		main_room = curr_room
+	else:
+		main_room = null
+	
+	curr_room = room
+	
 	
 	#var inst = test_harness.instantiate()
 	#inst.dialogue_config = get_random_config(room_type)
@@ -134,7 +163,7 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 	#inst.encounter_finished.connect(_on_encounter_resolved)
 	
 	# Move player outside the room, then inside the room
-	await player_star.move_star(room, "Outer")
+	await player_star.move_star(room, "Outer", in_inner_room)
 	await room.open_door()
 	await player_star.move_star(room, "Inner")
 	
@@ -189,17 +218,71 @@ func _on_encounter_resolved() -> void:
 	scene_cam.position = camera_pos
 	scene_cam.zoom = camera_zoom
 	
+	if in_inner_room:
+		pass_turn()
+		
+		main_room.remove_inner_property_for(curr_room)
+		
+		var inner_rooms_remain: bool
+		
+		if main_room.get_property(InnerRoomProperty):
+			inner_rooms_remain = true
+		else:
+			inner_rooms_remain = false
+		
+		if inner_rooms_remain:
+			await tween_map("Snatch")
+		else:
+			await tween_map("Out")
+		
+		player_star.visible = true
+		
+		await player_star.move_star(curr_room, "Outer", true)
+		await curr_room.close_door()
+
+		if inner_rooms_remain:
+			# Keep the main room active for the remaining inner rooms.
+			curr_room = main_room
+			in_inner_room = false
+
+			for room in room_bank:
+				room.click_lock = true
+
+		else:
+			# All inner rooms are complete.
+			await player_star.move(main_room.snag_outer)
+			player_star.curr_apex = main_room.room_apex
+			await main_room.close_door()
+
+			curr_room = null
+			main_room = null
+			in_inner_room = false
+
+			for room in room_bank:
+				room.click_lock = false
 	
+	elif curr_room.get_property(InnerRoomProperty):
+		await tween_map("Snatch")
+		pass_turn()
+		
+		player_star.visible = true
+		
+		for room in room_bank:
+			room.click_lock = true
+	else:
+		await tween_map("Out")
+		pass_turn()
+		
+		player_star.visible = true
+		
+		await player_star.move_star(curr_room, "Outer")
+		await curr_room.close_door()
+		curr_room = null
+		
+		for room in room_bank:
+			room.click_lock = false
+		
 	
-	await tween_map("Out")
-	pass_turn()
-	# Move player star back out of the current room
-	player_star.visible = true
-	
-	await player_star.move_star(curr_room, "Outer")
-	await curr_room.close_door()
-	
-	curr_room = null
 	control_lock = false
 
 func pass_turn() -> void:
@@ -235,6 +318,10 @@ func tween_map(direction: String):
 		"Out":
 			target_pos = Vector2.ZERO
 			target_zoom = Vector2.ONE
+			target_alpha = 1.0
+		"Snatch":
+			target_pos = player_star.global_position
+			target_zoom = Vector2(1.5, 1.5)
 			target_alpha = 1.0
 	
 	var tween: Tween = create_tween()
