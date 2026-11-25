@@ -1,14 +1,4 @@
-res://Keychains/Scenes/charm_reward_option.tscn
-res://Keychains/Scripts/charm_reward_option.gd
-res://Game Management/dither_shader.gdshader
-res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn
-res://Game Management/dither_material.tres
-res://Main Menu/Main_Menu.tscn
-res://UI/Scenes/sanity_bar.tscn
-res://Game Management/dither_material_light.tres
-res://Game Management/dither_wavy_shader.gdshader
-res://Game Management/dither_wavy_material.tres
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
-res://Game Management/dither_wavy_material_light.tres
-res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn
-res://Text Box Stuff/Scenes/dialogue_player.tscn
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Map Stuff/Scenes/map_master.tscn
+res://Map Stuff/Scripts/map_master.gd

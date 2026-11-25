@@ -39,7 +39,7 @@ texture = ExtResource("2_yi2r8")
 script = ExtResource("3_osid0")
 
 [node name="anchor" type="Node2D" parent="." unique_id=2111979607]
-position = Vector2(960, 480)
+position = Vector2(960, 540)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=176464125]
 
