@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://ddddsmw23ds6" path="res://Card Stuff/Sprites/Button Sprites/column_button_texture_hover.png" id="6_hbutd"]
 [ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/player_hand.gd" id="6_twmhn"]
 [ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/card_manager.gd" id="7_jro45"]
-[ext_resource type="Material" uid="uid://btkfelxgc0aoc" path="res://Game Management/dither_wavy_material_light.tres" id="7_mivt4"]
 [ext_resource type="Material" uid="uid://brlk72ut4ywfp" path="res://Game Management/dither_wavy_material.tres" id="7_ojar3"]
 [ext_resource type="Texture2D" uid="uid://dcbb32auujmh2" path="res://Card Stuff/Sprites/Button Sprites/row_button_texture_hover.png" id="8_v2wis"]
 [ext_resource type="Script" uid="uid://c6tni7p5admav" path="res://Keychains/Scripts/charm_holder.gd" id="8_xacpi"]
@@ -60,7 +59,6 @@ script = ExtResource("7_jro45")
 [node name="Buttons" type="Node" parent="." unique_id=741452904]
 
 [node name="Column1" type="TextureButton" parent="Buttons" unique_id=1644008093]
-material = ExtResource("7_mivt4")
 offset_left = 304.0
 offset_top = 128.0
 offset_right = 432.0
@@ -71,7 +69,6 @@ texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Column2" type="TextureButton" parent="Buttons" unique_id=2103571632]
-material = ExtResource("7_mivt4")
 offset_left = 464.0
 offset_top = 128.0
 offset_right = 592.0
@@ -82,7 +79,6 @@ texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Column3" type="TextureButton" parent="Buttons" unique_id=215543440]
-material = ExtResource("7_mivt4")
 offset_left = 624.0
 offset_top = 128.0
 offset_right = 752.0
@@ -93,7 +89,6 @@ texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Row1" type="TextureButton" parent="Buttons" unique_id=1585840164]
-material = ExtResource("7_mivt4")
 offset_left = 256.0
 offset_top = 176.0
 offset_right = 296.0
@@ -104,7 +99,6 @@ texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="Row2" type="TextureButton" parent="Buttons" unique_id=364800764]
-material = ExtResource("7_mivt4")
 offset_left = 256.0
 offset_top = 384.0
 offset_right = 288.0
@@ -115,7 +109,6 @@ texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="Row3" type="TextureButton" parent="Buttons" unique_id=1074132403]
-material = ExtResource("7_mivt4")
 offset_left = 256.0
 offset_top = 592.0
 offset_right = 288.0
@@ -556,6 +549,7 @@ position = Vector2(248, 680)
 
 [node name="SanityBar" parent="UI_Bars" unique_id=489346415 instance=ExtResource("22_gocr6")]
 
+[connection signal="LINE_CARD_DRAGGED" from="CardManager" to="." method="_on_card_manager_line_card_dragged"]
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]
 [connection signal="pressed" from="Buttons/Column2" to="." method="_on_column_2_pressed"]
 [connection signal="pressed" from="Buttons/Column3" to="." method="_on_column_3_pressed"]

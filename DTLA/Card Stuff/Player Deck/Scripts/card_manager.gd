@@ -5,6 +5,7 @@ const COLLISION_MASK_CARD_SLOT = 2
 const COLLISION_MASK_PLAY_AREA = 16
 const COLLISION_MASK_LINE_INDICATOR = 32
 const DEFAULT_CARD_MOVE_SPEED = 0.1
+signal LINE_CARD_DRAGGED
 
 var card_being_dragged
 var screen_size
@@ -29,6 +30,8 @@ func _process(delta: float) -> void:
 func start_drag(card):
 	card.scale = Vector2(0.5, 0.5)
 	card_being_dragged = card
+	if card_being_dragged.targets == 2:
+		emit_signal('LINE_CARD_DRAGGED')
 
 # Finish dragging the card.
 func finish_drag():
@@ -57,6 +60,7 @@ func finish_drag():
 		else:
 			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
+		
 	
 	# Ability activation for line targeting cards.
 	elif card_being_dragged.targets == 2:
@@ -71,6 +75,8 @@ func finish_drag():
 		else:
 			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
+		for indicator in $"..".indicators:
+			indicator.get_node("HighlightIndicator").visible = false
 	
 	card_being_dragged = null
 

@@ -23,6 +23,7 @@ var is_targeting = false
 var cpu_deck_reference
 var player_hand_size = 5
 var buttons
+var indicators
 var turns_of_invuln = 0
 var player_turn = false
 
@@ -60,9 +61,10 @@ func _ready() -> void:
 	# UI Visual connections
 	GlobalRunManager.sanity_changed.connect(update_sanity)
 	#GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
-
+	
 	buttons = [$Buttons/Column1, $Buttons/Column2, $Buttons/Column3, $Buttons/Row1, $Buttons/Row2, $Buttons/Row3, $Buttons/PassTurn]
 	
+	indicators = [$"Column Identifiers/Column 1 Indicator", $"Column Identifiers/Column 2 Indicator", $"Column Identifiers/Column 3 Indicator", $"Row Identifiers/Row 1 Indicator", $"Row Identifiers/Row 2 Indicator", $"Row Identifiers/Row 3 Indicator"]
 	await start_timer(1.0)
 	_room_entered_charm_check()
 	start_turn()
@@ -247,7 +249,7 @@ func score_blackjacks():
 
 # Deals damage to the player.
 func deal_damage_to_player(damage):
-	if turns_of_invuln > 0:
+	if turns_of_invuln > 0 and !player_turn:
 		return
 	sanity -= damage
 
@@ -375,3 +377,8 @@ func _room_entered_charm_check():
 			if charm.ability_script and charm.ability_script.has_method("activate_on_enter_room"):
 				if charm.ability_script.activate_on_enter_room(self):
 					charm.flash_activation()
+
+
+func _on_card_manager_line_card_dragged() -> void:
+	for indicator in indicators:
+		indicator.get_node("HighlightIndicator").visible = true
