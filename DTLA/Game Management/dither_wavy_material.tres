@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://brlk72ut4ywfp"]
+
+[ext_resource type="Shader" uid="uid://d12fmwmjwde0d" path="res://Game Management/dither_wavy_shader.gdshader" id="1_l87xp"]
+
+[resource]
+shader = ExtResource("1_l87xp")
+shader_parameter/edge_spread = 6.0
+shader_parameter/dither_intensity = 1.0
+shader_parameter/dither_opacity = 0.30000001425
+shader_parameter/min_pixel_scale = 1.0
+shader_parameter/max_pixel_scale = 3.0000000475
+shader_parameter/wave_speed = 0.50000002375
+shader_parameter/wave_frequency = 5.00000019
+shader_parameter/wave_direction = Vector2(1, 0.6)

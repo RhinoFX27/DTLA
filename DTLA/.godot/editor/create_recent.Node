@@ -1,8 +1,8 @@
+
 Camera2D
 CanvasLayer
 TextureRect
 Label
-Sprite2D
 Node2D
 TextureProgressBar
 Node
