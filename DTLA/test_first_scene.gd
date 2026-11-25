@@ -26,17 +26,12 @@ func _ready():
 		encounter_behavior.dialogue_player = dialogue_player
 		encounter_behavior.config = dialogue_config
 		
-		if controller_script.get_path().get_file() == "EventController.gd":
+		if controller_script.get_path().get_file() == "event_controller.gd":
 			fight_scene.visible = false
 		
 		add_child(encounter_behavior)
 	else:
 		push_warning("Test Harness spawned without a controller script!")
-
-func _process(delta):
-	if Input.is_physical_key_pressed(KEY_SPACE):
-		# Note: This triggers every frame the key is held down
-		pass
 
 func handle_after_dialogue_actions() -> void:
 	playing_dialogue = false

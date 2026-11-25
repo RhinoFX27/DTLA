@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dgt738r2xvt1w"]
 
 [ext_resource type="Script" uid="uid://hurn3pcg36u7" path="res://Text Box Stuff/Scripts/dialogue_player.gd" id="1_n2ke2"]
+[ext_resource type="Material" uid="uid://brlk72ut4ywfp" path="res://Game Management/dither_wavy_material.tres" id="2_e1b2p"]
 [ext_resource type="PackedScene" uid="uid://b1w0jojk10yqm" path="res://Text Box Stuff/Scenes/the_text.tscn" id="2_pc0gf"]
-
 
 [node name="DialoguePlayer" type="CanvasLayer" unique_id=430048304]
 process_mode = 3
@@ -18,6 +18,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="LeftPortrait" type="TextureRect" parent="Portraits" unique_id=1105727550]
+material = ExtResource("2_e1b2p")
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -29,6 +30,7 @@ expand_mode = 1
 stretch_mode = 3
 
 [node name="RightPortrait" type="TextureRect" parent="Portraits" unique_id=769184626]
+material = ExtResource("2_e1b2p")
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

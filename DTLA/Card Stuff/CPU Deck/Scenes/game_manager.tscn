@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://ddddsmw23ds6" path="res://Card Stuff/Sprites/Button Sprites/column_button_texture_hover.png" id="6_hbutd"]
 [ext_resource type="Script" uid="uid://bxa5q0dckpr4e" path="res://Card Stuff/Player Deck/Scripts/player_hand.gd" id="6_twmhn"]
 [ext_resource type="Script" uid="uid://opeho03bp384" path="res://Card Stuff/Player Deck/Scripts/card_manager.gd" id="7_jro45"]
+[ext_resource type="Material" uid="uid://btkfelxgc0aoc" path="res://Game Management/dither_wavy_material_light.tres" id="7_mivt4"]
+[ext_resource type="Material" uid="uid://brlk72ut4ywfp" path="res://Game Management/dither_wavy_material.tres" id="7_ojar3"]
 [ext_resource type="Texture2D" uid="uid://dcbb32auujmh2" path="res://Card Stuff/Sprites/Button Sprites/row_button_texture_hover.png" id="8_v2wis"]
 [ext_resource type="Script" uid="uid://c6tni7p5admav" path="res://Keychains/Scripts/charm_holder.gd" id="8_xacpi"]
 [ext_resource type="Texture2D" uid="uid://1jme0h40wt4l" path="res://Card Stuff/Sprites/Button Sprites/row_button_texture_press.png" id="9_7dj8v"]
@@ -21,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://tm8yq0vpov65" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png" id="15_w1li6"]
 [ext_resource type="PackedScene" uid="uid://cgw27854dccfk" path="res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn" id="20_crpsq"]
 [ext_resource type="PackedScene" uid="uid://d023dleygkji5" path="res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn" id="21_w1li6"]
+[ext_resource type="PackedScene" uid="uid://18cqmlhqyttt" path="res://UI/Scenes/sanity_bar.tscn" id="22_gocr6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
 animations = [{
@@ -45,7 +48,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(1920, 792)
 
-[node name="Main_v2" type="Node2D" unique_id=1840444863]
+[node name="Main_v2" type="Node2D" unique_id=1840444863 groups=["GameManager"]]
 script = ExtResource("1_ppfgk")
 
 [node name="InputManager" type="Node2D" parent="." unique_id=57072873]
@@ -57,55 +60,67 @@ script = ExtResource("7_jro45")
 [node name="Buttons" type="Node" parent="." unique_id=741452904]
 
 [node name="Column1" type="TextureButton" parent="Buttons" unique_id=1644008093]
+material = ExtResource("7_mivt4")
 offset_left = 304.0
 offset_top = 128.0
 offset_right = 432.0
 offset_bottom = 160.0
+disabled = true
 texture_normal = ExtResource("4_deotg")
 texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Column2" type="TextureButton" parent="Buttons" unique_id=2103571632]
+material = ExtResource("7_mivt4")
 offset_left = 464.0
 offset_top = 128.0
 offset_right = 592.0
 offset_bottom = 160.0
+disabled = true
 texture_normal = ExtResource("4_deotg")
 texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Column3" type="TextureButton" parent="Buttons" unique_id=215543440]
+material = ExtResource("7_mivt4")
 offset_left = 624.0
 offset_top = 128.0
 offset_right = 752.0
 offset_bottom = 160.0
+disabled = true
 texture_normal = ExtResource("4_deotg")
 texture_pressed = ExtResource("5_r13ic")
 texture_hover = ExtResource("6_hbutd")
 
 [node name="Row1" type="TextureButton" parent="Buttons" unique_id=1585840164]
+material = ExtResource("7_mivt4")
 offset_left = 256.0
 offset_top = 176.0
 offset_right = 296.0
 offset_bottom = 360.0
+disabled = true
 texture_normal = ExtResource("5_j22gv")
 texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="Row2" type="TextureButton" parent="Buttons" unique_id=364800764]
+material = ExtResource("7_mivt4")
 offset_left = 256.0
 offset_top = 384.0
 offset_right = 288.0
 offset_bottom = 560.0
+disabled = true
 texture_normal = ExtResource("5_j22gv")
 texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
 
 [node name="Row3" type="TextureButton" parent="Buttons" unique_id=1074132403]
+material = ExtResource("7_mivt4")
 offset_left = 256.0
 offset_top = 592.0
 offset_right = 288.0
 offset_bottom = 768.0
+disabled = true
 texture_normal = ExtResource("5_j22gv")
 texture_pressed = ExtResource("9_7dj8v")
 texture_hover = ExtResource("8_v2wis")
@@ -115,9 +130,11 @@ offset_left = 16.0
 offset_top = 680.0
 offset_right = 192.0
 offset_bottom = 767.0
+disabled = true
 text = "No Moves On Board"
 
 [node name="MoveRow1Over" type="Button" parent="Buttons" unique_id=248087822]
+visible = false
 offset_left = 1344.0
 offset_top = 64.0
 offset_right = 1600.0
@@ -125,6 +142,7 @@ offset_bottom = 95.0
 text = "Move Row One Over"
 
 [node name="MoveRow2Over" type="Button" parent="Buttons" unique_id=467691535]
+visible = false
 offset_left = 1344.0
 offset_top = 112.0
 offset_right = 1600.0
@@ -132,6 +150,7 @@ offset_bottom = 143.0
 text = "Move Row Two Over"
 
 [node name="MoveRow3Over" type="Button" parent="Buttons" unique_id=349514880]
+visible = false
 offset_left = 1344.0
 offset_top = 160.0
 offset_right = 1600.0
@@ -139,6 +158,7 @@ offset_bottom = 191.0
 text = "Move Row Three Over"
 
 [node name="MoveColumn1Over" type="Button" parent="Buttons" unique_id=113400912]
+visible = false
 offset_left = 1344.0
 offset_top = 208.0
 offset_right = 1600.0
@@ -146,6 +166,7 @@ offset_bottom = 239.0
 text = "Move Column One Down"
 
 [node name="MoveColumn2Over" type="Button" parent="Buttons" unique_id=507261962]
+visible = false
 offset_left = 1344.0
 offset_top = 256.0
 offset_right = 1600.0
@@ -153,6 +174,7 @@ offset_bottom = 287.0
 text = "Move Column Two Down"
 
 [node name="MoveColumn3Over" type="Button" parent="Buttons" unique_id=4582344]
+visible = false
 offset_left = 1344.0
 offset_top = 304.0
 offset_right = 1600.0
@@ -160,6 +182,7 @@ offset_bottom = 335.0
 text = "Move Column Three Down"
 
 [node name="HeartsToDiamonds" type="Button" parent="Buttons" unique_id=1754043878]
+visible = false
 offset_left = 1344.0
 offset_top = 352.0
 offset_right = 1600.0
@@ -167,6 +190,7 @@ offset_bottom = 383.0
 text = "Change Hearts to Diamonds"
 
 [node name="DiamondsToClubs" type="Button" parent="Buttons" unique_id=1905815826]
+visible = false
 offset_left = 1344.0
 offset_top = 400.0
 offset_right = 1600.0
@@ -174,6 +198,7 @@ offset_bottom = 431.0
 text = "Change Diamonds to Clubs"
 
 [node name="ClubsToSpades" type="Button" parent="Buttons" unique_id=581158262]
+visible = false
 offset_left = 1344.0
 offset_top = 448.0
 offset_right = 1600.0
@@ -181,6 +206,7 @@ offset_bottom = 479.0
 text = "Change Clubs to Spades"
 
 [node name="SpadesToHearts" type="Button" parent="Buttons" unique_id=506589]
+visible = false
 offset_left = 1344.0
 offset_top = 496.0
 offset_right = 1600.0
@@ -268,6 +294,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SanityCount" type="RichTextLabel" parent="Text Boxes" unique_id=1522215761]
+visible = false
 offset_left = 16.0
 offset_top = 592.0
 offset_right = 192.0
@@ -280,6 +307,7 @@ theme_override_font_sizes/mono_font_size = 24
 horizontal_alignment = 1
 
 [node name="SanityLossIndicator" type="RichTextLabel" parent="Text Boxes" unique_id=616511496]
+visible = false
 offset_left = 16.0
 offset_top = 576.0
 offset_right = 192.0
@@ -291,7 +319,6 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 horizontal_alignment = 1
-script = ExtResource("4_xacpi")
 
 [node name="EnemyHealth" type="RichTextLabel" parent="Text Boxes" unique_id=352820050]
 offset_left = 944.0
@@ -371,6 +398,7 @@ or columns to push the next
 card  onto that line."
 
 [node name="FalloffIndicator1" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1338666512]
+material = ExtResource("7_ojar3")
 position = Vector2(368, 776)
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
@@ -387,6 +415,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator2" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1448762199]
+material = ExtResource("7_ojar3")
 position = Vector2(528, 776)
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
@@ -403,6 +432,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator3" type="AnimatedSprite2D" parent="CPU Objects" unique_id=600240260]
+material = ExtResource("7_ojar3")
 position = Vector2(688, 776)
 sprite_frames = SubResource("SpriteFrames_rtt68")
 autoplay = "default"
@@ -419,6 +449,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator4" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1078851293]
+material = ExtResource("7_ojar3")
 position = Vector2(760, 688)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rtt68")
@@ -436,6 +467,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator5" type="AnimatedSprite2D" parent="CPU Objects" unique_id=1774106966]
+material = ExtResource("7_ojar3")
 position = Vector2(760, 472)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rtt68")
@@ -453,6 +485,7 @@ tooltip_text = "Push cards in to get rid of them.
 Will drain a small amount of sanity."
 
 [node name="FalloffIndicator6" type="AnimatedSprite2D" parent="CPU Objects" unique_id=709264953]
+material = ExtResource("7_ojar3")
 position = Vector2(760, 264)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rtt68")
@@ -477,7 +510,7 @@ position = Vector2(96, 960)
 [node name="PlayerHand" type="Node2D" parent="Player Objects" unique_id=597607399]
 script = ExtResource("6_twmhn")
 
-[node name="CharmHolder" type="Node2D" parent="Player Objects" unique_id=1633368897]
+[node name="CharmHolder" type="Node2D" parent="Player Objects" unique_id=1633368897 groups=["CharmHolder"]]
 position = Vector2(480, 56)
 script = ExtResource("8_xacpi")
 
@@ -518,6 +551,10 @@ position = Vector2(248, 472)
 
 [node name="Row 3 Indicator" parent="Row Identifiers" unique_id=1561672356 instance=ExtResource("21_w1li6")]
 position = Vector2(248, 680)
+
+[node name="UI_Bars" type="Node" parent="." unique_id=996993043]
+
+[node name="SanityBar" parent="UI_Bars" unique_id=489346415 instance=ExtResource("22_gocr6")]
 
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]
 [connection signal="pressed" from="Buttons/Column2" to="." method="_on_column_2_pressed"]

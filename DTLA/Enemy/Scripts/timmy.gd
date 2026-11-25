@@ -1,8 +1,8 @@
 extends Node
 var hp = 500
-const hight_even = ["8","10"]
-const low_even =["2","4"]
-
+const weak = ["8","10"]
+const rest =["2","4"]
+var sandamg = 5
 func damge(line_scored):
 	var avgdp =10
 	var damge
@@ -15,9 +15,9 @@ func damge(line_scored):
 		var card_in_slot=point.card_in_slot_info
 		if !point.card_in_slot:
 			continue
-		if(hight_even.has(card_in_slot.get_node("Rank").text)):
+		if(weak.has(card_in_slot.get_node("Rank").text)):
 			damge += avgdp +1
-		elif (low_even.has(card_in_slot.get_node("Rank").text)):
+		elif (rest.has(card_in_slot.get_node("Rank").text)):
 			damge += avgdp -1
 		else :
 			damge += avgdp
@@ -37,3 +37,15 @@ func damge(line_scored):
 	if(same_suit):
 		damge=damge*2
 	hp -= damge
+	
+
+func check_misjack(Line_score):
+	var num
+	for point in Line_score:
+		if !point.card_in_slot:
+			continue 
+		num += point.get.node("Rank")
+	if(num>21):
+		GlobalRunManager.player_current_sanity-=sandamg
+	else:
+		damge(Line_score)

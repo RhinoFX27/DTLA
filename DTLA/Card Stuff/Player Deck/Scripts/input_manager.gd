@@ -4,24 +4,26 @@ signal left_mouse_button_click
 signal left_mouse_button_released
 
 const COLLISION_MASK_CARD = 1
-const COLLISION_MASK_DECK = 4
 
 var card_manager_reference
 var deck_reference
 
+# Gets references.
 func _ready() -> void:
 	card_manager_reference = $"../CardManager"
 	deck_reference = $"../Player Objects/PlayerDeck"
 
+# Detects mouse clicks.
 func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			emit_signal("left_mouse_button_click")
-			raycast_at_coursor()
+			raycast_at_cursor()
 		else:
 			emit_signal("left_mouse_button_released")
 
-func raycast_at_coursor():
+# Checks to see if a card is under cursor.
+func raycast_at_cursor():
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()
 	parameters.position = get_global_mouse_position()

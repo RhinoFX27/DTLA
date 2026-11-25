@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b1ndccmjl5db7"]
+
+[ext_resource type="Theme" uid="uid://2j24882c1dgj" path="res://Game Management/default_theme.theme" id="1_myfbb"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_wr1ve"]
+
+[node name="CustomTooltip" type="RichTextLabel" unique_id=663462956]
+top_level = true
+z_index = 1
+custom_minimum_size = Vector2(256, 96)
+offset_right = 256.0
+offset_bottom = 96.0
+theme = ExtResource("1_myfbb")
+text = "dsadas"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2091660646]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_wr1ve")

@@ -15,9 +15,3 @@ func _ready() -> void:
 	tween.tween_property($".", "scale", Vector2(initial_x_scale, initial_y_scale * scale_y_amount), scaling_time);
 	tween.tween_property($".", "scale", Vector2(initial_x_scale, initial_y_scale), scaling_time);
 	tween.set_loops()
-	
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

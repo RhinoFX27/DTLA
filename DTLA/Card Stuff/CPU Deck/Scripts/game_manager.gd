@@ -2,11 +2,15 @@ extends Node
 
 const DEFAULT_CARD_MOVE_SPEED = 0.1
 const BUST_DAMAGE = 10
-const DAMAGE_FOR_BLACKJACK = 50
+const DAMAGE_FOR_BLACKJACK = 10
 
 var deck_database_reference = "res://Card Stuff/Player Deck/Scripts/CardDatabase.gd"
 var grid_array = []
-var sanity = 100
+var sanity: int:
+	get:
+		return GlobalRunManager.player_current_sanity
+	set(value):
+		GlobalRunManager.player_current_sanity = value
 var enemy_health = 50
 var column_one
 var column_two
@@ -18,7 +22,11 @@ var line_array
 var is_targeting = false
 var cpu_deck_reference
 var player_hand_size = 5
+var buttons
+var turns_of_invuln = 0
+var player_turn = false
 
+# Various variable asignments.
 func _ready() -> void:
 	deck_database_reference = preload("res://Card Stuff/card_database.gd")
 	
@@ -49,13 +57,23 @@ func _ready() -> void:
 	
 	cpu_deck_reference = $"CPU Objects/CPUDeck"
 	
+	# UI Visual connections
+	GlobalRunManager.sanity_changed.connect(update_sanity)
+	#GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
+
+	buttons = [$Buttons/Column1, $Buttons/Column2, $Buttons/Column3, $Buttons/Row1, $Buttons/Row2, $Buttons/Row3, $Buttons/PassTurn]
+	
 	await start_timer(1.0)
+	_room_entered_charm_check()
 	start_turn()
 
+# A timer function (Mainly to not have to type out as much).
+# Must use await before timer for it to work.
 func start_timer(time):
 	print("Timer started for: " + str(time))
 	await get_tree().create_timer(time).timeout
 
+# Adds card to a slot in the grid.
 func add_card_to_slot(card, position, new_card):
 	#cpu_deck_reference.cards_in_grid.append(card)
 	#cpu_deck_reference.cpu_deck[0].erase(card)
@@ -66,18 +84,21 @@ func add_card_to_slot(card, position, new_card):
 		card.get_node("AnimationPlayer").play("card_flip")
 	update_score()
 
+# Add card to a column.
 func add_card_to_column(card, column):
 	if column[0].card_in_slot == true:
 		move_line_over(column, true)
 	column[0].slot_value = card.card_value
 	add_card_to_slot(card, column[0], true)
 
+# Add card to a row.
 func add_card_to_row(card, row):
 	if row[0].card_in_slot == true:
 		move_line_over(row, true)
 	row[0].slot_value = card.card_value
 	add_card_to_slot(card, row[0], true)
 
+# Increment a line.
 func move_line_over(line, card_played):
 	if line[2].card_in_slot and (line[1].card_in_slot or not card_played):
 		cpu_deck_reference.cpu_discard.append(line[2].card_in_slot_info.raw_card_data)
@@ -99,10 +120,12 @@ func move_line_over(line, card_played):
 		line[0].card_in_slot = false
 	update_score()
 
+# Animation handler for cpu cards.
 func animate_card_to_position(card, new_position, speed):
 	var tween = get_tree().create_tween()
 	tween.tween_property(card, "position", new_position, speed)
 
+# Updates the score for lines.
 func update_score():
 	$"Text Boxes/Column1Score".text = str(calculate_line_score(line_array[0]))
 	$"Text Boxes/Column2Score".text = str(calculate_line_score(line_array[1]))
@@ -120,6 +143,7 @@ func update_score():
 	
 	update_turn_button()
 
+# Updates the text and color on the pass turn button.
 func update_turn_button():
 	var possible_blackjacks = 0
 	var possible_busts = 0
@@ -149,11 +173,20 @@ func update_turn_button():
 		var ratio_busts : float = possible_busts / denom
 		$Buttons/PassTurn.add_theme_color_override("font_color", Color(255 * ratio_busts, 255 * ratio_blackjack, 0))
 
+# Draws cards for the player at the start of their turn.
 func start_turn():
+	player_turn = true
+	if turns_of_invuln > 0:
+		turns_of_invuln -= 1
 	for i in range(player_hand_size):
 		await start_timer(0.3)
 		draw_card()
+	await start_timer(1)
+	for button in buttons:
+		button.disabled = false
 
+# Draws a card for the player.
+# This is a pass through for certain functions.
 func draw_card():
 	$"Player Objects/PlayerDeck".draw_card()
 
@@ -165,6 +198,7 @@ func _line_array_to_color_helper(index: int) -> Color:
 		return Color.RED
 	return Color.GREEN
 
+# Calculates the line score.
 func calculate_line_score(line):
 	var ace_count = 0
 	var score = 0
@@ -181,6 +215,7 @@ func calculate_line_score(line):
 		score -= 10
 	return score
 
+# Scores the blackjacks and clears scored lines.
 func score_blackjacks():
 	var lines_to_clear = []
 	var damage_delt = 0
@@ -210,33 +245,48 @@ func score_blackjacks():
 			point.slot_value = 0
 	update_score()
 
+# Deals damage to the player.
 func deal_damage_to_player(damage):
+	if turns_of_invuln > 0:
+		return
 	sanity -= damage
-	$"Text Boxes/SanityLossIndicator".show_damage_popup(damage)
-	update_sanity()
 
+# Heals the player.
 func heal_player(health_gained):
 	sanity += health_gained
-	update_sanity()
 
+# Updates the player health text box.
 func update_sanity():
 	$"Text Boxes/SanityCount".text = "Sanity: " + str(sanity)
 
+# Deals damage to enemy.
+# Takes a line scored for charm reasons.
 func deal_damage_to_enemy(damage, line_scored):
 	for charm in $"Player Objects/CharmHolder".charms_instantiated:
 		if charm.modifies_damage:
-			damage += charm.ability_script.trigger_ability(line_scored)
+			var modifier_damage = charm.ability_script.trigger_ability(line_scored)
+			if modifier_damage != 0:
+				charm.flash_activation()
+			damage += modifier_damage
 	enemy_health -= damage
 	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
 	update_enemy_health()
 
+# Updates the enemy health text box.
 func update_enemy_health():
 	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
 
+func deal_damage_to_enemy_direct(damage):
+	enemy_health -= damage
+	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
+	update_enemy_health()
+
+# Changes the suit of a card to a new suit.
 func change_card_suit(card, new_suit):
 	card.get_node("CardImage").texture = load(deck_database_reference.CPUCARDS["Sprites"][deck_database_reference.CPUCARDS["Suits"].find(new_suit)])
 	card.card_suit = new_suit
 
+# Adds cards to the columns {
 func _on_column_1_pressed() -> void:
 	add_card_to_column(cpu_deck_reference.draw_card(), [grid_array[0], grid_array[3], grid_array[6]])
 
@@ -245,7 +295,9 @@ func _on_column_2_pressed() -> void:
 
 func _on_column_3_pressed() -> void:
 	add_card_to_column(cpu_deck_reference.draw_card(), [grid_array[2], grid_array[5], grid_array[8]])
+# }
 
+# Adds cards to the rows {
 func _on_row_1_pressed() -> void:
 	add_card_to_row(cpu_deck_reference.draw_card(), [grid_array[0], grid_array[1], grid_array[2]])
 
@@ -254,10 +306,14 @@ func _on_row_2_pressed() -> void:
 
 func _on_row_3_pressed() -> void:
 	add_card_to_row(cpu_deck_reference.draw_card(), [grid_array[6], grid_array[7], grid_array[8]])
+# }
 
+# Passes the turn for the player.
 func _on_pass_turn_pressed() -> void:
+	for button in buttons:
+		button.disabled = true
 	score_blackjacks()
-	
+	player_turn = false
 	await start_timer(1.0)
 	
 	for i in range($"Player Objects/PlayerHand".player_hand.size()):
@@ -267,6 +323,7 @@ func _on_pass_turn_pressed() -> void:
 	await start_timer(1.0)
 	start_turn()
 
+# All the button functions for the playtest buttons.
 func _on_move_row_1_over_pressed() -> void:
 	move_line_over(row_one, false)
 
@@ -308,3 +365,13 @@ func _on_spades_to_hearts_pressed() -> void:
 		if point.card_in_slot:
 			if point.card_in_slot_info.card_suit == "Spade":
 				change_card_suit(point.card_in_slot_info, "Heart")
+
+
+func _room_entered_charm_check():
+	var charm_holder = $"Player Objects/CharmHolder"
+
+	if charm_holder:
+		for charm in charm_holder.charms_instantiated:
+			if charm.ability_script and charm.ability_script.has_method("activate_on_enter_room"):
+				if charm.ability_script.activate_on_enter_room(self):
+					charm.flash_activation()

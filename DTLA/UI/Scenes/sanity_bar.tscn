@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://18cqmlhqyttt"]
+
+[ext_resource type="Texture2D" uid="uid://b40lkd8ccntsb" path="res://UI/Sprites/SanityBarOver.png" id="1_kj24s"]
+[ext_resource type="Texture2D" uid="uid://cq13f1qbtwi5y" path="res://UI/Sprites/SanityBarFrame.png" id="2_rjwam"]
+[ext_resource type="Texture2D" uid="uid://bqx1dkil5olh0" path="res://UI/Sprites/SanityBarFill.png" id="3_qtbdx"]
+[ext_resource type="Script" uid="uid://ycmgnvxelk50" path="res://UI/Scripts/sanity_bar.gd" id="4_til1c"]
+[ext_resource type="FontFile" uid="uid://ci4slnng28qq6" path="res://Game Management/ProtestRevolution-Regular.ttf" id="5_lden2"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_80u34"]
+
+[node name="TextureProgressBar" type="TextureProgressBar" unique_id=489346415]
+custom_maximum_size = Vector2(50, 300)
+offset_left = 7.0
+offset_top = 16.0
+offset_right = 57.0
+offset_bottom = 316.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("1_kj24s")
+texture_over = ExtResource("2_rjwam")
+texture_progress = ExtResource("3_qtbdx")
+script = ExtResource("4_til1c")
+
+[node name="Label" type="Label" parent="." unique_id=1858945553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.0
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8039216)
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("5_lden2")
+theme_override_font_sizes/font_size = 17
+text = "S
+A
+N
+I
+T
+Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="." unique_id=372238528]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_lden2")
+text = "Curr"
+horizontal_alignment = 1
+
+[node name="MaxValueLabel" type="Label" parent="." unique_id=1659559321]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -41.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_lden2")
+text = "Max"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=628850560]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 260.0
+offset_right = 43.0
+offset_bottom = 261.0
+texture = SubResource("CanvasTexture_80u34")

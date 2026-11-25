@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bnaiv7ky3qdl3" path="res://Card Stuff/CPU Deck/Scripts/cpu_deck.gd" id="1_ilym4"]
 [ext_resource type="Texture2D" uid="uid://c000x6xpddcn2" path="res://Card Stuff/Sprites/Card Suit Sprites/dtla_cardback.png" id="2_ilym4"]
+[ext_resource type="Material" uid="uid://brlk72ut4ywfp" path="res://Game Management/dither_wavy_material.tres" id="2_oplbf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
 size = Vector2(250, 350)
@@ -10,6 +11,7 @@ size = Vector2(250, 350)
 script = ExtResource("1_ilym4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1816412604]
+material = ExtResource("2_oplbf")
 texture = ExtResource("2_ilym4")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1069700612]

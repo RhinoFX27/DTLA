@@ -12,10 +12,7 @@ func _ready() -> void:
 	deck_database_reference = preload("res://Card Stuff/card_database.gd")
 	create_deck()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+# Creates the base cpu deck.
 func create_deck():
 	# Generate a deck from database then shuffle.
 	var i = 0
@@ -26,14 +23,15 @@ func create_deck():
 		i += 1
 	cpu_deck.shuffle()
 
+# Draws a card from the cpu deck.
 func draw_card():
-	
+	# Reshuffles the deck.
 	if cpu_deck.size() == 0:
 		cpu_deck = cpu_discard.duplicate()
 		cpu_deck.shuffle()
 		cpu_discard.clear()
 	
-	print(cpu_discard)
+	# Instantiate the card from the database.
 	var card_drawn = cpu_deck.pop_front()
 	cards_in_grid.append(card_drawn)
 	print(card_drawn)

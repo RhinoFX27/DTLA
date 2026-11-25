@@ -18,3 +18,7 @@ class_name CombatDialogueConfig
 @export var low_sanity_threshold: int = 70
 @export var critical_sanity_threshold: int = 30
 @export var enemy_hurt_threshold: int = 40
+
+@export_group("Callbacks When Complete")
+enum RewardType { NONE, STANDARD_CHARM, ELITE_CHARM, BOSS_REWARD }
+@export var completion_reward: RewardType = RewardType.NONE
