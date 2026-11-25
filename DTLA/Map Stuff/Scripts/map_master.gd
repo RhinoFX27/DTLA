@@ -40,6 +40,7 @@ var layout_weights: Dictionary[RType, int] = {
 
 # Debug Harness - REPLACE ON MERGE IF NEEDED
 var test_harness : PackedScene = preload("res://test_first_scene.tscn")
+var current_harness_int
 
 var room_bank: Array[Node] = []
 var inner_room_bank: Array[Node] = []
@@ -73,6 +74,8 @@ var elevator_player_offset := Vector2(0.0, -20.0)
 
 # On Startup, load an inital scene with background
 func _ready() -> void:
+	GlobalRunManager.reset_run()
+	
 	var init_layout: int = randi_range(1, LAYOUTS.size())
 	var init_bg: int = randi_range(1, BACKGROUNDS.size())
 	var bg: Background = load(BACKGROUNDS[init_bg]).instantiate()
@@ -197,11 +200,21 @@ func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoo
 	
 	curr_room = room
 	
+	var room_dialogue_config = CombatDialogueConfig.new()
+	var inst = test_harness.instantiate()
+	current_harness_int = inst
 	
-	#var inst = test_harness.instantiate()
-	#inst.dialogue_config = get_random_config(room_type)
-	#inst.controller_script = EncounterController.new()
-	#inst.encounter_finished.connect(_on_encounter_resolved)
+	room_dialogue_config = get_random_config(room.room_type)
+	
+	match room.room_type:
+		RType.COMBAT:
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd")
+		RType.E_COMBAT:
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/elite_combat_controller.gd")
+		RType.EVENT:
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/event_controller.gd")
+		RType.BOSS:
+			pass
 	
 	# Move player outside the room, then inside the room
 	await player_star.move_star(room, "Outer", in_inner_room)
@@ -216,20 +229,32 @@ func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoo
 	camera_pos = scene_cam.global_position
 	camera_zoom = scene_cam.zoom
 	
-	#add_child(inst)
+	inst.dialogue_config = room_dialogue_config
+	inst.encounter_finished.connect(_on_encounter_resolved)
+	add_child(inst)
 	
-	#scene_cam.position = Vector2(960, 480)
-	#scene_cam.zoom = Vector2.ONE
-	
-	await get_tree().create_timer(1.0).timeout
-	
-	_on_encounter_resolved()
+	scene_cam.position = Vector2(960, 540)
+	scene_cam.zoom = Vector2.ONE
+	curr_background.glow.visible = false
 
 # Room Transition Code OUT of a room, Updates the map after the turn and adjusts map state  
 # depending if Inner Rooms exist 
 func _on_encounter_resolved() -> void:
 	scene_cam.position = camera_pos
 	scene_cam.zoom = camera_zoom
+
+	
+	var active_config = current_harness_int.dialogue_config
+	if active_config:
+		match active_config.completion_reward:
+			CombatDialogueConfig.RewardType.STANDARD_CHARM:
+				_spawn_charm_reward_screen(2)
+			CombatDialogueConfig.RewardType.ELITE_CHARM:
+				_spawn_charm_reward_screen(3)
+			CombatDialogueConfig.RewardType.BOSS_REWARD:
+				_spawn_charm_reward_screen(4)
+	
+	curr_background.glow.visible = true
 	
 	if in_inner_room:
 		pass_turn()
@@ -534,6 +559,7 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 	
 	match (type):
 		RType.COMBAT:
+			config.completion_reward = CombatDialogueConfig.RewardType.NONE
 			var i = randi_range(1, 2)
 			if i == 1:
 				config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/test6.json"
@@ -547,6 +573,7 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation1.json"
 				config.low_sanity_threshold = 90
 		RType.E_COMBAT:
+			config.completion_reward = CombatDialogueConfig.RewardType.ELITE_CHARM
 			config.enemy_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_hurt_variation1.json"
 			config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_defeat_variation1.json"
 			config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
@@ -554,7 +581,16 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 			config.enemy_first_time_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_elite_intro_variation1.json"
 			config.critical_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_critical_sanity_variation1.json"
 		RType.EVENT:
+			config.completion_reward = CombatDialogueConfig.RewardType.STANDARD_CHARM
 			config.instant_event_dialogue = "res://Text Box Stuff/Dialogue Files/test1.json"
 		RType.BOSS:
-			pass
+			config.completion_reward = CombatDialogueConfig.RewardType.BOSS_REWARD
 	return config
+
+func _spawn_charm_reward_screen(options_count: int) -> void:
+	var card_holder = current_harness_int.get_node_or_null("Main_v2/Player Objects/CharmHolder")
+	var screen_scene = preload("res://Keychains/Scenes/charm_selection_screen.tscn")
+	var screen_instance = screen_scene.instantiate()
+	
+	add_child(screen_instance)
+	screen_instance.setup_rewards(options_count)
