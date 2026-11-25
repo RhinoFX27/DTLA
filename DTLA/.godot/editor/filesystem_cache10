@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1795550416
+::res://::1795572621
 cabrini_icon_256.ico::OtherFile::-1::1793910645::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1793910645::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1790880795757653::1793150764::1793150781::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
@@ -115,37 +115,38 @@ QuickVignette2.png::CompressedTexture2D::1495785664174398365::1793910645::179391
 QuickVignette.png::CompressedTexture2D::7768870692256327795::1793910645::1793910686::1::::<><><>0<>0<>04841a07998459b545bca9e29365ddbe<>res://.godot/imported/QuickVignette.png-c29caccbdd49da3cafc062180e109c51.ctex::
 tentacle.png::CompressedTexture2D::4877051977765349638::1793910645::1793910685::1::::<><><>0<>0<>3d8402bdbc2ea9505bf6098c3e285b68<>res://.godot/imported/tentacle.png-5f2db36dd0a2c040d01767837aadc166.ctex::
 ::res://Map Stuff/::1795547608
-::res://Map Stuff/Resources/::1795547608
+::res://Map Stuff/Resources/::1795550771
 prop_infection.gd::GDScript::3872358256419897415::1795547608::0::1::::InfectionProperty<>RoomProperty<><>0<>0<><>::
 prop_inner_room.gd::GDScript::8416989636574077354::1795547608::0::1::::InnerRoomProperty<>RoomProperty<><>0<>0<><>::
 prop_linked.gd::GDScript::8471500514053006920::1795547608::0::1::::LinkedProperty<>RoomProperty<><>0<>0<><>::
 room_property.gd::GDScript::6414460925734995598::1795547608::0::1::::RoomProperty<>Resource<><>0<>0<><>::
-testglow.gdshader::Shader::5751156277596757861::1795547608::0::1::::<><><>0<>0<><>::
-::res://Map Stuff/Scenes/::1795547608
-layout_1.tscn::PackedScene::7898072099363955806::1795547608::0::1::::<><><>0<>0<><>::uid://b83ggw58p6p24::::res://Map Stuff/Sprites/Layouts/1/layout_1.png<>uid://c0oivr0p4e022::::res://Map Stuff/Scenes/map_room.tscn<>uid://b5licuue1ti4t::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c1.png<>uid://cxnhh73h8ryyg::::res://Map Stuff/Resources/room_property.gd<>uid://be5nrt6egsq64::::res://Map Stuff/Scripts/apex_node.gd<>uid://dr6iubsyx3vta::::res://Map Stuff/Resources/prop_inner_room.gd<>uid://cwlh3vmjkjrat::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c2.png<>uid://bhsr4bf53agem::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c3.png<>uid://dsxwm1nb7g033::::res://Map Stuff/Resources/prop_linked.gd<>uid://rerw4irxvi8n::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c4.png<>uid://witfiflocj0b::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c5.png<>uid://b5ljv0t50pdax::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c6.png<>uid://c6b5r2lp0ji16::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c1.png<>uid://vn0kyonjlsof::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c2.png<>uid://ckb8d32jn80en::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c3.png<>uid://c5s7vqrbuo3eu::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c4.png<>uid://bynlqilv723k2::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c5.png<>uid://d34p05y4qkbbb::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c6.png
+testglow.gdshader::Shader::5751156277596757861::1795550771::0::1::::<><><>0<>0<><>::
+::res://Map Stuff/Scenes/::1795560564
+layout_1.tscn::PackedScene::7898072099363955806::1795560564::0::1::::<><><>0<>0<><>::uid://b83ggw58p6p24::::res://Map Stuff/Sprites/Layouts/1/layout_1.png<>uid://c0oivr0p4e022::::res://Map Stuff/Scenes/map_room.tscn<>uid://b5licuue1ti4t::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c1.png<>uid://cxnhh73h8ryyg::::res://Map Stuff/Resources/room_property.gd<>uid://be5nrt6egsq64::::res://Map Stuff/Scripts/apex_node.gd<>uid://dr6iubsyx3vta::::res://Map Stuff/Resources/prop_inner_room.gd<>uid://cwlh3vmjkjrat::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c2.png<>uid://bhsr4bf53agem::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c3.png<>uid://dsxwm1nb7g033::::res://Map Stuff/Resources/prop_linked.gd<>uid://rerw4irxvi8n::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c4.png<>uid://witfiflocj0b::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c5.png<>uid://b5ljv0t50pdax::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r1_c6.png<>uid://c6b5r2lp0ji16::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c1.png<>uid://vn0kyonjlsof::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c2.png<>uid://ckb8d32jn80en::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c3.png<>uid://c5s7vqrbuo3eu::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c4.png<>uid://bynlqilv723k2::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c5.png<>uid://d34p05y4qkbbb::::res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c6.png
 map_master.tscn::PackedScene::366197000934972227::1795547608::0::1::::<><><>0<>0<><>::uid://bcfmctmvmyep0::::res://Map Stuff/Scripts/map_master.gd<>uid://cqcp8xmvfxb76::::res://Map Stuff/Sprites/player_star.png<>uid://bya3vsfxkwssm::::res://Map Stuff/Scripts/player_star.gd
-map_room.tscn::PackedScene::6556987916745518117::1795547608::0::1::::<><><>0<>0<><>::uid://cyxmm02nfm54g::::res://Map Stuff/Scripts/map_room.gd<>uid://dng2j85kqwun3::::res://Map Stuff/Scripts/map_door.gd
-::res://Map Stuff/Scenes/Backgrounds/::1795547608
-background.gd::GDScript::5697342623193388666::1795547608::0::1::::Background<>Node2D<><>0<>0<><>::
-map_background_1.tscn::PackedScene::2825477162443584452::1795547608::0::1::::<><><>0<>0<><>::uid://cnf3nvdv86mog::::res://Map Stuff/Scenes/Backgrounds/background.gd<>uid://dvio5qqs6m0xx::::res://Map Stuff/Sprites/Backgrounds/BG_Eyes_Back1.png<>uid://cov0euo2agrcm::::res://Map Stuff/Sprites/Backgrounds/BG_Eyes_1.png<>uid://cd53tvu7hk0sh::::res://Map Stuff/Scripts/map_eyes.gd<>uid://4r3qmrqaf0fa::::res://Map Stuff/Sprites/Backgrounds/BG_Eyes_Front1.png<>uid://cn65x6n1hmoc0::::res://Map Stuff/Resources/testglow.gdshader<>uid://dcwbjuvsxg2c8::::res://Map Stuff/Sprites/Backgrounds/Hands1_1(1).png<>uid://dyguinpxewxv3::::res://Map Stuff/Sprites/Backgrounds/Hands1_2(1).png
-::res://Map Stuff/Scripts/::1795547608
+map_room.tscn::PackedScene::6556987916745518117::1795559792::0::1::::<><><>0<>0<><>::uid://cyxmm02nfm54g::::res://Map Stuff/Scripts/map_room.gd<>uid://dng2j85kqwun3::::res://Map Stuff/Scripts/map_door.gd
+::res://Map Stuff/Scenes/Backgrounds/::1795557087
+background.gd::GDScript::5697342623193388666::1795557087::0::1::::Background<>Node2D<><>0<>0<><>::
+map_background_1.tscn::PackedScene::2825477162443584452::1795557087::0::1::::<><><>0<>0<><>::uid://cnf3nvdv86mog::::res://Map Stuff/Scenes/Backgrounds/background.gd<>uid://dvio5qqs6m0xx::::res://Map Stuff/Sprites/Backgrounds/BG_Eyes_Back1.png<>uid://cov0euo2agrcm::::res://Map Stuff/Sprites/Backgrounds/BG_Eyes_1.png<>uid://cd53tvu7hk0sh::::res://Map Stuff/Scripts/map_eyes.gd<>uid://4r3qmrqaf0fa::::res://Map Stuff/Sprites/Backgrounds/BG_Eyes_Front1.png<>uid://cn65x6n1hmoc0::::res://Map Stuff/Resources/testglow.gdshader<>uid://dcwbjuvsxg2c8::::res://Map Stuff/Sprites/Backgrounds/Hands1_1(1).png<>uid://dyguinpxewxv3::::res://Map Stuff/Sprites/Backgrounds/Hands1_2(1).png
+::res://Map Stuff/Scripts/::1795559558
 apex_node.gd::GDScript::2729928116292447531::1793910645::0::1::::ApexNode<>Marker2D<><>0<>0<><>::
 map_door.gd::GDScript::8085760495939232534::1795547608::0::1::::MapDoor<>Line2D<><>0<>0<><>::
 map_eyes.gd::GDScript::5047074372153898383::1795547608::0::1::::<>Node2D<><>0<>0<><>::
-map_master.gd::GDScript::2537853452692906183::1795547608::0::1::::MapMaster<>Node2D<><>0<>0<><>::
-map_room.gd::GDScript::6505605691873732840::1795547608::0::1::::MapRoom<>Node2D<><>0<>0<><>::
+map_master.gd::GDScript::2537853452692906183::1795559558::0::1::::MapMaster<>Node2D<><>0<>0<><>::
+map_room.gd::GDScript::6505605691873732840::1795555887::0::1::::MapRoom<>Node2D<><>0<>0<><>::
 map_tentacle.gd::GDScript::284322109031760869::1795547608::0::1::::MapTentacle<>Line2D<><>0<>0<><>::
 player_star.gd::GDScript::4072691462678930984::1795547608::0::1::::PlayerStar<>Sprite2D<><>0<>0<><>::
 shape_util.gd::GDScript::2544670656837046921::1795547608::0::1::::ShapeUtil<>RefCounted<><>0<>0<><>::
-::res://Map Stuff/Sprites/::1795547608
+::res://Map Stuff/Sprites/::1795572687
 player_star.png::CompressedTexture2D::5900962534729636491::1793910645::1793910685::1::::<><><>0<>0<>38e0c6403af78d553080a7ee8b3c6776<>res://.godot/imported/player_star.png-756e0613c0c43ee7c75c405f7660772d.ctex::
-::res://Map Stuff/Sprites/Backgrounds/::1795547608
+test_elevator.png::CompressedTexture2D::1939981915076673072::1795572687::1795572688::1::::<><><>0<>0<>4f92328a7f3ec3687dbf11f006749bf2<>res://.godot/imported/test_elevator.png-8bd3d83fb1b59a8b17e928dd56a26fcb.ctex::
+::res://Map Stuff/Sprites/Backgrounds/::1795550421
 BG_Eyes_1.png::CompressedTexture2D::5800363252469968676::1795547608::1795550421::1::::<><><>0<>0<>50c8d3c79dad90aa621d06794c4e0261<>res://.godot/imported/BG_Eyes_1.png-296f81532c879c4b34278e9fbc6ada61.ctex::
 BG_Eyes_Back1.png::CompressedTexture2D::8650647267176577177::1795547608::1795550421::1::::<><><>0<>0<>0b9c958ce672fb29e4de05e1be1e860c<>res://.godot/imported/BG_Eyes_Back1.png-491be62af53605379063eda8539650e0.ctex::
 BG_Eyes_Front1.png::CompressedTexture2D::2072300193090963830::1795547608::1795550421::1::::<><><>0<>0<>736fc7f62c8c8570f013e539ee9dc672<>res://.godot/imported/BG_Eyes_Front1.png-3acc0ec9657e9e3cea9e640a34b9cb42.ctex::
 Hands1_1(1).png::CompressedTexture2D::7345133921839329649::1795547608::1795550421::1::::<><><>0<>0<>e0538822708d5f5e3088c1061e543515<>res://.godot/imported/Hands1_1(1).png-9ef87451de0304e3e72b17083f20e994.ctex::
 Hands1_2(1).png::CompressedTexture2D::8857409898149877714::1795547608::1795550421::1::::<><><>0<>0<>da9ade83e8b9e99c96bff010d8aaca2a<>res://.godot/imported/Hands1_2(1).png-588d99c76ed1ab74e9b5f0fb4114e57a.ctex::
-::res://Map Stuff/Sprites/Icons/::1795547608
+::res://Map Stuff/Sprites/Icons/::1795550421
 boss_icon.svg::CompressedTexture2D::956267936545139299::1795547608::1795550421::1::::<><><>0<>0<>6925cf8a56ad78119e3376bcb064a31f<>res://.godot/imported/boss_icon.svg-88581edc93d6a4caecdad6d82f71b690.ctex::
 combat_icon.svg::CompressedTexture2D::4878538790649372238::1795547608::1795550421::1::::<><><>0<>0<>6dfc0578ae12c81d497f29056b768cd6<>res://.godot/imported/combat_icon.svg-fd07d5648a4acb5c54b42a72872355f4.ctex::
 elite_icon.svg::CompressedTexture2D::2943493238201100920::1795547608::1795550421::1::::<><><>0<>0<>d47a20b842e72b45f951b07bfa8ebcaa<>res://.godot/imported/elite_icon.svg-107dabfe78702739203328182ab0826b.ctex::
@@ -153,7 +154,7 @@ event_icon.svg::CompressedTexture2D::551270316870359320::1795547608::1795550421:
 explored_icon.svg::CompressedTexture2D::452977339008538314::1795547608::1795550421::1::::<><><>0<>0<>7ed15cedea33bc37e21adb631db517ad<>res://.godot/imported/explored_icon.svg-5595454a04c654b069807b4e83c76cc2.ctex::
 infected_icon.svg::CompressedTexture2D::1744316222032515132::1795547608::1795550421::1::::<><><>0<>0<>b92bb8533ea0b0d1e899df0ce2d76ea9<>res://.godot/imported/infected_icon.svg-6aafe93539909534ab83f9f8e0e9d4ca.ctex::
 ::res://Map Stuff/Sprites/Layouts/::1795547608
-::res://Map Stuff/Sprites/Layouts/1/::1795547608
+::res://Map Stuff/Sprites/Layouts/1/::1795550421
 layout_1.png::CompressedTexture2D::4760831320960358007::1795547608::1795550421::1::::<><><>0<>0<>0ed1ec00b557ed6cb1bb935840b55de3<>res://.godot/imported/layout_1.png-c2ba79014d9fafd282ccd7dafb768aef.ctex::
 layout_overlay_r1_c1.png::CompressedTexture2D::4515284537239006277::1795547608::1795550421::1::::<><><>0<>0<>858219f7f0f7ebc58eeb0ae6b447b355<>res://.godot/imported/layout_overlay_r1_c1.png-370bc3cd31df3869cb56d07374e856fe.ctex::
 layout_overlay_r1_c2.png::CompressedTexture2D::6340180225846936031::1795547608::1795550421::1::::<><><>0<>0<>a062339b7c56476a7244f2d0fce2c04d<>res://.godot/imported/layout_overlay_r1_c2.png-3e878df8a06b2f28f57aecebebe1d557.ctex::

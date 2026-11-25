@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://c5s7vqrbuo3eu" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c4.png" id="12_xbspf"]
 [ext_resource type="Texture2D" uid="uid://bynlqilv723k2" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c5.png" id="13_y4vvc"]
 [ext_resource type="Texture2D" uid="uid://d34p05y4qkbbb" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c6.png" id="14_reiv2"]
+[ext_resource type="Texture2D" uid="uid://2v0ho3bimu4g" path="res://Map Stuff/Sprites/test_elevator.png" id="18_110bd"]
+[ext_resource type="Texture2D" uid="uid://nvhuf0hy06hr" path="res://Map Stuff/Sprites/Icons/boss_icon.svg" id="19_h4jpc"]
 
 [sub_resource type="Resource" id="Resource_8o5by"]
 script = ExtResource("4_u21dq")
@@ -424,6 +426,24 @@ offset_top = 2.0
 offset_bottom = 57.0
 label_settings = SubResource("LabelSettings_xbspf")
 
+[node name="ElevatorRoom" parent="." unique_id=1667984489 node_paths=PackedStringArray("room_apex") instance=ExtResource("2_almj2")]
+position = Vector2(144, -8)
+snag_outer = Vector2(140, 70)
+snag_inner = Vector2(140, 15)
+room_apex = NodePath("../ApexNodes/Apex2")
+room_type = 4
+
+[node name="CollisionPolygon2D" parent="ElevatorRoom/Area2D" parent_id_path=PackedInt32Array(1667984489, 116736697) index="0" unique_id=1850921124]
+position = Vector2(1, 0)
+polygon = PackedVector2Array(-47, -46, 44, -46, 44, 47, -47, 47)
+
+[node name="test_elevator" type="Sprite2D" parent="ElevatorRoom" unique_id=1783241609]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("18_110bd")
+
+[node name="Icon" parent="ElevatorRoom" index="3" unique_id=954787101]
+texture = ExtResource("19_h4jpc")
+
 [node name="ApexNodes" type="Node2D" parent="." unique_id=1406373654]
 
 [node name="Apex1" type="Marker2D" parent="ApexNodes" unique_id=1535707894 node_paths=PackedStringArray("points_to", "comes_from")]
@@ -438,6 +458,15 @@ script = ExtResource("3_dwtf7")
 points_to = [NodePath("../Apex1")]
 comes_from = [NodePath("../Apex1")]
 metadata/_custom_type_script = "uid://be5nrt6egsq64"
+
+[node name="ElevatorStart" type="Marker2D" parent="." unique_id=859057031]
+position = Vector2(144, -368)
+
+[node name="ElevatorLanding" type="Marker2D" parent="." unique_id=455031941]
+position = Vector2(144, -8)
+
+[node name="ElevatorExit" type="Marker2D" parent="." unique_id=628130359]
+position = Vector2(144, 72)
 
 [editable path="Rooms/Ryan\'s Suite"]
 [editable path="Rooms/Lemming\'s Room"]
@@ -457,3 +486,4 @@ metadata/_custom_type_script = "uid://be5nrt6egsq64"
 [editable path="Inner Rooms/Ryan\'s Closet"]
 [editable path="Inner Rooms/Tyler\'s Bathroom"]
 [editable path="Inner Rooms/Tyler\'s Closet"]
+[editable path="ElevatorRoom"]

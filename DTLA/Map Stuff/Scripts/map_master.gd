@@ -62,6 +62,15 @@ var camera_pos: Vector2 = Vector2.ZERO
 var camera_zoom: Vector2 = Vector2.ONE
 var control_lock: bool = true
 
+# Elevator Animation Vars
+var elevator_room: MapRoom
+var elevator_visual: Sprite2D
+var elevator_start: Marker2D
+var elevator_landing: Marker2D
+var elevator_exit: Marker2D
+
+var elevator_player_offset := Vector2(0.0, -20.0)
+
 # On Startup, load an inital scene with background
 func _ready() -> void:
 	var init_layout: int = randi_range(1, LAYOUTS.size())
@@ -93,6 +102,25 @@ func spawnLayout(floor_id: int) -> void:
 	room_bank = scene.get_node("Rooms").get_children()
 	inner_room_bank = scene.get_node("Inner Rooms").get_children()
 	
+	elevator_room = scene.get_node("ElevatorRoom") as MapRoom
+	elevator_visual = elevator_room.get_node("test_elevator") as Sprite2D
+	
+	elevator_room.icon_holder.z_index = elevator_visual.z_index + 1
+	
+	elevator_start = scene.get_node("ElevatorStart") as Marker2D
+	elevator_landing = scene.get_node("ElevatorLanding") as Marker2D
+	elevator_exit = scene.get_node("ElevatorExit") as Marker2D
+	
+	elevator_room.roomClicked.connect(_on_room_clicked)
+	elevator_room.type_changed.connect(update_room_icon)
+	
+	# Set it as a boss room, but keep it locked initially.
+	elevator_room.room_type = RType.BOSS
+	update_room_icon(elevator_room)
+	elevator_room.click_lock = true
+	
+	elevator_room.icon_holder.visible = false
+	
 	var init_apex: ApexNode = scene.get_node("ApexNodes/Apex1")
 	
 	player_star.global_position = init_apex.global_position
@@ -114,6 +142,7 @@ func spawnLayout(floor_id: int) -> void:
 			prop.on_prop_applied(room)
 		
 	infect_room()
+	await play_elevator_intro()
 	control_lock = false
 
 # Reciving Function for layout rooms being clicked; Checked if room is Linked beofre procceding
@@ -150,6 +179,8 @@ func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
 # Room Transition Code INTO a room, adjusting map state if room is a nested/inner Room
 # Adjust Transition to Combat/Boss/Event Scenes as Needed
 func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoom = null) -> void:
+	control_lock = true
+	
 	if forced_inner:
 		in_inner_room = true
 		main_room = forced_parent
@@ -284,6 +315,8 @@ func pass_turn() -> void:
 	
 	infect_room()
 	infect_room()
+	
+	check_elevator_unlock()
 
 # Apply the infection property to a random infectable room, will become type INFECTED next turn
 func infect_room() -> void:
@@ -304,6 +337,45 @@ func instant_infect(room: MapRoom) -> void:
 		possible_parent.remove_inner_property_for(room)
 	
 	room.room_type = RType.INFECTED
+	check_elevator_unlock()
+
+# Elevator Intor Animation code
+func play_elevator_intro() -> void:
+	control_lock = true
+	
+	player_star.visible = false
+	elevator_visual.visible = true
+	elevator_room.icon_holder.visible = false
+	
+	elevator_visual.global_position = elevator_start.global_position
+	player_star.global_position = (elevator_start.global_position + elevator_player_offset)
+	
+	# Show the player on the elevator.
+	player_star.visible = true
+	
+	var elevator_tween := create_tween()
+	elevator_tween.set_parallel(true)
+	elevator_tween.set_trans(Tween.TRANS_CUBIC)
+	elevator_tween.set_ease(Tween.EASE_OUT)
+	
+	elevator_tween.tween_property(elevator_visual, "global_position", elevator_landing.global_position, 0.45)
+	
+	elevator_tween.tween_property(player_star, "global_position", elevator_landing.global_position + elevator_player_offset, 0.45)
+	
+	await elevator_tween.finished
+	
+	# The player exits the elevator.
+	player_star.curr_apex = elevator_room.room_apex
+	await player_star.move(elevator_exit.global_position)
+	
+	# Reveal the boss icon.
+	elevator_room.icon_holder.visible = true
+	elevator_room.icon_holder.modulate.a = 0.0
+	
+	elevator_room.sprout_tentacles(28.0, 1.0)
+	
+	var icon_tween := create_tween()
+	icon_tween.tween_property(elevator_room.icon_holder, "modulate:a", 1.0, 0.25)
 
 # Map visual tranision code
 func tween_map(direction: String):
@@ -433,6 +505,28 @@ func get_linked_rooms(room: MapRoom) -> Array[MapRoom]:
 				linked_rooms.append(link_property.linked_room)
 	
 	return linked_rooms
+
+func check_elevator_unlock() -> void:
+	if elevator_room == null:
+		return
+	
+	for node in get_all_rooms():
+		var room := node as MapRoom
+	
+		if room == null or room == elevator_room:
+			continue
+		
+		if not room.visible:
+			continue
+		
+		if room.room_type != RType.EXPLORED \
+		and room.room_type != RType.INFECTED:
+			elevator_room.click_lock = true
+			return
+	
+	# Every normal and inner room is finished.
+	elevator_room.click_lock = false
+	elevator_room.sprout_tentacles(28.0, 0.3)
 
 # Random Config Setter for combat dialog on scene change to combat scene
 func get_random_config(type: RType) -> CombatDialogueConfig:

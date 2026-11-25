@@ -68,6 +68,9 @@ func update_visuals() -> void:
 		sprout_tentacles()
 		fade_lock = true
 		click_lock = true
+	elif room_type == MapMaster.RType.BOSS:
+		fade_lock = true
+		click_lock = true
 	else:
 		retract_tentacles()
 		click_lock = false
