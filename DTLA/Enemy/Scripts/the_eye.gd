@@ -3,6 +3,9 @@ var hp = 500
 const weak = ["2","4","6","8","10"]
 const rest =["A","3","5","7","9"]
 var sandamg = 10
+var vuible = 9
+var weaked = 6
+
 func damge(line_scored):
 	var avgdp =10
 	var damge
@@ -36,6 +39,9 @@ func damge(line_scored):
 		damge=damge*4
 	if(same_suit):
 		damge=damge*2
+	if(vuible >0):
+		damge+=3
+		vuible -=1 
 	hp -= damge
 
 
@@ -46,6 +52,9 @@ func check_misjack(Line_score):
 			continue 
 		num += point.get.node("Rank")
 	if(num>21):
+		if(weaked >0):
+			sandamg+=1
+			weaked-=1
 		GlobalRunManager.player_current_sanity-=sandamg
 	else:
 		damge(Line_score)

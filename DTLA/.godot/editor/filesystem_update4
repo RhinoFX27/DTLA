@@ -1,11 +1,3 @@
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Game Management/dither_wavy_shader.gdshader
 res://Game Management/dither_shader.gdshader
-res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn
-res://Card Stuff/Player Deck/Scripts/card_manager.gd
-res://Card Stuff/CPU Deck/Scripts/game_manager.gd
-res://Card Stuff/CPU Deck/Scripts/line_indicator.gd
-res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn
-res://Card Stuff/Player Deck/Scripts/CardEffects/add_number.gd
-res://Card Stuff/Player Deck/Scripts/CardEffects/remove_card.gd
-res://Card Stuff/Player Deck/Scripts/CardEffects/subtract_number.gd
