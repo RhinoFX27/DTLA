@@ -3,7 +3,7 @@ class_name MapMaster
 
 # Room Type, if more room types are added, make sure that BOSS and EXPLORED tags stay in the rightmost space
 # the NONE room type must remain at index 0
-enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, EXPLORED}
+enum RType {NONE, COMBAT, E_COMBAT, EVENT, BOSS, EXPLORED, TUTORIAL}
 
 # Paths to floor layout scenes {FloorID, Path}
 var layout_dict: Dictionary[int, String] = {
@@ -61,13 +61,21 @@ func spawnLayout(room_id: int) -> void:
 	player_star.visible = true
 	
 	# Randomly asign room types to existing rooms, scales to added types automatically
+	var needs_set_tutorial_room = false
+	if GlobalRunManager.tutorial_active:
+		needs_set_tutorial_room = true
 	for child in sprite.get_children():
 		if child.room_type == RType.NONE:
-			child.room_type = get_room()
+			if needs_set_tutorial_room:
+				child.room_type = RType.TUTORIAL
+				needs_set_tutorial_room = false
+			else:
+				child.room_type = get_room()
 			
 		update_room_visuals(child)
 		child.room_name = child.get_name()
 		child.roomClicked.connect(_on_room_clicked)
+		
 		
 	control_lock = false
 
@@ -84,6 +92,8 @@ func update_room_visuals(room: MapRoom) -> void:
 			room.room_icon = load("res://Map Stuff/Sprites/boss_icon.svg")
 		RType.EXPLORED:
 			room.room_icon = load("res://Map Stuff/Sprites/explored_icon.svg")
+		RType.TUTORIAL:
+			room.room_icon = load("res://Map Stuff/Sprites/tutorial_icon.svg")
 		_:
 			room.room_icon = null
 	
@@ -134,6 +144,8 @@ func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
 			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/event_controller.gd")
 		RType.BOSS:
 			label.text = "The boss is me! Rawr >:3"
+		RType.TUTORIAL:
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/tutorial_controller.gd")
 	
 	# Move player outside the room, then inside the room
 	await player_star.move_star(room, "Outer")
@@ -158,6 +170,8 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 	var config = CombatDialogueConfig.new()
 	
 	match (type):
+		RType.TUTORIAL:
+			config = load("res://Text Box Stuff/StoryRoomConfigs/TutorialConfig.tres")
 		RType.COMBAT:
 			config.completion_reward = CombatDialogueConfig.RewardType.NONE
 			var i = randi_range(1, 2)

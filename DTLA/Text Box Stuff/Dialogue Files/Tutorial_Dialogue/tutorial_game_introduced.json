@@ -1,0 +1,9 @@
+[
+	{"name": "NPC", "side": "right", "line": "Hey Cabrini, get in here!"},
+	{"name": "Cabrini", "side": "left", "line": "Granma, you're okay! What the hell is going on??"},
+	{"name": "NPC", "side": "right", "line": "Something twisted... I'm going to show you some magic that will fix this."},
+	{"name": "NPC", "side": "right", "line": "Grab my old pack of cards."},
+	{"name": "Cabrini", "side": "left", "line": "This is no time to play cards, Granma!"},
+	{"name": "NPC", "side": "right", "line": "Oh this isn't a game for leisure, this is how we are gonna cast some spells that have been in our bloodline for generations."},
+	{"name": "NPC", "side": "right", "line": "Now quit gabbin and shuffle! It's time you learn some magic, and there's no time to spare because one of those monsters is in the hallway!"},
+]

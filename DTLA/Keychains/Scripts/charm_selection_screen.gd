@@ -35,6 +35,10 @@ func setup_rewards(number_of_options: int = 3) -> void:
 
 # returns list of database keys that the player does not have yet
 func _get_unowned_charms() -> Array:
+	if GlobalRunManager.tutorial_active:
+		GlobalRunManager.tutorial_active = false
+		GlobalRunManager.player_current_sanity = GlobalRunManager.player_max_sanity
+		return ["Odd Beats Even", "Even Beats Odd"]
 	var unowned = []
 	var all_charms = charm_database.BATTLE_CHARMS.keys()
 	var owned_charms = GlobalRunManager.owned_charms

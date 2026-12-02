@@ -1,4 +1,5 @@
 extends Node2D
+signal player_event_tutorial(event_type: String)
 
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
@@ -16,6 +17,7 @@ var main_scene_reference
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
+	player_event_tutorial.connect(GlobalRunManager._on_player_event_tutorial)
 	player_hand_reference = $"../Player Objects/PlayerHand"
 	main_scene_reference = $".."
 	$"../InputManager".connect("left_mouse_button_released", on_left_click_released)
@@ -79,6 +81,7 @@ func finish_drag():
 			indicator.get_node("HighlightIndicator").visible = false
 	
 	card_being_dragged = null
+	player_event_tutorial.emit("action_card")
 
 # Connects signals for hovering over cards.
 func connect_card_signals(card):

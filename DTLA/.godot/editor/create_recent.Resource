@@ -1,2 +1,3 @@
+CombatDialogueConfig
 Shader
 Theme

@@ -1,0 +1,5 @@
+[
+	{"name": "NPC", "side": "right", "line": "Press a button on the top to play a card on a column."},
+	{"name": "Cabrini", "side": "left", "line": "What if there is a card in the way?"},
+	{"name": "NPC", "side": "right", "line": "That's alright, you still can. It'll slide down that same row!"}
+]

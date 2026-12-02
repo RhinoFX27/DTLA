@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://ck1q1qh5rcm3u" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_2.png" id="14_crpsq"]
 [ext_resource type="Texture2D" uid="uid://tm8yq0vpov65" path="res://Card Stuff/Sprites/Grid_Sprites/Tentacles_Card_bottom_frame_3.png" id="15_w1li6"]
 [ext_resource type="PackedScene" uid="uid://cgw27854dccfk" path="res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn" id="20_crpsq"]
+[ext_resource type="PackedScene" uid="uid://dxspvfscj4p3y" path="res://Game Management/task_display.tscn" id="21_mivt4"]
 [ext_resource type="PackedScene" uid="uid://d023dleygkji5" path="res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn" id="21_w1li6"]
 [ext_resource type="PackedScene" uid="uid://18cqmlhqyttt" path="res://UI/Scenes/sanity_bar.tscn" id="22_gocr6"]
 
@@ -523,6 +524,12 @@ collision_mask = 16
 position = Vector2(960, 396)
 shape = SubResource("RectangleShape2D_g4v7s")
 
+[node name="TaskDisplay" parent="Player Objects" unique_id=760637087 instance=ExtResource("21_mivt4")]
+offset_left = 64.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 8.0
+
 [node name="Column Identifiers" type="Node" parent="." unique_id=690932025]
 
 [node name="Column 1 Indicator" parent="Column Identifiers" unique_id=2130353518 instance=ExtResource("20_crpsq")]
@@ -540,6 +547,9 @@ position = Vector2(688, 128)
 position = Vector2(248, 264)
 
 [node name="Row 2 Indicator" parent="Row Identifiers" unique_id=457458472 instance=ExtResource("21_w1li6")]
+position = Vector2(248, 472)
+
+[node name="Row 2 Indicator2" parent="Row Identifiers" unique_id=1580921524 instance=ExtResource("21_w1li6")]
 position = Vector2(248, 472)
 
 [node name="Row 3 Indicator" parent="Row Identifiers" unique_id=1561672356 instance=ExtResource("21_w1li6")]

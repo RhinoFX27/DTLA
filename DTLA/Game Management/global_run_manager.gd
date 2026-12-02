@@ -2,6 +2,7 @@ extends Node
 
 signal sanity_changed()
 signal sanity_lost(amount: int)
+signal task_change(task, state)
 
 const BASE_MAX_SANITY = 100
 
@@ -25,10 +26,78 @@ var player_current_sanity: int = BASE_MAX_SANITY:
 		_check_charms_activate_from_damage()
 		sanity_changed.emit()
 
+# Tutorial Related fields
+enum TUTORIAL_TASK_STATE {NOT_YET, READY, INTRODUCED, COMPLETED}
+enum TUTORIAL_TASKS {
+	 GAME_INTRODUCED, PLAY_ROW, PLAY_COL,
+	 HURT_ENEMY, PLAYER_HURT,
+	 PLAYER_USE_ACTION,
+	 HIT_BLACK_JACK, HIT_BUST, PUSH_EDGE,
+	 SELECT_CHARM
+}
+var tutorial_task_journal = {
+	TUTORIAL_TASKS.GAME_INTRODUCED: TUTORIAL_TASK_STATE.READY,
+	TUTORIAL_TASKS.PLAY_ROW: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.PLAY_COL: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.HURT_ENEMY: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.PLAYER_HURT: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.PLAYER_USE_ACTION: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.HIT_BLACK_JACK: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.HIT_BUST: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.PUSH_EDGE: TUTORIAL_TASK_STATE.NOT_YET,
+	TUTORIAL_TASKS.SELECT_CHARM: TUTORIAL_TASK_STATE.NOT_YET,
+}
+var tutorial_active := false
+
+func set_tutorial_task_state(task: TUTORIAL_TASKS, state: TUTORIAL_TASK_STATE):
+	tutorial_task_journal[task] = state
+	task_change.emit(task, state)
+
+func set_tutorial_task_state_if_introduced(task: TUTORIAL_TASKS, state: TUTORIAL_TASK_STATE):
+	if tutorial_task_journal[task] == TUTORIAL_TASK_STATE.INTRODUCED:
+		tutorial_task_journal[task] = state
+		task_change.emit(task, state)
+
+func reset_all_tutorial_tasks():
+	for task in tutorial_task_journal:
+		tutorial_task_journal[task] = TUTORIAL_TASK_STATE.NOT_YET
+	tutorial_task_journal[TUTORIAL_TASKS.GAME_INTRODUCED] = TUTORIAL_TASK_STATE.READY
+
+func ready_for_tutorial_to_conclude() -> bool:
+	return tutorial_task_journal[TUTORIAL_TASKS.SELECT_CHARM] != TUTORIAL_TASK_STATE.NOT_YET
+
+func tutorial_can_draw_action_cards() -> bool:
+	return tutorial_task_journal[TUTORIAL_TASKS.PLAYER_USE_ACTION] != TUTORIAL_TASK_STATE.NOT_YET
+
+func _on_player_event_tutorial(event: String):
+	if !tutorial_active: return
+	
+	if event == "played_row":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.PLAY_ROW, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "played_col":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.PLAY_COL, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "player_hurt":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.PLAYER_HURT, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "enemy_hurt":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.HURT_ENEMY, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "action_card":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.PLAYER_USE_ACTION, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "hit_black_jack":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.HIT_BLACK_JACK, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "hit_bust":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.HIT_BUST, TUTORIAL_TASK_STATE.COMPLETED)
+	if event == "push_edge":
+		set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.PUSH_EDGE, TUTORIAL_TASK_STATE.COMPLETED)
+	#if event == "select_charm":
+		#set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.SELECT_CHARM, TUTORIAL_TASK_STATE.COMPLETED)
+
 
 # Reset to game start
 func reset_run() -> void:
 	owned_charms = []
+	reset_all_tutorial_tasks()
+	tutorial_active = true
+	
 	player_max_sanity = BASE_MAX_SANITY
 	player_current_sanity = BASE_MAX_SANITY
 	SecretStrikeCharm.is_used = false
