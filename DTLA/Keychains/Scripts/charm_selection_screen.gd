@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const REWARD_OPTION_SCENE = preload("res://Keychains/Scenes/charm_reward_option.tscn")
+const HANDS_OVERLAY_SCENE = preload("res://Keychains/Scenes/Overlay/creepy_hands_overlay.tscn")
 
 @onready var options_container: HBoxContainer = $Control/Panel/HBoxContainer
 @onready var charm_database = load("res://Keychains/Scripts/charm_database.gd")
@@ -32,6 +33,9 @@ func setup_rewards(number_of_options: int = 3) -> void:
 		var option_instance = REWARD_OPTION_SCENE.instantiate()
 		options_container.add_child(option_instance)
 		option_instance.initialize_option(charm_name, self)
+		
+		var overlay_scene = HANDS_OVERLAY_SCENE.instantiate()
+		option_instance.add_child(overlay_scene)
 
 # returns list of database keys that the player does not have yet
 func _get_unowned_charms() -> Array:

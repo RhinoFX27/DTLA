@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://4giyxgfc6sa8"]
+
+[ext_resource type="Texture2D" uid="uid://dr3nenctujmoe" path="res://Keychains/Sprites/Overlay/creep_hand_2.png" id="1_3c55d"]
+[ext_resource type="Script" uid="uid://bywiy0ahwqtvq" path="res://Keychains/Scripts/Overlay/creepy_hands_overlay.gd" id="1_k5b4m"]
+[ext_resource type="Texture2D" uid="uid://b8etai0t2yd5l" path="res://Keychains/Sprites/Overlay/creep_hand_2i.png" id="2_k5b4m"]
+[ext_resource type="Texture2D" uid="uid://cbr4uahd8a3ok" path="res://Keychains/Sprites/Overlay/creep_hand_1.png" id="3_h5ntm"]
+[ext_resource type="Texture2D" uid="uid://binvqa1q27h57" path="res://Keychains/Sprites/Overlay/creep_hand_1i.png" id="4_c8wpk"]
+[ext_resource type="Texture2D" uid="uid://dhtx6k8u16hpw" path="res://Keychains/Sprites/Overlay/creep_hand_3.png" id="5_smry4"]
+[ext_resource type="Texture2D" uid="uid://bgo0byf7cnk3r" path="res://Keychains/Sprites/Overlay/creep_hand_3i.png" id="6_mnfe0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
+animations = [{
+"frames": [{
+"duration": 0.8,
+"texture": ExtResource("1_3c55d")
+}, {
+"duration": 2.1,
+"texture": ExtResource("2_k5b4m")
+}, {
+"duration": 1.2,
+"texture": ExtResource("3_h5ntm")
+}, {
+"duration": 0.8,
+"texture": ExtResource("4_c8wpk")
+}, {
+"duration": 1.7,
+"texture": ExtResource("5_smry4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mnfe0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="CreepyHandsOverlay" type="Control" unique_id=1452008587]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(192, 256)
+mouse_filter = 1
+script = ExtResource("1_k5b4m")
+
+[node name="AnimatedHands1" type="AnimatedSprite2D" parent="." unique_id=1092472600]
+position = Vector2(8.000001, 32.000004)
+rotation = 1.4606602
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.31967974
+
+[node name="AnimatedHands2" type="AnimatedSprite2D" parent="." unique_id=1912333413]
+position = Vector2(-9.536743e-07, 256.00003)
+rotation = 1.8146312
+scale = Vector2(-1.6453009, 1.523367)
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.38330084
+
+[node name="AnimatedHands3" type="AnimatedSprite2D" parent="." unique_id=1656576168]
+position = Vector2(360, 448)
+rotation = -0.5156946
+scale = Vector2(0.9684475, 1.0407726)
+skew = 0.12555242
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.07980058
+
+[node name="AnimatedHands4" type="AnimatedSprite2D" parent="." unique_id=1951689881]
+position = Vector2(360, 272.00003)
+rotation = -1.8916395
+scale = Vector2(0.6425823, 1.403639)
+skew = 0.12555242
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.36964402
+
+[node name="AnimatedHands5" type="AnimatedSprite2D" parent="." unique_id=631671437]
+position = Vector2(343.99997, 40.000004)
+rotation = -2.3815672
+scale = Vector2(-1.8787047, 1.1787063)
+skew = 0.12555242
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.6446893
+
+[node name="AnimatedHands6" type="AnimatedSprite2D" parent="." unique_id=1995895793]
+position = Vector2(23.99997, 456.00006)
+rotation = 0.061610222
+scale = Vector2(-1.8059847, 0.7585688)
+skew = 0.12555242
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.48261395
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
