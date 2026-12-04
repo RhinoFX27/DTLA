@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://23aj3psbtalc" path="res://Keychains/Scripts/charm_reward_option.gd" id="1_4s34s"]
 [ext_resource type="Shader" uid="uid://igja7up0fidr" path="res://Game Management/dither_shader.gdshader" id="1_m14so"]
 [ext_resource type="Texture2D" uid="uid://7o770oj5pp23" path="res://Keychains/Sprites/dtla_charm_placeholder.png" id="2_dpunb"]
+[ext_resource type="Texture2D" uid="uid://b5xp2qfeuchk0" path="res://Keychains/Sprites/Overlay/Charm_background.png" id="3_bkh8t"]
 [ext_resource type="Material" uid="uid://btkfelxgc0aoc" path="res://Game Management/dither_wavy_material_light.tres" id="3_vh6m3"]
 [ext_resource type="FontFile" uid="uid://ci4slnng28qq6" path="res://Game Management/ProtestRevolution-Regular.ttf" id="4_m14so"]
 
@@ -26,7 +27,16 @@ offset_bottom = 40.0
 size_flags_vertical = 4
 script = ExtResource("1_4s34s")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1099193715]
+layout_mode = 0
+offset_left = -8.0
+offset_right = 360.0
+offset_bottom = 480.0
+texture = ExtResource("3_bkh8t")
+expand_mode = 1
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1433492596]
+visible = false
 material = SubResource("ShaderMaterial_bkh8t")
 layout_mode = 1
 anchors_preset = 15
@@ -35,6 +45,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.46016616, 0.4188402, 0.602684, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=584317641]
+visible = false
+material = SubResource("ShaderMaterial_bkh8t")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 77.0
+offset_top = 5.0
+offset_right = -75.0
+offset_bottom = -267.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37254903, 0.11764706, 0.57254905, 0.4509804)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1336860377]
 layout_mode = 1
@@ -49,6 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CharmSprite" type="TextureRect" parent="VBoxContainer" unique_id=1056541526]
+self_modulate = Color(1.3479786, 1.3479786, 1.3479786, 0.5647059)
 material = ExtResource("3_vh6m3")
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
@@ -61,8 +87,11 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 10
 mouse_filter = 1
+theme_override_colors/default_color = Color(0.5803922, 0.32941177, 0.8039216, 1)
 theme_override_colors/font_outline_color = Color(0.22783163, 5.484499e-05, 0.24353239, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/outline_size = 5
 theme_override_fonts/normal_font = ExtResource("4_m14so")
 theme_override_font_sizes/normal_font_size = 36
 text = "Charm Name"
@@ -74,8 +103,13 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
+theme_override_colors/default_color = Color(0.855064, 0.76400805, 0.96162695, 1)
 theme_override_colors/font_outline_color = Color(0.22783163, 5.484499e-05, 0.24353239, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 7
+theme_override_constants/outline_size = 4
+theme_override_constants/text_highlight_h_padding = 5
+theme_override_constants/text_highlight_v_padding = 5
 theme_override_fonts/normal_font = ExtResource("4_m14so")
 theme_override_font_sizes/normal_font_size = 24
 text = "Charm Description"

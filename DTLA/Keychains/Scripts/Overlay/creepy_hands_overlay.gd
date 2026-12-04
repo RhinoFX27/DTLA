@@ -33,6 +33,7 @@ func _process(delta: float) -> void:
 		time_since -= time_between_hands
 		var hand = hand_array.pick_random()
 		hand.visible = !hand.visible
+		hand_array.pick_random().visible = true
 
 
 func _on_mouse_entered() -> void:

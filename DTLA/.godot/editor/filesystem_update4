@@ -5,3 +5,7 @@ res://Keychains/Scripts/Overlay/creepy_hands_overlay.gd
 res://Keychains/Scenes/charm_selection_screen.tscn
 res://Keychains/Scripts/charm_reward_option.gd
 res://Keychains/Scripts/charm_selection_screen.gd
+res://Main Menu/Main_Menu.tscn
+res://Keychains/Scenes/charm_reward_option.tscn
+res://Game Management/dither_wavy_material_light.tres
+res://Keychains/Scripts/Overlay/haunt_ring.gd

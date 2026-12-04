@@ -3,7 +3,7 @@ extends CanvasLayer
 const REWARD_OPTION_SCENE = preload("res://Keychains/Scenes/charm_reward_option.tscn")
 const HANDS_OVERLAY_SCENE = preload("res://Keychains/Scenes/Overlay/creepy_hands_overlay.tscn")
 
-@onready var options_container: HBoxContainer = $Control/Panel/HBoxContainer
+@onready var options_container: HBoxContainer = $Control/HBoxContainer
 @onready var charm_database = load("res://Keychains/Scripts/charm_database.gd")
 var charm_holder: Node2D = null
 
