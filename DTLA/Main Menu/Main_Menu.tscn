@@ -131,7 +131,6 @@ scale = Vector2(2.1857142, 2.1857142)
 texture = ExtResource("12_n1tvn")
 
 [node name="Vignette" type="Node2D" parent="." unique_id=499315503]
-visible = false
 position = Vector2(960, 540)
 script = ExtResource("13_hgebd")
 animation_time = 5.0

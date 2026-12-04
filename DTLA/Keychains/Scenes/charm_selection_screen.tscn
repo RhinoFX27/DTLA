@@ -1,9 +1,180 @@
 [gd_scene format=3 uid="uid://mkwxcffjk21f"]
 
 [ext_resource type="Script" uid="uid://domy4etr1dysp" path="res://Keychains/Scripts/charm_selection_screen.gd" id="1_yy5sb"]
+[ext_resource type="Script" uid="uid://c7e58e4xwdt86" path="res://Main Menu/Scripts/eyes.gd" id="2_1tdr6"]
+[ext_resource type="Script" uid="uid://18jpha11ws4n" path="res://Main Menu/Scripts/vignette.gd" id="2_sffsy"]
+[ext_resource type="Material" uid="uid://brlk72ut4ywfp" path="res://Game Management/dither_wavy_material.tres" id="3_5d10i"]
+[ext_resource type="Texture2D" uid="uid://dixkfvbgsjuut" path="res://Main Menu/Sprites/QuickVignette.png" id="3_qbcv7"]
+[ext_resource type="Texture2D" uid="uid://hdgasdwjqbtx" path="res://Main Menu/Sprites/EyeBack.png" id="4_n8p72"]
+[ext_resource type="Texture2D" uid="uid://b1q0bywejskhu" path="res://Main Menu/Sprites/EyeFront.png" id="5_q3ako"]
+[ext_resource type="Texture2D" uid="uid://mpoty4mawar3" path="res://Keychains/Sprites/Overlay/Haunting_Ring_1.png" id="6_dvhp5"]
+[ext_resource type="Script" uid="uid://citefh05hji37" path="res://Keychains/Scripts/Overlay/haunt_ring.gd" id="7_vaoxi"]
+[ext_resource type="Texture2D" uid="uid://dtbmc8oksimk4" path="res://Keychains/Sprites/Overlay/Haunting_Ring_2.png" id="8_necry"]
+[ext_resource type="Texture2D" uid="uid://m7w11ftrwh7g" path="res://Keychains/Sprites/Overlay/Haunting_Ring_3.png" id="9_x01ia"]
 
 [node name="CharmSelectionScreen" type="CanvasLayer" unique_id=229337167]
 script = ExtResource("1_yy5sb")
+
+[node name="Decoration" type="Node2D" parent="." unique_id=624879936]
+
+[node name="Eyes" type="Node2D" parent="Decoration" unique_id=694932094]
+position = Vector2(248, 984)
+rotation = 0.4844431
+script = ExtResource("2_1tdr6")
+
+[node name="EyeBack" type="Sprite2D" parent="Decoration/Eyes" unique_id=1238704704]
+material = ExtResource("3_5d10i")
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("4_n8p72")
+
+[node name="EyeFront" type="Sprite2D" parent="Decoration/Eyes" unique_id=1418688634]
+material = ExtResource("3_5d10i")
+position = Vector2(-1, 5)
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("5_q3ako")
+
+[node name="Eyes2" type="Node2D" parent="Decoration" unique_id=21669649]
+position = Vector2(648.00006, 48.000008)
+rotation = 0.48444313
+scale = Vector2(1.7899014, 1.7899014)
+script = ExtResource("2_1tdr6")
+
+[node name="EyeBack" type="Sprite2D" parent="Decoration/Eyes2" unique_id=483411626]
+material = ExtResource("3_5d10i")
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("4_n8p72")
+
+[node name="EyeFront" type="Sprite2D" parent="Decoration/Eyes2" unique_id=324739706]
+material = ExtResource("3_5d10i")
+position = Vector2(-1, 5)
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("5_q3ako")
+
+[node name="Eyes3" type="Node2D" parent="Decoration" unique_id=664790795]
+position = Vector2(1608, 960)
+rotation = 2.4805014
+scale = Vector2(2.0366733, -1.7899015)
+script = ExtResource("2_1tdr6")
+
+[node name="EyeBack" type="Sprite2D" parent="Decoration/Eyes3" unique_id=329004034]
+material = ExtResource("3_5d10i")
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("4_n8p72")
+
+[node name="EyeFront" type="Sprite2D" parent="Decoration/Eyes3" unique_id=1829391661]
+material = ExtResource("3_5d10i")
+position = Vector2(-1, 5)
+scale = Vector2(2.1714442, 2.171444)
+texture = ExtResource("5_q3ako")
+
+[node name="ColorRect" type="ColorRect" parent="Decoration" unique_id=1697620786]
+offset_right = 344.0
+offset_bottom = 928.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Decoration" unique_id=1890122809]
+offset_left = 344.0
+offset_top = 176.0
+offset_right = 1200.0
+offset_bottom = 920.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Decoration" unique_id=1859114025]
+offset_left = 1000.0
+offset_top = -240.0
+offset_right = 2128.0
+offset_bottom = 904.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Decoration" unique_id=1653819765]
+offset_left = 432.0
+offset_top = 488.0
+offset_right = 1232.0
+offset_bottom = 1632.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Decoration" unique_id=458097641]
+offset_left = -128.0
+offset_top = 800.0
+offset_right = 64.0
+offset_bottom = 1192.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="Decoration" unique_id=1176325729]
+offset_left = 352.0
+offset_top = 1048.0
+offset_right = 544.0
+offset_bottom = 1248.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Decoration" unique_id=1959072670]
+offset_left = -80.0
+offset_top = 768.0
+offset_right = 112.0
+offset_bottom = 968.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Decoration" unique_id=942735997]
+offset_left = 1080.0
+offset_top = 1032.0
+offset_right = 1272.0
+offset_bottom = 1232.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Decoration" unique_id=1304307910]
+offset_left = 1440.0
+offset_top = 728.0
+offset_right = 1632.0
+offset_bottom = 928.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Decoration" unique_id=1096338428]
+offset_left = 944.0
+offset_top = 120.0
+offset_right = 1136.0
+offset_bottom = 320.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect11" type="ColorRect" parent="Decoration" unique_id=1633700483]
+offset_left = 672.0
+offset_top = 111.999985
+offset_right = 864.0
+offset_bottom = 312.0
+rotation = 0.6274915
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect12" type="ColorRect" parent="Decoration" unique_id=2062879706]
+offset_left = 127.99994
+offset_top = 696.0
+offset_right = 319.99994
+offset_bottom = 896.0
+rotation = 0.6274915
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect13" type="ColorRect" parent="Decoration" unique_id=6635860]
+offset_left = 1872.0
+offset_top = 1008.0
+offset_right = 2064.0
+offset_bottom = 1208.0
+rotation = 0.6274915
+color = Color(0, 0, 0, 1)
+
+[node name="HauntRing1" type="Sprite2D" parent="Decoration" unique_id=92849723]
+position = Vector2(520, 119.999985)
+scale = Vector2(0.72653955, 0.72653955)
+texture = ExtResource("6_dvhp5")
+script = ExtResource("7_vaoxi")
+
+[node name="HauntRing2" type="Sprite2D" parent="Decoration" unique_id=2076012207]
+position = Vector2(272, 1040)
+texture = ExtResource("8_necry")
+script = ExtResource("7_vaoxi")
+
+[node name="HauntRing3" type="Sprite2D" parent="Decoration" unique_id=1336315739]
+position = Vector2(1544, 1032)
+scale = Vector2(1.24, 1.24)
+texture = ExtResource("9_x01ia")
+script = ExtResource("7_vaoxi")
 
 [node name="Control" type="Control" parent="." unique_id=1260425568]
 layout_mode = 3
@@ -13,34 +184,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundBlur" type="ColorRect" parent="Control" unique_id=679642741]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=383087468]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 176.0
+offset_right = -40.0
+offset_bottom = -176.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.06469653, 0.06469653, 0.06469653, 0.30588236)
+theme_override_constants/separation = 125
+alignment = 1
 
 [node name="Panel" type="Panel" parent="Control" unique_id=2049608833]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -595.0
-offset_top = -310.0
-offset_right = 595.0
-offset_bottom = 310.0
+offset_left = -920.0
+offset_top = -364.0
+offset_right = 920.0
+offset_bottom = 364.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/Panel" unique_id=383087468]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
+[node name="Vignette" type="Node2D" parent="." unique_id=958999317]
+position = Vector2(960, 540)
+script = ExtResource("2_sffsy")
+animation_time = 5.0
+
+[node name="VignetteSprite" type="Sprite2D" parent="Vignette" unique_id=640760878]
+scale = Vector2(1.7407407, 1.7407408)
+texture = ExtResource("3_qbcv7")
