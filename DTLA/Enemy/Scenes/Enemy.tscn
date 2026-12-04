@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://bdj6r5jufijx5"]
 
 [ext_resource type="Texture2D" uid="uid://smxpdhxjlvkg" path="res://Enemy/Sprites/bothimg.png" id="1_tvk16"]
-[ext_resource type="Script" uid="uid://jwfo1hepcgcr" path="res://Enemy/Scenes/enamy.gd" id="2_13luo"]
+[ext_resource type="Script" uid="uid://jwfo1hepcgcr" path="res://Enemy/Scripts/enamy.gd" id="2_13luo"]
 [ext_resource type="Texture2D" uid="uid://bgr2g21c057wa" path="res://UI/Sprites/SanityBarUnder.png" id="3_4t328"]
 [ext_resource type="Texture2D" uid="uid://b40lkd8ccntsb" path="res://UI/Sprites/SanityBarOver.png" id="4_y50tm"]
 [ext_resource type="Texture2D" uid="uid://bqx1dkil5olh0" path="res://UI/Sprites/SanityBarFill.png" id="5_4g484"]
-[ext_resource type="Script" uid="uid://r2h8k6tspngq" path="res://Enemy/Scenes/healthbar.gd" id="6_y50tm"]
+[ext_resource type="Script" uid="uid://r2h8k6tspngq" path="res://Enemy/Scripts/healthbar.gd" id="6_y50tm"]
 
 [sub_resource type="Animation" id="Animation_13luo"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("animation/Bothimg:frame")
+tracks/0/path = NodePath("Bothimg:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -27,7 +27,7 @@ resource_name = "hit"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("animation/Bothimg:frame")
+tracks/0/path = NodePath("Bothimg:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -46,24 +46,17 @@ _data = {
 [node name="Enemy" type="Node2D" unique_id=2063182741]
 script = ExtResource("2_13luo")
 
-[node name="animation" type="Node" parent="." unique_id=902609094]
-
-[node name="Bothimg" type="Sprite2D" parent="animation" unique_id=391358906]
+[node name="Bothimg" type="Sprite2D" parent="." unique_id=391358906]
 texture_filter = 1
 texture = ExtResource("1_tvk16")
 hframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="animation/Bothimg" unique_id=1519469985]
-root_node = NodePath("../../..")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Bothimg" unique_id=1519469985]
+root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_iqnon")
 speed_scale = 2.5
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1293920436]
-visible = false
-
-[node name="healthbar" type="Node" parent="." unique_id=87831499]
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="healthbar" unique_id=1648112336]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Bothimg" unique_id=1648112336]
 anchors_preset = -1
 offset_left = 112.0
 offset_top = -152.0

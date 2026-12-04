@@ -1,5 +1,23 @@
 res://Enemy/Scenes/Enemy.tscn
-res://Game Management/dither_wavy_shader.gdshader
 res://Game Management/dither_shader.gdshader
+res://Game Management/dither_wavy_shader.gdshader
 res://Enemy/Scenes/enamy.gd
 res://Enemy/Scenes/healthbar.gd
+res://Enemy/Scripts/enamy.gd
+res://Enemy/Scripts/healthbar.gd
+res://Enemy/Scripts/alex.gd
+res://Enemy/Scripts/a_guy.gd
+res://Enemy/Scripts/big_jimmy.gd
+res://Enemy/Scripts/big_tarry.gd
+res://Enemy/Scripts/black.gd
+res://Enemy/Scripts/club.gd
+res://Enemy/Scripts/dimoen.gd
+res://Enemy/Scripts/good_luck.gd
+res://Enemy/Scripts/heart.gd
+res://Enemy/Scripts/how.gd
+res://Enemy/Scripts/red.gd
+res://Enemy/Scripts/spade.gd
+res://Enemy/Scripts/the_eye.gd
+res://Enemy/Scripts/the_orical.gd
+res://Enemy/Scripts/timmy.gd
+res://Enemy/Scripts/tony.gd
