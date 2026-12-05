@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://belvm77225t2m"]
 
-[ext_resource type="Texture2D" uid="uid://1c5sqgjvusus" path="res://Card Stuff/Sprites/Player Card Sprites/card_placeholder_dtla.png" id="1_kikvd"]
 [ext_resource type="Script" uid="uid://bbxq81ibqj15q" path="res://Card Stuff/Player Deck/Scripts/Card.gd" id="1_rjlel"]
-[ext_resource type="Texture2D" uid="uid://c5ttjp8fb6apy" path="res://Card Stuff/Sprites/Player Card Sprites/card_back_placeholder_dtla.png" id="3_cmq3b"]
+[ext_resource type="Texture2D" uid="uid://cs2l5fktysg6c" path="res://Card Stuff/Sprites/Player Card Sprites/Card Art/dtla_card_art_placeholder.png" id="2_lvhfi"]
+[ext_resource type="Texture2D" uid="uid://crqohjsggsxtn" path="res://Card Stuff/Sprites/Player Card Sprites/dtla_card_art_border.png" id="2_mi2f0"]
+[ext_resource type="Texture2D" uid="uid://da6hag4uiw7pu" path="res://Card Stuff/Sprites/Player Card Sprites/dtla_card_template_one.png" id="2_s4655"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(250, 350)
@@ -60,7 +61,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("CardImage:z_index")
+tracks/4/path = NodePath("CardTemplate:z_index")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -72,7 +73,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("CardImage:scale")
+tracks/5/path = NodePath("CardTemplate:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -135,7 +136,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("CardImage:z_index")
+tracks/4/path = NodePath("CardTemplate:z_index")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -147,7 +148,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("CardImage:scale")
+tracks/5/path = NodePath("CardTemplate:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -168,9 +169,16 @@ position = Vector2(96, 960)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_rjlel")
 
-[node name="CardImage" type="Sprite2D" parent="." unique_id=709732044]
+[node name="CardTemplate" type="Sprite2D" parent="." unique_id=709732044]
 z_index = -1
-texture = ExtResource("1_kikvd")
+texture = ExtResource("2_s4655")
+
+[node name="CardArt" type="Sprite2D" parent="CardTemplate" unique_id=565731378]
+position = Vector2(0, -52)
+texture = ExtResource("2_lvhfi")
+
+[node name="CardArtBorder" type="Sprite2D" parent="CardTemplate" unique_id=26897601]
+texture = ExtResource("2_mi2f0")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1989800350]
 
@@ -200,7 +208,6 @@ horizontal_alignment = 1
 libraries/ = SubResource("AnimationLibrary_cmq3b")
 
 [node name="CardBackImage" type="Sprite2D" parent="." unique_id=547835707]
-texture = ExtResource("3_cmq3b")
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
