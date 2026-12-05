@@ -188,10 +188,10 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Name" type="RichTextLabel" parent="." unique_id=365972291]
 modulate = Color(0, 0, 0, 0)
-offset_left = -115.0
-offset_top = -154.0
-offset_right = 114.0
-offset_bottom = -126.0
+offset_left = -104.0
+offset_top = -164.0
+offset_right = 104.0
+offset_bottom = -116.0
 text = "Name Area"
 horizontal_alignment = 1
 
