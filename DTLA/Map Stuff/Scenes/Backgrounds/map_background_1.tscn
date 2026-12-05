@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bgixgwv4pmlg3"]
+
+[ext_resource type="Script" uid="uid://cnf3nvdv86mog" path="res://Map Stuff/Scenes/Backgrounds/background.gd" id="1_h0v3u"]
+[ext_resource type="Texture2D" uid="uid://dvio5qqs6m0xx" path="res://Map Stuff/Sprites/Backgrounds/BG_Eyes_Back1.png" id="2_b2iw0"]
+[ext_resource type="Texture2D" uid="uid://cov0euo2agrcm" path="res://Map Stuff/Sprites/Backgrounds/BG_Eyes_1.png" id="3_lsa5l"]
+[ext_resource type="Script" uid="uid://cd53tvu7hk0sh" path="res://Map Stuff/Scripts/map_eyes.gd" id="3_nxldn"]
+[ext_resource type="Texture2D" uid="uid://4r3qmrqaf0fa" path="res://Map Stuff/Sprites/Backgrounds/BG_Eyes_Front1.png" id="4_sdjff"]
+[ext_resource type="Shader" uid="uid://cn65x6n1hmoc0" path="res://Map Stuff/Resources/testglow.gdshader" id="5_b2iw0"]
+[ext_resource type="Texture2D" uid="uid://dcwbjuvsxg2c8" path="res://Map Stuff/Sprites/Backgrounds/Hands1_1(1).png" id="7_nxldn"]
+[ext_resource type="Texture2D" uid="uid://dyguinpxewxv3" path="res://Map Stuff/Sprites/Backgrounds/Hands1_2(1).png" id="8_corfs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nxldn"]
+shader = ExtResource("5_b2iw0")
+shader_parameter/glow_color = Color(0.45, 0, 1, 1)
+shader_parameter/min_radius = 0.4
+shader_parameter/max_radius = 0.7
+shader_parameter/pulse_speed = 1.5
+shader_parameter/edge_softness = 0.5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sbf4i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_nxldn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_corfs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="MapBackground1" type="Node2D" unique_id=1796615479]
+script = ExtResource("1_h0v3u")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=30340938]
+layer = -1
+
+[node name="Glow" type="ColorRect" parent="CanvasLayer" unique_id=1289247367]
+material = SubResource("ShaderMaterial_nxldn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BG Elements" type="Node2D" parent="." unique_id=267670814]
+
+[node name="Eyes" type="Node2D" parent="BG Elements" unique_id=1913403847]
+script = ExtResource("3_nxldn")
+
+[node name="Back" type="Sprite2D" parent="BG Elements/Eyes" unique_id=2104880469]
+position = Vector2(-39, -536)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_b2iw0")
+
+[node name="EyeBack" type="Sprite2D" parent="BG Elements/Eyes" unique_id=1757728178]
+position = Vector2(-8, -412)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_lsa5l")
+
+[node name="Front" type="Sprite2D" parent="BG Elements/Eyes" unique_id=928822926]
+position = Vector2(-40, -520)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_sdjff")
+
+[node name="Hands1" type="AnimatedSprite2D" parent="BG Elements" unique_id=486479609]
+position = Vector2(-776, 384)
+sprite_frames = SubResource("SpriteFrames_sbf4i")
+autoplay = "default"
+frame = 1
+frame_progress = 0.2673776
+
+[node name="Hands2" type="AnimatedSprite2D" parent="BG Elements" unique_id=85846864]
+position = Vector2(-888, 336)
+rotation = -0.47996557
+scale = Vector2(0.7948715, 0.7948715)
+sprite_frames = SubResource("SpriteFrames_sbf4i")
+autoplay = "default"
+frame = 1
+frame_progress = 0.2673776
+
+[node name="Hands3" type="AnimatedSprite2D" parent="BG Elements" unique_id=892941056]
+position = Vector2(-776, 535.99994)
+rotation = 0.37175512
+scale = Vector2(0.79487157, 0.79487157)
+sprite_frames = SubResource("SpriteFrames_sbf4i")
+autoplay = "default"
+frame = 1
+frame_progress = 0.2673776
+
+[node name="Hands4" type="AnimatedSprite2D" parent="BG Elements" unique_id=137245580]
+position = Vector2(792.00006, -376)
+rotation = -2.099631
+sprite_frames = SubResource("SpriteFrames_sbf4i")
+autoplay = "default"
+frame_progress = 0.96329147
+flip_h = true
+
+[node name="Hands5" type="AnimatedSprite2D" parent="BG Elements" unique_id=1636284461]
+position = Vector2(704, -456.00006)
+rotation = -1.4503686
+scale = Vector2(0.64162475, 0.64162475)
+sprite_frames = SubResource("SpriteFrames_sbf4i")
+autoplay = "default"
+frame_progress = 0.40882406
+flip_h = true
+
+[node name="Hands6" type="AnimatedSprite2D" parent="BG Elements" unique_id=1471715155]
+position = Vector2(888.0001, -479.99997)
+rotation = -2.8291788
+scale = Vector2(0.6416247, 0.6416247)
+sprite_frames = SubResource("SpriteFrames_sbf4i")
+autoplay = "default"
+frame_progress = 0.40882406
+flip_h = true

@@ -11,7 +11,6 @@ var sanity: int:
 		return GlobalRunManager.player_current_sanity
 	set(value):
 		GlobalRunManager.player_current_sanity = value
-var enemy_health = 50
 var column_one
 var column_two
 var column_three
@@ -27,6 +26,8 @@ var indicators
 var turns_of_invuln = 0
 var player_turn = false
 
+@onready var enemy: Enemy = get_tree().get_first_node_in_group("Enemy")
+
 # Various variable asignments.
 func _ready() -> void:
 	deck_database_reference = preload("res://Card Stuff/card_database.gd")
@@ -39,7 +40,6 @@ func _ready() -> void:
 	$"Text Boxes/Row2Score".text = "0"
 	$"Text Boxes/Row3Score".text = "0"
 	$"Text Boxes/SanityCount".text = "Sanity: " + str(sanity)
-	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
 	
 	column_one = [grid_array[0], grid_array[3], grid_array[6]]
 	column_two = [grid_array[1], grid_array[4], grid_array[7]]
@@ -228,7 +228,7 @@ func score_blackjacks():
 			lines_to_clear.append(line)
 			blackjacks_scored.append(line)
 		elif calculate_line_score(line) > 21:
-			damage_delt += BUST_DAMAGE
+			damage_delt += enemy.get_bust_damage()
 			lines_to_clear.append(line)
 	deal_damage_to_player(damage_delt)
 	
@@ -264,24 +264,19 @@ func update_sanity():
 # Deals damage to enemy.
 # Takes a line scored for charm reasons.
 func deal_damage_to_enemy(damage, line_scored):
+	
+	var enemy_recieve_damage = enemy.calculate_base_line_damage(line_scored)
 	for charm in $"Player Objects/CharmHolder".charms_instantiated:
 		if charm.modifies_damage:
 			var modifier_damage = charm.ability_script.trigger_ability(line_scored)
 			if modifier_damage != 0:
 				charm.flash_activation()
-			damage += modifier_damage
-	enemy_health -= damage
-	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
-	update_enemy_health()
+			enemy_recieve_damage += modifier_damage
+	enemy.take_damage(enemy_recieve_damage)
 
-# Updates the enemy health text box.
-func update_enemy_health():
-	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
 
 func deal_damage_to_enemy_direct(damage):
-	enemy_health -= damage
-	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
-	update_enemy_health()
+	enemy.take_damage(damage)
 
 # Changes the suit of a card to a new suit.
 func change_card_suit(card, new_suit):

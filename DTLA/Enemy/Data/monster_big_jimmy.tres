@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://comb1i8esqsn3"]
+
+[ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_8xkos"]
+[ext_resource type="Texture2D" uid="uid://be5iqb4ht34qy" path="res://Enemy/Sprites/monster_jimmy.png" id="2_8xkos"]
+
+[resource]
+script = ExtResource("1_8xkos")
+monster_name = "Big Jimmy"
+sprite_texture = ExtResource("2_8xkos")
+max_hp = 500
+weaknesses = Array[String](["2", "4", "6", "8", "10"])
+resistances = Array[String](["A", "3", "5", "7", "9"])
+bust_damage = 35
+vulnerable_stacks = 4
+weakened_stacks = 5
+metadata/_custom_type_script = "uid://c2qkc8nwgnyjs"

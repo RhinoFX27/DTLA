@@ -1,14 +1,14 @@
 Sprite2D
+Control
+Node
 Node2D
 ColorRect
 TextureRect
 AnimatedSprite2D
 TextureProgressBar
-Node
 Camera2D
 AnimationPlayer
 CanvasLayer
 Label
 RichTextLabel
 VBoxContainer
-TextureButton
