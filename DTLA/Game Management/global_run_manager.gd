@@ -4,6 +4,7 @@ signal sanity_changed()
 signal sanity_lost(amount: int)
 
 const BASE_MAX_SANITY = 100
+const MONSTER_POOL = preload("res://Enemy/Scripts/monster_database.gd")
 
 # Player inventory for the current run
 var owned_charms: Array[String] = []
@@ -25,10 +26,19 @@ var player_current_sanity: int = BASE_MAX_SANITY:
 		_check_charms_activate_from_damage()
 		sanity_changed.emit()
 
+var current_monster: MonsterData = null
+
+func select_standard_monster():
+	current_monster = MONSTER_POOL.get_random_standard()
+
+func select_elite_monster():
+	current_monster = MONSTER_POOL.get_random_elite()
+
 
 # Reset to game start
 func reset_run() -> void:
 	owned_charms = []
+	current_monster = null
 	player_max_sanity = BASE_MAX_SANITY
 	player_current_sanity = BASE_MAX_SANITY
 	SecretStrikeCharm.is_used = false

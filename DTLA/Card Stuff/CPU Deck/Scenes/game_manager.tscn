@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cgw27854dccfk" path="res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn" id="20_crpsq"]
 [ext_resource type="PackedScene" uid="uid://d023dleygkji5" path="res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn" id="21_w1li6"]
 [ext_resource type="PackedScene" uid="uid://18cqmlhqyttt" path="res://UI/Scenes/sanity_bar.tscn" id="22_gocr6"]
+[ext_resource type="PackedScene" uid="uid://bdj6r5jufijx5" path="res://Enemy/Scenes/Enemy.tscn" id="24_mivt4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
 animations = [{
@@ -548,6 +549,11 @@ position = Vector2(248, 680)
 [node name="UI_Bars" type="Node" parent="." unique_id=996993043]
 
 [node name="SanityBar" parent="UI_Bars" unique_id=489346415 instance=ExtResource("22_gocr6")]
+
+[node name="Monster" type="Node" parent="." unique_id=281602277]
+
+[node name="Enemy" parent="Monster" unique_id=2063182741 instance=ExtResource("24_mivt4")]
+position = Vector2(1743, 172)
 
 [connection signal="LINE_CARD_DRAGGED" from="CardManager" to="." method="_on_card_manager_line_card_dragged"]
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]

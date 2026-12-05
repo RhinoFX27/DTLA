@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://c6ix1o0p7pkwh"]
+
+[ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_hcw17"]
+[ext_resource type="Texture2D" uid="uid://dunsk0mw4x3k4" path="res://Enemy/Sprites/monster_black.png" id="2_hcw17"]
+
+[resource]
+script = ExtResource("1_hcw17")
+monster_name = "Black"
+sprite_texture = ExtResource("2_hcw17")
+max_hp = 130
+weaknesses = Array[String](["spade", "club"])
+resistances = Array[String](["heart", "diamond"])
+vulnerable_stacks = 4
+weakened_stacks = 2
+metadata/_custom_type_script = "uid://c2qkc8nwgnyjs"

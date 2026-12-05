@@ -11,7 +11,3 @@ menu_scene_path = "uid://b6ph3ivcjiii2"
 [node name="DialoguePlayer" parent="." unique_id=430048304 instance=ExtResource("1_tc88v")]
 
 [node name="Main_v2" parent="." unique_id=1840444863 instance=ExtResource("2_0d8f3")]
-
-[node name="EnemyVisuals" type="Node2D" parent="." unique_id=2012965858]
-
-[node name="EnemySprite" type="Sprite2D" parent="EnemyVisuals" unique_id=566650517]
