@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c0oivr0p4e022"]
+
+[ext_resource type="Script" uid="uid://cyxmm02nfm54g" path="res://Map Stuff/Scripts/map_room.gd" id="1_fmxb3"]
+[ext_resource type="Script" uid="uid://dng2j85kqwun3" path="res://Map Stuff/Scripts/map_door.gd" id="2_ki6qd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fmxb3"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[node name="MapRoom" type="Node2D" unique_id=1840721508]
+script = ExtResource("1_fmxb3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=116736697]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1850921124]
+polygon = PackedVector2Array(-100, -100, 100, -100, 100, 100, -100, 100)
+
+[node name="Interior" type="Sprite2D" parent="." unique_id=1925561813]
+scale = Vector2(0.4, 0.4)
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=954787101]
+
+[node name="Door" type="Line2D" parent="." unique_id=161580718]
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("2_ki6qd")
+open_deg = -90
+metadata/_custom_type_script = "uid://dng2j85kqwun3"
+
+[node name="Name" type="Label" parent="." unique_id=573495838]
+offset_left = -96.0
+offset_top = 26.0
+offset_right = 289.00006
+offset_bottom = 81.0
+scale = Vector2(0.5, 0.5)
+label_settings = SubResource("LabelSettings_fmxb3")
+horizontal_alignment = 1

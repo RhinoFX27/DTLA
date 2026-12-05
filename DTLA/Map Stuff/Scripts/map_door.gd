@@ -5,7 +5,7 @@ class_name MapDoor
 @export var closed_deg: int
 
 func swing_open() -> void:
-	var target = deg_to_rad(open_deg)
+	var target = deg_to_rad(90)
 	var tween = create_tween()
 	
 	tween.tween_property(self, "rotation_degrees", open_deg, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -14,7 +14,7 @@ func swing_open() -> void:
 	return
 
 func swing_closed() -> void:
-	var target = deg_to_rad(closed_deg)
+	var target = deg_to_rad(0)
 	var tween = create_tween()
 	
 	tween.tween_property(self, "rotation_degrees", closed_deg, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

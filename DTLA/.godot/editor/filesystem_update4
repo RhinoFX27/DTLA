@@ -1,6 +1,4 @@
-res://Enemy/Scenes/Enemy.tscn
-res://Game Management/dither_shader.gdshader
-res://Game Management/dither_wavy_shader.gdshader
-res://Enemy/Scripts/healthbar.gd
-res://Enemy/Scripts/Enemy.gd
 res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Game Management/dither_wavy_shader.gdshader
+res://Game Management/dither_shader.gdshader
+res://Map Stuff/Scripts/map_master.gd
