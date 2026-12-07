@@ -77,8 +77,6 @@ func start_timer(time):
 
 # Adds card to a slot in the grid.
 func add_card_to_slot(card, position, new_card):
-	#cpu_deck_reference.cards_in_grid.append(card)
-	#cpu_deck_reference.cpu_deck[0].erase(card)
 	position.card_in_slot = true
 	position.card_in_slot_info = card
 	animate_card_to_position(card, position.position, DEFAULT_CARD_MOVE_SPEED)
@@ -92,6 +90,7 @@ func add_card_to_column(card, column):
 		move_line_over(column, true)
 	column[0].slot_value = card.card_value
 	add_card_to_slot(card, column[0], true)
+	$SFX/card_flick.play()
 
 # Add card to a row.
 func add_card_to_row(card, row):
@@ -99,6 +98,7 @@ func add_card_to_row(card, row):
 		move_line_over(row, true)
 	row[0].slot_value = card.card_value
 	add_card_to_slot(card, row[0], true)
+	$SFX/card_flick.play()
 
 # Increment a line.
 func move_line_over(line, card_played):
@@ -108,6 +108,7 @@ func move_line_over(line, card_played):
 		line[2].card_in_slot_info.queue_free()
 		line[2].card_in_slot_info = null
 		line[2].card_in_slot = false
+		$SFX/card_push.play()
 		if card_played:
 			deal_damage_to_player(1)
 	
@@ -191,6 +192,7 @@ func start_turn():
 # This is a pass through for certain functions.
 func draw_card():
 	$"Player Objects/PlayerDeck".draw_card()
+	$SFX/card_flick.play()
 
 func _line_array_to_color_helper(index: int) -> Color:
 	var score = calculate_line_score(line_array[index])
@@ -232,6 +234,9 @@ func score_blackjacks():
 			lines_to_clear.append(line)
 	deal_damage_to_player(damage_delt)
 	
+	if blackjacks_scored.size() != 0:
+		$SFX/blackjack_scored.play()
+	
 	for line in blackjacks_scored:
 		deal_damage_to_enemy(DAMAGE_FOR_BLACKJACK, line)
 	
@@ -252,6 +257,7 @@ func deal_damage_to_player(damage):
 	if turns_of_invuln > 0 and !player_turn:
 		return
 	sanity -= damage
+	$SFX/player_takes_damage.play()
 
 # Heals the player.
 func heal_player(health_gained):
@@ -264,7 +270,6 @@ func update_sanity():
 # Deals damage to enemy.
 # Takes a line scored for charm reasons.
 func deal_damage_to_enemy(damage, line_scored):
-	
 	var enemy_recieve_damage = enemy.calculate_base_line_damage(line_scored)
 	for charm in $"Player Objects/CharmHolder".charms_instantiated:
 		if charm.modifies_damage:
@@ -273,10 +278,11 @@ func deal_damage_to_enemy(damage, line_scored):
 				charm.flash_activation()
 			enemy_recieve_damage += modifier_damage
 	enemy.take_damage(enemy_recieve_damage)
-
+	$SFX/enemy_takes_damage.play()
 
 func deal_damage_to_enemy_direct(damage):
 	enemy.take_damage(damage)
+	$SFX/enemy_takes_damage.play()
 
 # Changes the suit of a card to a new suit.
 func change_card_suit(card, new_suit):
@@ -363,7 +369,6 @@ func _on_spades_to_hearts_pressed() -> void:
 			if point.card_in_slot_info.card_suit == "Spade":
 				change_card_suit(point.card_in_slot_info, "Heart")
 
-
 func _room_entered_charm_check():
 	var charm_holder = $"Player Objects/CharmHolder"
 
@@ -372,7 +377,6 @@ func _room_entered_charm_check():
 			if charm.ability_script and charm.ability_script.has_method("activate_on_enter_room"):
 				if charm.ability_script.activate_on_enter_room(self):
 					charm.flash_activation()
-
 
 func _on_card_manager_line_card_dragged() -> void:
 	for indicator in indicators:

@@ -183,7 +183,6 @@ texture = ExtResource("2_mi2f0")
 [node name="Area2D" type="Area2D" parent="." unique_id=1989800350]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1086079419]
-position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Name" type="RichTextLabel" parent="." unique_id=365972291]

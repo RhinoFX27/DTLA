@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bv4weyn0xqacb"
+path="res://.godot/imported/Card Push.mp3-7f5932bda0836a4dcd4ca3a5f273a043.mp3str"
+
+[deps]
+
+source_file="res://Card Stuff/SFX/Card Push.mp3"
+dest_files=["res://.godot/imported/Card Push.mp3-7f5932bda0836a4dcd4ca3a5f273a043.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

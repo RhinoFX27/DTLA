@@ -24,6 +24,14 @@
 [ext_resource type="PackedScene" uid="uid://d023dleygkji5" path="res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn" id="21_w1li6"]
 [ext_resource type="PackedScene" uid="uid://18cqmlhqyttt" path="res://UI/Scenes/sanity_bar.tscn" id="22_gocr6"]
 [ext_resource type="PackedScene" uid="uid://bdj6r5jufijx5" path="res://Enemy/Scenes/Enemy.tscn" id="24_mivt4"]
+[ext_resource type="AudioStream" uid="uid://cbchelafhcnvk" path="res://Card Stuff/SFX/Ally Takes Damage.mp3" id="25_tihvv"]
+[ext_resource type="AudioStream" uid="uid://clttf5hfbht0u" path="res://Card Stuff/SFX/Blackjack.mp3" id="26_j7w2m"]
+[ext_resource type="AudioStream" uid="uid://db7ltd02hvt0o" path="res://Card Stuff/SFX/Bust.mp3" id="27_uhsq6"]
+[ext_resource type="AudioStream" uid="uid://do5reapai0s4s" path="res://Card Stuff/SFX/Card Flick.mp3" id="28_45k0q"]
+[ext_resource type="AudioStream" uid="uid://bv4weyn0xqacb" path="res://Card Stuff/SFX/Card Push.mp3" id="29_7r4fd"]
+[ext_resource type="AudioStream" uid="uid://bijpy1aq4tfkv" path="res://Card Stuff/SFX/Enemy Takes Damage.mp3" id="30_p5gty"]
+[ext_resource type="AudioStream" uid="uid://c0pww40hgg2yy" path="res://Card Stuff/SFX/Hover.mp3" id="31_4ixiy"]
+[ext_resource type="AudioStream" uid="uid://cqeod82dt1tkg" path="res://Card Stuff/SFX/Select.mp3" id="32_3aoel"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
 animations = [{
@@ -554,6 +562,32 @@ position = Vector2(248, 680)
 
 [node name="Enemy" parent="Monster" unique_id=2063182741 instance=ExtResource("24_mivt4")]
 position = Vector2(1743, 172)
+
+[node name="SFX" type="Node" parent="." unique_id=1235947670]
+
+[node name="player_takes_damage" type="AudioStreamPlayer" parent="SFX" unique_id=1934281506]
+stream = ExtResource("25_tihvv")
+
+[node name="blackjack_scored" type="AudioStreamPlayer" parent="SFX" unique_id=1896090018]
+stream = ExtResource("26_j7w2m")
+
+[node name="bust_scored" type="AudioStreamPlayer" parent="SFX" unique_id=62682765]
+stream = ExtResource("27_uhsq6")
+
+[node name="card_flick" type="AudioStreamPlayer" parent="SFX" unique_id=887693256]
+stream = ExtResource("28_45k0q")
+
+[node name="card_push" type="AudioStreamPlayer" parent="SFX" unique_id=2028362810]
+stream = ExtResource("29_7r4fd")
+
+[node name="enemy_takes_damage" type="AudioStreamPlayer" parent="SFX" unique_id=1159888979]
+stream = ExtResource("30_p5gty")
+
+[node name="hover" type="AudioStreamPlayer" parent="SFX" unique_id=765191113]
+stream = ExtResource("31_4ixiy")
+
+[node name="select" type="AudioStreamPlayer" parent="SFX" unique_id=1412093954]
+stream = ExtResource("32_3aoel")
 
 [connection signal="LINE_CARD_DRAGGED" from="CardManager" to="." method="_on_card_manager_line_card_dragged"]
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]

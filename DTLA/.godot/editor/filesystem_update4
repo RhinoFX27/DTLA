@@ -1,4 +1,6 @@
-res://Card Stuff/Player Deck/Scenes/card.tscn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Game Management/dither_wavy_shader.gdshader
 res://Game Management/dither_shader.gdshader
-res://Card Stuff/card_database.gd
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Card Stuff/Player Deck/Scripts/card_manager.gd
+res://Card Stuff/Player Deck/Scripts/player_deck.gd

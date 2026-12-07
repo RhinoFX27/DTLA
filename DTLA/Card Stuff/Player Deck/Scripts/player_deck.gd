@@ -57,3 +57,4 @@ func draw_card():
 	new_card.name = str(card_database_reference.CARDS[card_drawn][0])
 	$"../PlayerHand".add_card_to_hand(new_card, CARD_DRAW_SPEED)
 	new_card.get_node("AnimationPlayer").play("card_flip")
+	$"../../SFX/card_flick".play()

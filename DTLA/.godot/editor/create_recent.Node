@@ -1,6 +1,8 @@
+AudioStreamPlayer
+Node
+AudioStreamPlayer2D
 Sprite2D
 Control
-Node
 Node2D
 ColorRect
 TextureRect
@@ -10,5 +12,3 @@ Camera2D
 AnimationPlayer
 CanvasLayer
 Label
-RichTextLabel
-VBoxContainer

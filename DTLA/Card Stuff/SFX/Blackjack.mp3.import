@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clttf5hfbht0u"
+path="res://.godot/imported/Blackjack.mp3-bfaab46ac2d5295611522b7069e835c5.mp3str"
+
+[deps]
+
+source_file="res://Card Stuff/SFX/Blackjack.mp3"
+dest_files=["res://.godot/imported/Blackjack.mp3-bfaab46ac2d5295611522b7069e835c5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
