@@ -11,6 +11,8 @@ font_color = Color(0, 0, 0, 1)
 script = ExtResource("1_fmxb3")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=116736697]
+collision_layer = 16
+collision_mask = 16
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1850921124]
 polygon = PackedVector2Array(-100, -100, 100, -100, 100, 100, -100, 100)
