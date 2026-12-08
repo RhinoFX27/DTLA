@@ -1,6 +1,10 @@
-res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Main Menu/Main_Menu.tscn
 res://Game Management/dither_wavy_shader.gdshader
 res://Game Management/dither_shader.gdshader
-res://Card Stuff/CPU Deck/Scripts/game_manager.gd
-res://Enemy/Scripts/Enemy.gd
+res://Main Menu/Scripts/main_menu.gd
+res://Game Management/global_run_manager.gd
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+res://Game Management/task_display.tscn
+res://Game Management/task_display.gd
 res://Enemy/Scenes/Enemy.tscn
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cq80rgwnrgip6" path="res://Main Menu/Sprites/PlayButtonCorrupt.png" id="6_vsuso"]
 [ext_resource type="Script" uid="uid://c7e58e4xwdt86" path="res://Main Menu/Scripts/eyes.gd" id="7_vsuso"]
 [ext_resource type="Texture2D" uid="uid://hdgasdwjqbtx" path="res://Main Menu/Sprites/EyeBack.png" id="8_fnyx7"]
+[ext_resource type="FontFile" uid="uid://ci4slnng28qq6" path="res://Game Management/ProtestRevolution-Regular.ttf" id="9_n1tvn"]
 [ext_resource type="Texture2D" uid="uid://b1q0bywejskhu" path="res://Main Menu/Sprites/EyeFront.png" id="9_vsuso"]
 [ext_resource type="Script" uid="uid://c5r6ouw7bv4m0" path="res://Main Menu/Scripts/mouth.gd" id="10_cj163"]
 [ext_resource type="Texture2D" uid="uid://bvg240lnqlio5" path="res://Main Menu/Sprites/mouthBottom.png" id="11_n604s"]
@@ -96,6 +97,69 @@ offset_right = 1114.0
 offset_bottom = 724.0
 texture_normal = ExtResource("5_fnyx7")
 texture_hover = ExtResource("6_vsuso")
+
+[node name="TutorialOption" type="Control" parent="." unique_id=535320087]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 643.0
+offset_top = 537.0
+offset_right = 1315.0
+offset_bottom = 793.0
+
+[node name="ColorRect" type="ColorRect" parent="TutorialOption" unique_id=1159167767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7047594, 0.3465121, 0.96455795, 1)
+
+[node name="ColorRect" type="ColorRect" parent="TutorialOption/ColorRect" unique_id=1201358849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07063808, 9.239299e-05, 0.16428691, 1)
+
+[node name="TutorialWithButton" type="Button" parent="TutorialOption" unique_id=1579267866]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 74.0
+offset_top = 34.0
+offset_right = -74.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.88359797, 0.81259185, 0.9708435, 1)
+theme_override_colors/font_outline_color = Color(0.42156497, 0.00018669918, 0.4463473, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("9_n1tvn")
+theme_override_font_sizes/font_size = 42
+text = "Play with Tutorial"
+
+[node name="TutorialWithoutButton" type="Button" parent="TutorialOption" unique_id=560197953]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 74.0
+offset_top = 133.0
+offset_right = -74.0
+offset_bottom = 231.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.88359797, 0.81259185, 0.9708435, 1)
+theme_override_colors/font_outline_color = Color(0.42156497, 0.00018669918, 0.4463473, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("9_n1tvn")
+theme_override_font_sizes/font_size = 42
+text = "Play without Tutorial"
 
 [node name="Eyes" type="Node2D" parent="." unique_id=1313485302]
 position = Vector2(189.331, 258.43)

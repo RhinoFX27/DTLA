@@ -1,5 +1,7 @@
 extends Node
 
+signal player_event_tutorial(event_type: String)
+
 const DEFAULT_CARD_MOVE_SPEED = 0.1
 const BUST_DAMAGE = 10
 const DAMAGE_FOR_BLACKJACK = 10
@@ -31,6 +33,7 @@ var player_turn = false
 # Various variable asignments.
 func _ready() -> void:
 	deck_database_reference = preload("res://Card Stuff/card_database.gd")
+	player_event_tutorial.connect(GlobalRunManager._on_player_event_tutorial)
 	
 	grid_array = [$"CPU Objects/CardSlot0", $"CPU Objects/CardSlot1", $"CPU Objects/CardSlot2", $"CPU Objects/CardSlot3", $"CPU Objects/CardSlot4", $"CPU Objects/CardSlot5", $"CPU Objects/CardSlot6", $"CPU Objects/CardSlot7", $"CPU Objects/CardSlot8"]
 	$"Text Boxes/Column1Score".text = "0"
@@ -61,12 +64,13 @@ func _ready() -> void:
 	# UI Visual connections
 	GlobalRunManager.sanity_changed.connect(update_sanity)
 	#GlobalRunManager.sanity_lost.connect($"Text Boxes/SanityLossIndicator".show_damage_popup)
-	
 	buttons = [$Buttons/Column1, $Buttons/Column2, $Buttons/Column3, $Buttons/Row1, $Buttons/Row2, $Buttons/Row3, $Buttons/PassTurn]
 	
 	indicators = [$"Column Identifiers/Column 1 Indicator", $"Column Identifiers/Column 2 Indicator", $"Column Identifiers/Column 3 Indicator", $"Row Identifiers/Row 1 Indicator", $"Row Identifiers/Row 2 Indicator", $"Row Identifiers/Row 3 Indicator"]
+	
 	await start_timer(1.0)
 	_room_entered_charm_check()
+	
 	start_turn()
 
 # A timer function (Mainly to not have to type out as much).
@@ -90,6 +94,7 @@ func add_card_to_column(card, column):
 		move_line_over(column, true)
 	column[0].slot_value = card.card_value
 	add_card_to_slot(card, column[0], true)
+	player_event_tutorial.emit("played_col")
 	$SFX/card_flick.play()
 
 # Add card to a row.
@@ -98,6 +103,7 @@ func add_card_to_row(card, row):
 		move_line_over(row, true)
 	row[0].slot_value = card.card_value
 	add_card_to_slot(card, row[0], true)
+	player_event_tutorial.emit("played_row")
 	$SFX/card_flick.play()
 
 # Increment a line.
@@ -111,6 +117,7 @@ func move_line_over(line, card_played):
 		$SFX/card_push.play()
 		if card_played:
 			deal_damage_to_player(1)
+			player_event_tutorial.emit("push_edge")
 	
 	if line[1].card_in_slot:
 		add_card_to_slot(line[1].card_in_slot_info, line[2], false)
@@ -181,9 +188,10 @@ func start_turn():
 	player_turn = true
 	if turns_of_invuln > 0:
 		turns_of_invuln -= 1
-	for i in range(player_hand_size):
-		await start_timer(0.3)
-		draw_card()
+	if not GlobalRunManager.tutorial_active or GlobalRunManager.tutorial_can_draw_action_cards():
+		for i in range(player_hand_size):
+			await start_timer(0.3)
+			draw_card()
 	await start_timer(1)
 	for button in buttons:
 		button.disabled = false
@@ -229,9 +237,13 @@ func score_blackjacks():
 		if calculate_line_score(line) == 21:
 			lines_to_clear.append(line)
 			blackjacks_scored.append(line)
+			player_event_tutorial.emit("hit_black_jack")
 		elif calculate_line_score(line) > 21:
 			damage_delt += enemy.get_bust_damage()
 			lines_to_clear.append(line)
+
+			player_event_tutorial.emit("hit_bust")
+
 	if damage_delt > 0:
 		deal_damage_to_player(damage_delt)
 		$SFX/player_takes_damage.play()
@@ -261,7 +273,14 @@ func deal_damage_to_player(damage):
 	if turns_of_invuln > 0 and !player_turn:
 		return
 	sanity -= damage
+
+	if GlobalRunManager.tutorial_active:
+		if sanity < 1:
+			sanity = 1
+	player_event_tutorial.emit("player_hurt")
+
 	$SFX/player_takes_damage.play()
+
 
 # Heals the player.
 func heal_player(health_gained):
@@ -282,6 +301,14 @@ func deal_damage_to_enemy(damage, line_scored):
 				charm.flash_activation()
 			enemy_recieve_damage += modifier_damage
 	enemy.take_damage(enemy_recieve_damage)
+	
+	if GlobalRunManager.tutorial_active:
+		if !GlobalRunManager.ready_for_tutorial_to_conclude():
+			if enemy.current_hp < 1:
+				enemy.current_hp = 1
+	player_event_tutorial.emit("enemy_hurt")
+
+
 
 func deal_damage_to_enemy_direct(damage):
 	enemy.take_damage(damage)

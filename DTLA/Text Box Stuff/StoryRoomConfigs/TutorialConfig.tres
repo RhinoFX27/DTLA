@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CombatDialogueConfig" format=3 uid="uid://xpqnjpfnu42b"]
+
+[ext_resource type="Script" uid="uid://ch41tqyexobt4" path="res://Text Box Stuff/Encounter Controllers/combat_dialogue_configs.gd" id="1_wkm5r"]
+
+[resource]
+script = ExtResource("1_wkm5r")
+game_introduced_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_game_introduced.json"
+played_row_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_row_start.json"
+played_col_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_col_start.json"
+enemy_hurt_tutorial_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_enemy_hurt_start.json"
+player_hurt_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_player_hurt_start.json"
+player_used_action_card_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_used_action_start.json"
+player_hit_blackjack_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_blackjack_start.json"
+player_hit_bust_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_bust_start.json"
+player_pushed_edge_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_pushed_edge_start.json"
+player_selected_charm_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_selected_charm.json"
+played_row_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_row_end.json"
+played_col_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_col_end.json"
+enemy_hurt_tutorial_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_enemy_hurt_end.json"
+player_hurt_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_player_hurt_end.json"
+player_used_action_card_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_used_action_end.json"
+player_hit_blackjack_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_blackjack_end.json"
+player_hit_bust_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_bust_end.json"
+player_pushed_edge_end_dialogue = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_pushed_edge_end.json"
+player_won_tutorial_dialouge = "res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_player_won.json"
+completion_reward = 1
+metadata/_custom_type_script = "uid://ch41tqyexobt4"

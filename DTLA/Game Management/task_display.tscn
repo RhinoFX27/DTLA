@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dxspvfscj4p3y"]
+
+[ext_resource type="Script" uid="uid://c2mfwj1qnitqv" path="res://Game Management/task_display.gd" id="1_i56kf"]
+
+[node name="TaskDisplay" type="Control" unique_id=760637087]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_i56kf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=10283750]
+layout_mode = 0
+offset_right = 832.0
+offset_bottom = 80.0
+color = Color(0.23870383, 0.061038006, 0.31026372, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1363296865]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 824.0
+offset_bottom = 72.0
+color = Color(0.044205345, 0.0048893294, 0.06803635, 1)
+
+[node name="Labels" type="Control" parent="." unique_id=1128097133]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 824.0
+offset_bottom = 72.0
+
+[node name="Label1" type="Label" parent="Labels" unique_id=526859166]
+layout_mode = 0
+offset_right = 816.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.6707069, 0.34735543, 1, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Label2" type="Label" parent="Labels" unique_id=1132319566]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 816.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.6707069, 0.34735543, 1, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Label3" type="Label" parent="Labels" unique_id=514151109]
+layout_mode = 0
+offset_left = 608.0
+offset_right = 816.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.6707069, 0.34735543, 1, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Label4" type="Label" parent="Labels" unique_id=1268201668]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 32.0
+offset_right = 816.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.6707069, 0.34735543, 1, 1)
+theme_override_font_sizes/font_size = 20
