@@ -1,3 +1,7 @@
 res://Text Box Stuff/Scripts/dialogue_manager.gd
 res://Game Management/dither_shader.gdshader
 res://Game Management/dither_wavy_shader.gdshader
+res://Text Box Stuff/Encounter Controllers/combat_dialogue_configs.gd
+res://Text Box Stuff/Encounter Controllers/elite_combat_controller.gd
+res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd
+res://Map Stuff/Scripts/map_master.gd

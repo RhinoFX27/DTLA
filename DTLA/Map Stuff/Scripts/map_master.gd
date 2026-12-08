@@ -572,7 +572,6 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 				config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_basic_defeat_variation1.json"
 				config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation1.json"
 				config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation1.json"
-				config.low_sanity_threshold = 90
 		RType.E_COMBAT:
 			GlobalRunManager.select_elite_monster()
 			config.completion_reward = CombatDialogueConfig.RewardType.ELITE_CHARM
