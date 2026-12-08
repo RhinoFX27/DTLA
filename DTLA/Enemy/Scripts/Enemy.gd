@@ -107,6 +107,7 @@ func take_damage(amount: int) -> void:
 	
 	if anim_player and anim_player.has_animation("hit"):
 		anim_player.play("hit")
+		$SFX.play()
 	
 	if current_hp <= 0:
 		enemy_defeated.emit()

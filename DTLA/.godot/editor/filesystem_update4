@@ -1,7 +1,6 @@
-res://Text Box Stuff/Scripts/dialogue_manager.gd
-res://Game Management/dither_shader.gdshader
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Game Management/dither_wavy_shader.gdshader
-res://Text Box Stuff/Encounter Controllers/combat_dialogue_configs.gd
-res://Text Box Stuff/Encounter Controllers/elite_combat_controller.gd
-res://Text Box Stuff/Encounter Controllers/standard_combat_controller.gd
-res://Map Stuff/Scripts/map_master.gd
+res://Game Management/dither_shader.gdshader
+res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Enemy/Scripts/Enemy.gd
+res://Enemy/Scenes/Enemy.tscn
