@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://cujay7cqjg0o8"]
+
+[ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_0q4bn"]
+[ext_resource type="Texture2D" uid="uid://lv3ie2wkwa0t" path="res://Enemy/Sprites/ManMonsterSheet.png" id="2_0q4bn"]
+
+[resource]
+script = ExtResource("1_0q4bn")
+monster_name = "Alex"
+sprite_texture = ExtResource("2_0q4bn")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/alex/alex_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/alex/alex_angry.png"
+max_hp = 330
+attack = 2
+attack_power = 20
+weaknesses = Array[String](["\"7\"", "\"9\""])
+resistances = Array[String](["\"A\"", "\"3\""])
+bust_damage = 20
+weakened_stacks = 1
+metadata/_custom_type_script = "uid://c2qkc8nwgnyjs"

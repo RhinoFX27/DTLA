@@ -1,21 +1,7 @@
-res://Enemy/Scenes/Enemy.tscn
-res://Game Management/dither_shader.gdshader
-res://Game Management/dither_wavy_shader.gdshader
-res://Enemy/Scripts/Enemy.gd
-res://Enemy/Data/monster_data.gd
-res://Enemy/Data/monster_alex.tres
-res://Enemy/Data/monster_black.tres
-res://Enemy/Data/monster_red.tres
-res://Enemy/Data/monster_club.tres
-res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
-res://Card Stuff/CPU Deck/Scripts/game_manager.gd
-res://Enemy/Data/monster_big_jimmy.tres
-res://Enemy/Data/monster_big_terry.tres
+res://test_first_scene.tscn
 res://Enemy/Data/monster_guy.tres
 res://Enemy/Data/monster_insane_neme.tres
-res://Card Stuff/Player Deck/Scripts/card_manager.gd
-res://Card Stuff/Player Deck/Scenes/card_slot.tscn
-res://test_first_scene.tscn
-res://Text Box Stuff/Encounter Controllers/combat_dialogue_configs.gd
-res://test_first_scene.gd
-res://Map Stuff/Scripts/map_master.gd
+res://Game Management/dither_wavy_shader.gdshader
+res://Game Management/dither_shader.gdshader
+res://Enemy/Data/monster_michael_jordan.tres
+res://Enemy/Scripts/monster_database.gd
