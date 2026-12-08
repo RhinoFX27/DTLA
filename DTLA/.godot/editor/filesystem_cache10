@@ -1,10 +1,10 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796756462
+::res://::1796766015
 cabrini_icon_256.ico::OtherFile::-1::1796408564::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1796408564::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1790880795757653::1796408564::1796408624::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 test_first_scene.gd::GDScript::672039966230063228::1796755488::0::1::::<>Node<><>0<>0<><>::
-test_first_scene.tscn::PackedScene::8735930685030255584::1796755488::0::1::::<><><>0<>0<><>::uid://jtsnup4kaoca::::res://test_first_scene.gd<>uid://dgt738r2xvt1w::::res://Text Box Stuff/Scenes/dialogue_player.tscn<>uid://khqdkiqvai4::::res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
+test_first_scene.tscn::PackedScene::8735930685030255584::1796759986::0::1::::<><><>0<>0<><>::uid://jtsnup4kaoca::::res://test_first_scene.gd<>uid://dgt738r2xvt1w::::res://Text Box Stuff/Scenes/dialogue_player.tscn<>uid://khqdkiqvai4::::res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 ::res://Card Stuff/::1796618528
 card_database.gd::GDScript::4753062372602997428::1796503169::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://Card Stuff/CPU Deck/::1796408690
@@ -99,20 +99,20 @@ dtla_diamond_symbol.png::CompressedTexture2D::723612021431127218::1796408564::17
 dtla_heart_symbol.png::CompressedTexture2D::2263500375010659085::1796408564::1796408625::1::::<><><>0<>0<>b082a98bb03b10f91eb323d3e978275c<>res://.godot/imported/dtla_heart_symbol.png-f0a25b794f91b75329c5109f1efd634d.ctex::
 dtla_spade_symbol.png::CompressedTexture2D::7391977543355949414::1796408564::1796408625::1::::<><><>0<>0<>c2196e0d1d7562412bc38487fb59961e<>res://.godot/imported/dtla_spade_symbol.png-8d524a650694833799bc2e010ed4bde3.ctex::
 ::res://Enemy/::1796755488
-::res://Enemy/Data/::1796756562
+::res://Enemy/Data/::1796759987
 monster_alex.tres::Resource/MonsterData::253619577381340391::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://c1rqyqluqm8i1::::res://Enemy/Sprites/monster_alex.png
 monster_big_jimmy.tres::Resource/MonsterData::5780365330373459326::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://be5iqb4ht34qy::::res://Enemy/Sprites/monster_jimmy.png
 monster_big_terry.tres::Resource/MonsterData::6073359074884178852::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://yletcrwk0ara::::res://Enemy/Sprites/monster_terry.png
 monster_black.tres::Resource/MonsterData::6966654238344748595::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://dunsk0mw4x3k4::::res://Enemy/Sprites/monster_black.png
 monster_club.tres::Resource/MonsterData::4116861415883407840::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://nrkefrxmgmjk::::res://Enemy/Sprites/monster_club.png
 monster_data.gd::GDScript::6701582685554655852::1796755488::0::1::::MonsterData<>Resource<><>0<>0<><>::
-monster_guy.tres::Resource/MonsterData::3739296669305656377::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://dhorh147mheow::::res://Enemy/Sprites/monster_guy.png
-monster_insane_neme.tres::Resource/MonsterData::5614959170901460287::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://2bwpc3dtfp03::::res://Enemy/Sprites/monster_insane_neme.png
+monster_guy.tres::Resource/MonsterData::3739296669305656377::1796757054::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://dhorh147mheow::::res://Enemy/Sprites/monster_guy.png
+monster_insane_neme.tres::Resource/MonsterData::5614959170901460287::1796757054::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://2bwpc3dtfp03::::res://Enemy/Sprites/monster_insane_neme.png
+monster_michael_jordan.tres::Resource/MonsterData::6195242183563177761::1796759986::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://lv3ie2wkwa0t::::res://Enemy/Sprites/ManMonsterSheet.png
 monster_red.tres::Resource/MonsterData::2571380062512989868::1796755488::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://b6lr2rwemj67s::::res://Enemy/Sprites/monster_red.png
-monster_michael_jordan.tres::Resource/MonsterData::6195242183563177761::1796756562::0::1::::<><><>0<>0<><>::uid://c2qkc8nwgnyjs::::res://Enemy/Data/monster_data.gd<>uid://c1rqyqluqm8i1::::res://Enemy/Sprites/monster_alex.png
 ::res://Enemy/Scenes/::1796755488
 Enemy.tscn::PackedScene::2617480790185339680::1796755488::0::1::::<><><>0<>0<><>::uid://smxpdhxjlvkg::::res://Enemy/Sprites/bothimg.png<>uid://brlk72ut4ywfp::::res://Game Management/dither_wavy_material.tres<>uid://jwfo1hepcgcr::::res://Enemy/Scripts/Enemy.gd<>uid://bgr2g21c057wa::::res://UI/Sprites/SanityBarUnder.png<>uid://b40lkd8ccntsb::::res://UI/Sprites/SanityBarOver.png<>uid://bqx1dkil5olh0::::res://UI/Sprites/SanityBarFill.png<>uid://r2h8k6tspngq::::res://Enemy/Scripts/healthbar.gd<>uid://ci4slnng28qq6::::res://Game Management/ProtestRevolution-Regular.ttf<>uid://4m442jpnr71q::::res://Enemy/Sprites/Resistance_Icon.png<>uid://ds0slttljve7p::::res://Enemy/Sprites/Weakness_Icon.png<>uid://eubr0thweqgc::::res://Enemy/Sprites/Sleepy_Icon.png<>uid://c4s4knijkujka::::res://Enemy/Sprites/Attack_Icon.png<>uid://bijpy1aq4tfkv::::res://Enemy/SFX/Enemy Takes Damage.mp3<>uid://i16n8h0p0d2q::::res://Enemy/Sprites/number_plus_Icon.png<>uid://vpvw56q3ajji::::res://Enemy/SFX/monster_attack.wav
-::res://Enemy/Scripts/::1796755488
+::res://Enemy/Scripts/::1796757648
 alex.gd::GDScript::5524854004953322999::1796419258::0::1::::<>Node<><>0<>0<><>::
 a_guy.gd::GDScript::3853616145235951685::1796419258::0::1::::<>Node<><>0<>0<><>::
 bad_guys.gd::GDScript::1603147729598101848::1796408564::0::1::::<>RefCounted<><>0<>0<><>::
@@ -126,7 +126,7 @@ good_luck.gd::GDScript::7575803798192967818::1796419367::0::1::::<>Node<><>0<>0<
 healthbar.gd::GDScript::1249433065364761544::1796503169::0::1::::<>TextureProgressBar<><>0<>0<><>::
 heart.gd::GDScript::6857459665867313458::1796419259::0::1::::<>Node<><>0<>0<><>::
 how.gd::GDScript::4237056222971039146::1796419367::0::1::::<>Node<><>0<>0<><>::
-monster_database.gd::GDScript::8696375350748971689::1796755488::0::1::::MonsterPool<>RefCounted<><>0<>0<><>::
+monster_database.gd::GDScript::8696375350748971689::1796757648::0::1::::MonsterPool<>RefCounted<><>0<>0<><>::
 red.gd::GDScript::2942243576112447558::1796419260::0::1::::<>Node<><>0<>0<><>::
 spade.gd::GDScript::5651576827239452018::1796419260::0::1::::<>Node<><>0<>0<><>::
 the_eye.gd::GDScript::2609919270404668467::1796419260::0::1::::<>Node<><>0<>0<><>::
@@ -136,7 +136,7 @@ tony.gd::GDScript::1374452603172526273::1796419367::0::1::::<>Node<><>0<>0<><>::
 ::res://Enemy/SFX/::1796756289
 Enemy Takes Damage.mp3::AudioStreamMP3::2967465812902689765::1796755488::1796756280::1::::<><><>0<>0<>e1907344dbf1be911d98945565d86b0e<>res://.godot/imported/Enemy Takes Damage.mp3-9e71629df96a3a5b84c9102e1e086a4c.mp3str::
 monster_attack.wav::AudioStreamWAV::1506247351377416286::1796755488::1796756289::1::::<><><>0<>0<>fae8fe281463a335a3e9d83363e1bafb<>res://.godot/imported/monster_attack.wav-454265e8baf053625040364538cc45d0.sample::
-::res://Enemy/Sprites/::1796756683
+::res://Enemy/Sprites/::1796756686
 Attack_Icon.png::CompressedTexture2D::6847255978776559832::1796755488::1796756285::1::::<><><>0<>0<>d2922f40aa42279f56fd14bcf2d26fef<>res://.godot/imported/Attack_Icon.png-95b3d50e45595ec9eaece930f2756a16.ctex::
 bothimg.png::CompressedTexture2D::1289595165716682422::1796408564::1796408626::1::::<><><>0<>0<>132898de10c8daf9a384f37222af5214<>res://.godot/imported/bothimg.png-238ba753b935c7b6f43d8645bf9047de.ctex::
 dtla_enemy_placeholder.webp::CompressedTexture2D::8727418213384726144::1796408564::1796408626::1::::<><><>0<>0<>96cd92322c0ec80f6aa829391aaa8b5e<>res://.godot/imported/dtla_enemy_placeholder.webp-24fb9dbd6533e3b23be78ef2dd2916b4.ctex::
@@ -157,14 +157,14 @@ number_plus_Icon.png::CompressedTexture2D::617091758047440586::1796755488::17967
 Resistance_Icon.png::CompressedTexture2D::2062063012098429308::1796503169::1796756287::1::::<><><>0<>0<>ea6414419969d4682ec5357e8fa7684b<>res://.godot/imported/Resistance_Icon.png-b394a6313421e8fbd550e58397ae3ea5.ctex::
 Sleepy_Icon.png::CompressedTexture2D::322135347905135534::1796503169::1796756287::1::::<><><>0<>0<>fcd60cffe6aa6e0c049873fa7a61e700<>res://.godot/imported/Sleepy_Icon.png-c543d4d34d635463f4cadfeb57ec5c60.ctex::
 Weakness_Icon.png::CompressedTexture2D::8475384257825715127::1796503169::1796756287::1::::<><><>0<>0<>bdc6bbbefae307e8a8dd850778facc03<>res://.godot/imported/Weakness_Icon.png-1cb78be7ccb28aacf523968e7bc8f5c3.ctex::
-::res://Game Management/::1796755488
+::res://Game Management/::1796757054
 custom_tooltip.tscn::PackedScene::4238353375659983758::1796408564::0::1::::<><><>0<>0<><>::uid://2j24882c1dgj::::res://Game Management/default_theme.theme<>uid://4q335xxs2p::::res://icon.svg
 default_theme.theme::Theme::1915371110320904049::1796408564::0::1::::<><><>0<>0<><>::uid://ci4slnng28qq6::::res://Game Management/ProtestRevolution-Regular.ttf
 dither_material.tres::ShaderMaterial::8122437948901176606::1796408564::0::1::::<><><>0<>0<><>::uid://igja7up0fidr::::res://Game Management/dither_shader.gdshader
-dither_shader.gdshader::Shader::574445180921954479::1796417602::0::1::::<><><>0<>0<><>::
+dither_shader.gdshader::Shader::574445180921954479::1796757054::0::1::::<><><>0<>0<><>::
 dither_wavy_material.tres::ShaderMaterial::3603004946096468353::1796408564::0::1::::<><><>0<>0<><>::uid://d12fmwmjwde0d::::res://Game Management/dither_wavy_shader.gdshader
 dither_wavy_material_light.tres::ShaderMaterial::3740963832059387462::1796408564::0::1::::<><><>0<>0<><>::uid://d12fmwmjwde0d::::res://Game Management/dither_wavy_shader.gdshader
-dither_wavy_shader.gdshader::Shader::9040236374008247933::1796417602::0::1::::<><><>0<>0<><>::
+dither_wavy_shader.gdshader::Shader::9040236374008247933::1796757054::0::1::::<><><>0<>0<><>::
 global_run_manager.gd::GDScript::896564705236207988::1796755488::0::1::::<>Node<><>0<>0<><>::
 ProtestRevolution-Regular.ttf::FontFile::5395332324156963895::1796408564::1796408564::1::::<><><>0<>0<>835ebbb593ea833716627fb1c634fc10<>res://.godot/imported/ProtestRevolution-Regular.ttf-09da0bdad3217062c0eeb85d917e4163.fontdata::
 task_display.gd::GDScript::6693056064711276049::1796755488::0::1::::<>Control<><>0<>0<><>::

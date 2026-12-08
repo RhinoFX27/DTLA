@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bynlqilv723k2" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c5.png" id="13_y4vvc"]
 [ext_resource type="Texture2D" uid="uid://d34p05y4qkbbb" path="res://Map Stuff/Sprites/Layouts/1/layout_overlay_r4_c6.png" id="14_reiv2"]
 [ext_resource type="Texture2D" uid="uid://2v0ho3bimu4g" path="res://Map Stuff/Sprites/test_elevator.png" id="18_110bd"]
-[ext_resource type="Texture2D" uid="uid://nvhuf0hy06hr" path="res://Map Stuff/Sprites/Icons/boss_icon.svg" id="19_h4jpc"]
+[ext_resource type="Texture2D" uid="uid://nvhuf0hy06hr" path="res://Map Stuff/Sprites/boss_icon.svg" id="19_h4jpc"]
 
 [sub_resource type="Resource" id="Resource_8o5by"]
 script = ExtResource("4_u21dq")
@@ -207,7 +207,7 @@ open_deg = 90
 
 [node name="De Mayo\'s Room" parent="Rooms" unique_id=1949532782 instance=ExtResource("2_almj2")]
 position = Vector2(-447, 8)
-room_type = 5
+room_type = 6
 
 [node name="CollisionPolygon2D" parent="Rooms/De Mayo\'s Room/Area2D" parent_id_path=PackedInt32Array(1949532782, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-87, -91, 22, -91, 22, -80, 83, -80, 83, 111, 24, 111, 24, 74, -87, 74)
@@ -218,7 +218,7 @@ points = PackedVector2Array(0, 0, 0, -32)
 
 [node name="Crawford\'s Room" parent="Rooms" unique_id=1793750188 instance=ExtResource("2_almj2")]
 position = Vector2(452, 8)
-room_type = 5
+room_type = 6
 
 [node name="CollisionPolygon2D" parent="Rooms/Crawford\'s Room/Area2D" parent_id_path=PackedInt32Array(1793750188, 116736697) index="0" unique_id=1850921124]
 polygon = PackedVector2Array(-88, -81, -28, -82, -28, -92.05408, 82, -93, 81, 72, -20.182617, 72, -20, 110, -89, 110)
@@ -437,12 +437,12 @@ room_type = 4
 position = Vector2(1, 0)
 polygon = PackedVector2Array(-47, -46, 44, -46, 44, 47, -47, 47)
 
+[node name="Icon" parent="ElevatorRoom" index="2" unique_id=954787101]
+texture = ExtResource("19_h4jpc")
+
 [node name="test_elevator" type="Sprite2D" parent="ElevatorRoom" unique_id=1783241609]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("18_110bd")
-
-[node name="Icon" parent="ElevatorRoom" index="3" unique_id=954787101]
-texture = ExtResource("19_h4jpc")
 
 [node name="ApexNodes" type="Node2D" parent="." unique_id=1406373654]
 
