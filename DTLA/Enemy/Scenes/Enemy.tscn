@@ -11,7 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://4m442jpnr71q" path="res://Enemy/Sprites/Resistance_Icon.png" id="9_8i1fc"]
 [ext_resource type="Texture2D" uid="uid://ds0slttljve7p" path="res://Enemy/Sprites/Weakness_Icon.png" id="10_x0slw"]
 [ext_resource type="Texture2D" uid="uid://eubr0thweqgc" path="res://Enemy/Sprites/Sleepy_Icon.png" id="11_6y2hv"]
+[ext_resource type="Texture2D" uid="uid://c4s4knijkujka" path="res://Enemy/Sprites/Attack_Icon.png" id="12_6y2hv"]
 [ext_resource type="AudioStream" uid="uid://bijpy1aq4tfkv" path="res://Enemy/SFX/Enemy Takes Damage.mp3" id="12_x0slw"]
+[ext_resource type="Texture2D" uid="uid://i16n8h0p0d2q" path="res://Enemy/Sprites/number_plus_Icon.png" id="13_efjt2"]
+[ext_resource type="AudioStream" uid="uid://vpvw56q3ajji" path="res://Enemy/SFX/monster_attack.wav" id="15_qg5gp"]
 
 [sub_resource type="Animation" id="Animation_13luo"]
 length = 0.16666667
@@ -134,9 +137,9 @@ centered = false
 [node name="WeaknessIcon" type="Control" parent="." unique_id=1194216722]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 40.0
+offset_left = 88.0
 offset_top = 152.0
-offset_right = 104.0
+offset_right = 152.0
 offset_bottom = 216.0
 
 [node name="Sprite2D" type="Sprite2D" parent="WeaknessIcon" unique_id=443303274]
@@ -146,14 +149,33 @@ centered = false
 [node name="SleepyIcon" type="Control" parent="." unique_id=548799907]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -32.0
+offset_left = -40.0
 offset_top = 152.0
-offset_right = 32.0
+offset_right = 24.0
 offset_bottom = 216.0
 
 [node name="Sprite2D" type="Sprite2D" parent="SleepyIcon" unique_id=1462340799]
 texture = ExtResource("11_6y2hv")
 centered = false
 
+[node name="AttackIcon" type="Control" parent="." unique_id=1798040677]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 152.0
+offset_right = 88.0
+offset_bottom = 216.0
+
+[node name="Sprite2D" type="Sprite2D" parent="AttackIcon" unique_id=1096219978]
+texture = ExtResource("12_6y2hv")
+centered = false
+
+[node name="IndicatorSprite" type="Sprite2D" parent="AttackIcon" unique_id=1759197415]
+texture = ExtResource("13_efjt2")
+centered = false
+
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=870745597]
 stream = ExtResource("12_x0slw")
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=1474746369]
+stream = ExtResource("15_qg5gp")

@@ -7,6 +7,11 @@ extends Resource
 @export var angry_dialogue_sprite: String = ""
 @export_range(1,1000) var max_hp: int = 100
 
+@export_group("Attacks")
+@export var attack : Enemy.ATTACK_TYPE = Enemy.ATTACK_TYPE.DAMAGE
+@export_range(1, 50) var attack_power : int = 1
+@export var turns_between_attacks : int = 2
+
 @export_group("Card Modifiers")
 @export var weaknesses: Array[String] = []
 @export var resistances: Array[String] = []

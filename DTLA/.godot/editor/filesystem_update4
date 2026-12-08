@@ -1,10 +1,15 @@
-res://Main Menu/Main_Menu.tscn
-res://Game Management/dither_wavy_shader.gdshader
-res://Game Management/dither_shader.gdshader
-res://Main Menu/Scripts/main_menu.gd
-res://Game Management/global_run_manager.gd
-res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
-res://Game Management/task_display.tscn
-res://Game Management/task_display.gd
 res://Enemy/Scenes/Enemy.tscn
+res://Game Management/dither_shader.gdshader
+res://Game Management/dither_wavy_shader.gdshader
+res://Enemy/Scripts/Enemy.gd
+res://Enemy/Data/monster_data.gd
+res://Enemy/Data/monster_alex.tres
+res://Enemy/Data/monster_black.tres
+res://Enemy/Data/monster_red.tres
+res://Enemy/Data/monster_club.tres
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
+res://Enemy/Data/monster_big_jimmy.tres
+res://Enemy/Data/monster_big_terry.tres
+res://Enemy/Data/monster_guy.tres
+res://Enemy/Data/monster_insane_neme.tres

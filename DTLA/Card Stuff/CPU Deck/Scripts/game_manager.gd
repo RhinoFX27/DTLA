@@ -27,6 +27,7 @@ var buttons
 var indicators
 var turns_of_invuln = 0
 var player_turn = false
+var scored_this_turn := false
 
 @onready var enemy: Enemy = get_tree().get_first_node_in_group("Enemy")
 
@@ -111,6 +112,7 @@ func move_line_over(line, card_played):
 	if line[2].card_in_slot and (line[1].card_in_slot or not card_played):
 		cpu_deck_reference.cpu_discard.append(line[2].card_in_slot_info.raw_card_data)
 		cpu_deck_reference.cards_in_grid.erase(line[2].card_in_slot_info)
+		var card_value = line[2].card_in_slot_info.card_value
 		line[2].card_in_slot_info.queue_free()
 		line[2].card_in_slot_info = null
 		line[2].card_in_slot = false
@@ -118,6 +120,8 @@ func move_line_over(line, card_played):
 		if card_played:
 			deal_damage_to_player(1)
 			player_event_tutorial.emit("push_edge")
+		if !player_turn:
+			deal_damage_to_player(card_value)
 	
 	if line[1].card_in_slot:
 		add_card_to_slot(line[1].card_in_slot_info, line[2], false)
@@ -167,7 +171,7 @@ func update_turn_button():
 	
 	var text = ""
 	if possible_blackjacks == 0 and possible_busts == 0:
-		text = "No Moves On Board"
+		text = "No Moves On Board\nYou will miss\nif played..."
 	else:
 		text = "Play Board to Score\n" + str(possible_blackjacks) + " Blackjacks\n" + str(possible_busts) + " Busts"
 	
@@ -232,12 +236,14 @@ func score_blackjacks():
 	var lines_to_clear = []
 	var damage_delt = 0
 	var blackjacks_scored = []
+	scored_this_turn = false
 	
 	for line in line_array:
 		if calculate_line_score(line) == 21:
 			lines_to_clear.append(line)
 			blackjacks_scored.append(line)
 			player_event_tutorial.emit("hit_black_jack")
+			scored_this_turn = true
 		elif calculate_line_score(line) > 21:
 			damage_delt += enemy.get_bust_damage()
 			lines_to_clear.append(line)
@@ -342,6 +348,17 @@ func _on_row_3_pressed() -> void:
 
 # Passes the turn for the player.
 func _on_pass_turn_pressed() -> void:
+	var cards_on_grid_count = 0
+	for slot in grid_array:
+		if slot.card_in_slot:
+			cards_on_grid_count += 1
+	if cards_on_grid_count == 0:
+		if $Buttons/PassTurn.text == "Play a\nCard first":
+			$Buttons/PassTurn.text = "Press the buttons\nNext to grid"
+		else:
+			$Buttons/PassTurn.text = "Play a\nCard first"
+		return
+	
 	for button in buttons:
 		button.disabled = true
 	score_blackjacks()
@@ -354,6 +371,8 @@ func _on_pass_turn_pressed() -> void:
 	await start_timer(1.0)
 	
 	#Put enemy turn stuff here.
+	if !scored_this_turn:
+		enemy.take_action()
 	
 	await start_timer(1.0)
 	start_turn()
