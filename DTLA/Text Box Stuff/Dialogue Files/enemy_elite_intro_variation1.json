@@ -1,5 +1,8 @@
 [
-	{"name": "NPC", "side": "right", "mood": "insane", "line": "I HAVE TAKEN OVER YOUR PATHETIC FRIEND"},
-	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "How dare you!"},
-	{"name": "Cabrini", "side": "left", "line": "I'll free you, hang on!"}
+	{"name": "Context", "side": "right", "line": "[The shadow of a friend lurches forward from the dark...]"},
+	{"name": "Context", "side": "right", "line": "[... at least, what Cabrini sees as a friend, at first.]"},
+	{"name": "Cabrini", "side": "left", "mood": "disgust", "line": "What the -"},
+	{"name": "Context", "side": "right", "line": "[A distorted figure, warped bones and taught skin in the shape of her neighbor.]"},
+	{"name": "Monster", "side": "right", "line": "Save me... you- Die you should - kill me please - I Beg! I - please..."},
+	{"name": "Cabrini", "side": "left", "mood": "anger", "line": "Fight back! I know you got that fight in you! Hold on!"}
 ]

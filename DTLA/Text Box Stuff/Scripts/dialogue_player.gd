@@ -7,8 +7,12 @@ extends CanvasLayer
 # Preload your character textures here
 var textures = {
 	"Cabrini": {
-		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/cabrini_testing_image.png"),
-		"angry": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/cabrini_angry_testing_image.png")
+		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/Cabrini_Neutral.png"),
+		"angry": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/Cabrini_Angry.png"),
+		"disgust": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/Cabrini_Disgust.png"),
+		"mad": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/Cabrini_Mad.png"),
+		"dissapointed": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/Cabrini_Dissapointed.png"),
+		"happy": preload("res://Text Box Stuff/Dialogue Sprites/Cabrini/Cabrini_Happy.png"),
 	},
 	
 	"NPC": {
@@ -20,7 +24,25 @@ var textures = {
 	"Monster": {
 		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/Monsters/Armadillo/monster_armadillo_neutral.png"),
 		"angry": preload("res://Text Box Stuff/Dialogue Sprites/Monsters/Armadillo/monster_armadillo_angry.png")
-	}
+	},
+	
+	"Carlos": {
+		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/Carlos_Neutral.png"),
+		"happy": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/Carlos_Happy.png"),
+		"talking": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/Carlos_Talking.png"),
+	},
+	
+	"Neme": {
+		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/Neme_Neutral.png"),
+		"happy": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/Neme_Happy.png"),
+	},
+	
+	"Grandma": {
+		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/Grandma_Neutral.png")
+	},
+	"Context": {
+		"neutral": preload("res://Text Box Stuff/Dialogue Sprites/NPCs/context_empty.png")
+	},
 }
 
 var dialogue_timeline: Array = []
@@ -28,6 +50,9 @@ var current_line_index: int = 0
 var portrait_tween: Tween
 
 func _ready() -> void:
+	if GlobalRunManager.current_monster != null:
+		textures["Monster"]["neutral"] = load(GlobalRunManager.current_monster.neutral_dialogue_sprite)
+		textures["Monster"]["angry"] = load(GlobalRunManager.current_monster.angry_dialogue_sprite)
 	textbox_ui.all_text_completed.connect(end_dialogue)
 	textbox_ui.text_line_completed.connect(_on_textbox_finished_line)
 	hide_dialogue_system()

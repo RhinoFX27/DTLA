@@ -1,3 +1,4 @@
-CombatDialogueConfig
+MonsterData
+Resource
 Shader
 Theme

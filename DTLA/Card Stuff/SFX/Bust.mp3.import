@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://db7ltd02hvt0o"
+path="res://.godot/imported/Bust.mp3-ec91d300684e07f9b363ca656cbd4426.mp3str"
+
+[deps]
+
+source_file="res://Card Stuff/SFX/Bust.mp3"
+dest_files=["res://.godot/imported/Bust.mp3-ec91d300684e07f9b363ca656cbd4426.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

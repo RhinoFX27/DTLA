@@ -1,4 +1,6 @@
 [
-	{"name": "NPC", "side": "right", "mood": "insane", "line": "YOU ONLY DAMAGE YOUR FRIEND"},
-	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "You can't get in my head, I know I'm saving her."}
+	{"name": "Context", "side": "right", "line": "[Only the warped visage seems to flinch, the rest trying to fight back.]"},
+	{"name": "Monster", "side": "right", "mood": "angry", "line": "You-hurt hurt mee..."},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "Don't try that shit with me. I know I'm saving 'em, I just know it."},
+	{"name": "Cabrini", "side": "left", "mood": "disgust", "line": "Even if it's hurtin' me too!"},
 ]

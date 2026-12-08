@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c0pww40hgg2yy"
+path="res://.godot/imported/Hover.mp3-3e7544900112225993eba78dcafb0c5d.mp3str"
+
+[deps]
+
+source_file="res://Card Stuff/SFX/Hover.mp3"
+dest_files=["res://.godot/imported/Hover.mp3-3e7544900112225993eba78dcafb0c5d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

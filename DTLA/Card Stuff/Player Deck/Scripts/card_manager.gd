@@ -34,6 +34,7 @@ func start_drag(card):
 	card_being_dragged = card
 	if card_being_dragged.targets == 2:
 		emit_signal('LINE_CARD_DRAGGED')
+		$"../SFX/hover".play()
 
 # Finish dragging the card.
 func finish_drag():
@@ -48,6 +49,7 @@ func finish_drag():
 			card_being_dragged.ability_script.trigger_ability(main_scene_reference)
 			#player_hand_reference.remove_card_from_hand(card_being_dragged)
 			$"..".update_score()
+			$"../SFX/select".play()
 		else:
 			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
@@ -59,6 +61,7 @@ func finish_drag():
 			card_being_dragged.ability_script.trigger_ability(card_slot_found, main_scene_reference)
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
 			$"..".update_score()
+			$"../SFX/select".play()
 		else:
 			highlight_card(card_being_dragged, false)
 			player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
@@ -72,6 +75,7 @@ func finish_drag():
 				card_being_dragged.ability_script.trigger_ability(target_line.line_info, main_scene_reference)
 				player_hand_reference.remove_card_from_hand(card_being_dragged)
 				$"..".update_score()
+				$"../SFX/select".play()
 			else:
 				player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 		else:

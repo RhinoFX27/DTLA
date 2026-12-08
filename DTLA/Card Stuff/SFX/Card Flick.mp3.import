@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://do5reapai0s4s"
+path="res://.godot/imported/Card Flick.mp3-b7139f10dbb89105cd5890ff3bcb01df.mp3str"
+
+[deps]
+
+source_file="res://Card Stuff/SFX/Card Flick.mp3"
+dest_files=["res://.godot/imported/Card Flick.mp3-b7139f10dbb89105cd5890ff3bcb01df.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

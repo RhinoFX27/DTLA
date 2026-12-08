@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://bywidut0hvn25"]
+
+[ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_n8lgk"]
+[ext_resource type="Texture2D" uid="uid://nrkefrxmgmjk" path="res://Enemy/Sprites/monster_club.png" id="2_n8lgk"]
+
+[resource]
+script = ExtResource("1_n8lgk")
+monster_name = "Club"
+sprite_texture = ExtResource("2_n8lgk")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/club/club_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/club/club_angry.png"
+max_hp = 150
+weaknesses = Array[String](["club"])
+resistances = Array[String](["spade", "diamond", "heart"])
+metadata/_custom_type_script = "uid://c2qkc8nwgnyjs"

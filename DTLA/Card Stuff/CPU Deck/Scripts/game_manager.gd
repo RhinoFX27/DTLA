@@ -13,7 +13,6 @@ var sanity: int:
 		return GlobalRunManager.player_current_sanity
 	set(value):
 		GlobalRunManager.player_current_sanity = value
-var enemy_health = 50
 var column_one
 var column_two
 var column_three
@@ -29,6 +28,8 @@ var indicators
 var turns_of_invuln = 0
 var player_turn = false
 
+@onready var enemy: Enemy = get_tree().get_first_node_in_group("Enemy")
+
 # Various variable asignments.
 func _ready() -> void:
 	deck_database_reference = preload("res://Card Stuff/card_database.gd")
@@ -42,7 +43,6 @@ func _ready() -> void:
 	$"Text Boxes/Row2Score".text = "0"
 	$"Text Boxes/Row3Score".text = "0"
 	$"Text Boxes/SanityCount".text = "Sanity: " + str(sanity)
-	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
 	
 	column_one = [grid_array[0], grid_array[3], grid_array[6]]
 	column_two = [grid_array[1], grid_array[4], grid_array[7]]
@@ -81,8 +81,6 @@ func start_timer(time):
 
 # Adds card to a slot in the grid.
 func add_card_to_slot(card, position, new_card):
-	#cpu_deck_reference.cards_in_grid.append(card)
-	#cpu_deck_reference.cpu_deck[0].erase(card)
 	position.card_in_slot = true
 	position.card_in_slot_info = card
 	animate_card_to_position(card, position.position, DEFAULT_CARD_MOVE_SPEED)
@@ -97,6 +95,7 @@ func add_card_to_column(card, column):
 	column[0].slot_value = card.card_value
 	add_card_to_slot(card, column[0], true)
 	player_event_tutorial.emit("played_col")
+	$SFX/card_flick.play()
 
 # Add card to a row.
 func add_card_to_row(card, row):
@@ -104,8 +103,8 @@ func add_card_to_row(card, row):
 		move_line_over(row, true)
 	row[0].slot_value = card.card_value
 	add_card_to_slot(card, row[0], true)
-	
 	player_event_tutorial.emit("played_row")
+	$SFX/card_flick.play()
 
 # Increment a line.
 func move_line_over(line, card_played):
@@ -115,6 +114,7 @@ func move_line_over(line, card_played):
 		line[2].card_in_slot_info.queue_free()
 		line[2].card_in_slot_info = null
 		line[2].card_in_slot = false
+		$SFX/card_push.play()
 		if card_played:
 			deal_damage_to_player(1)
 			player_event_tutorial.emit("push_edge")
@@ -200,6 +200,7 @@ func start_turn():
 # This is a pass through for certain functions.
 func draw_card():
 	$"Player Objects/PlayerDeck".draw_card()
+	$SFX/card_flick.play()
 
 func _line_array_to_color_helper(index: int) -> Color:
 	var score = calculate_line_score(line_array[index])
@@ -238,10 +239,13 @@ func score_blackjacks():
 			blackjacks_scored.append(line)
 			player_event_tutorial.emit("hit_black_jack")
 		elif calculate_line_score(line) > 21:
-			damage_delt += BUST_DAMAGE
+			damage_delt += enemy.get_bust_damage()
 			lines_to_clear.append(line)
 			player_event_tutorial.emit("hit_bust")
 	deal_damage_to_player(damage_delt)
+	
+	if blackjacks_scored.size() != 0:
+		$SFX/blackjack_scored.play()
 	
 	for line in blackjacks_scored:
 		deal_damage_to_enemy(DAMAGE_FOR_BLACKJACK, line)
@@ -263,10 +267,14 @@ func deal_damage_to_player(damage):
 	if turns_of_invuln > 0 and !player_turn:
 		return
 	sanity -= damage
+
 	if GlobalRunManager.tutorial_active:
 		if sanity < 1:
 			sanity = 1
 	player_event_tutorial.emit("player_hurt")
+
+	$SFX/player_takes_damage.play()
+
 
 # Heals the player.
 func heal_player(health_gained):
@@ -279,29 +287,27 @@ func update_sanity():
 # Deals damage to enemy.
 # Takes a line scored for charm reasons.
 func deal_damage_to_enemy(damage, line_scored):
+	var enemy_recieve_damage = enemy.calculate_base_line_damage(line_scored)
 	for charm in $"Player Objects/CharmHolder".charms_instantiated:
 		if charm.modifies_damage:
 			var modifier_damage = charm.ability_script.trigger_ability(line_scored)
 			if modifier_damage != 0:
 				charm.flash_activation()
-			damage += modifier_damage
-	enemy_health -= damage
-	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
-	update_enemy_health()
-	if GlobalRunManager.tutorial_active:
-		if !GlobalRunManager.ready_for_tutorial_to_conclude():
-			if enemy_health < 1:
-				enemy_health = 1
-	player_event_tutorial.emit("enemy_hurt")
+# TODO: FIX ME
+#	if GlobalRunManager.tutorial_active:
+#		if !GlobalRunManager.ready_for_tutorial_to_conclude():
+#			if enemy < 1:
+#				enemy_health = 1
+#	player_event_tutorial.emit("enemy_hurt")
+#
+#	enemy_recieve_damage += modifier_damage
+#	enemy.take_damage(enemy_recieve_damage)
+#	$SFX/enemy_takes_damage.play()
 
-# Updates the enemy health text box.
-func update_enemy_health():
-	$"Text Boxes/EnemyHealth".text = "Enemy Health: " + str(enemy_health)
 
 func deal_damage_to_enemy_direct(damage):
-	enemy_health -= damage
-	$"Text Boxes/EnemyHealthLossIndicator".show_damage_popup(damage)
-	update_enemy_health()
+	enemy.take_damage(damage)
+	$SFX/enemy_takes_damage.play()
 
 # Changes the suit of a card to a new suit.
 func change_card_suit(card, new_suit):
@@ -388,7 +394,6 @@ func _on_spades_to_hearts_pressed() -> void:
 			if point.card_in_slot_info.card_suit == "Spade":
 				change_card_suit(point.card_in_slot_info, "Heart")
 
-
 func _room_entered_charm_check():
 	var charm_holder = $"Player Objects/CharmHolder"
 
@@ -397,7 +402,6 @@ func _room_entered_charm_check():
 			if charm.ability_script and charm.ability_script.has_method("activate_on_enter_room"):
 				if charm.ability_script.activate_on_enter_room(self):
 					charm.flash_activation()
-
 
 func _on_card_manager_line_card_dragged() -> void:
 	for indicator in indicators:

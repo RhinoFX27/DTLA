@@ -19,6 +19,8 @@ mouse_filter = 2
 
 [node name="LeftPortrait" type="TextureRect" parent="Portraits" unique_id=1105727550]
 material = ExtResource("2_e1b2p")
+custom_minimum_size = Vector2(450, 550)
+custom_maximum_size = Vector2(450, 550)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -26,11 +28,11 @@ anchor_bottom = 1.0
 offset_top = -550.0
 offset_right = 450.0
 grow_vertical = 0
-expand_mode = 1
-stretch_mode = 3
 
 [node name="RightPortrait" type="TextureRect" parent="Portraits" unique_id=769184626]
 material = ExtResource("2_e1b2p")
+custom_minimum_size = Vector2(450, 550)
+custom_maximum_size = Vector2(450, 550)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -41,8 +43,6 @@ offset_left = -450.0
 offset_top = -550.0
 grow_horizontal = 0
 grow_vertical = 0
-expand_mode = 1
-stretch_mode = 3
 
 [node name="TextboxUI" parent="." unique_id=1396218501 instance=ExtResource("2_pc0gf")]
 process_mode = 3

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqeod82dt1tkg"
+path="res://.godot/imported/Select.mp3-9492d1c25cebe70829406645a53f851c.mp3str"
+
+[deps]
+
+source_file="res://Card Stuff/SFX/Select.mp3"
+dest_files=["res://.godot/imported/Select.mp3-9492d1c25cebe70829406645a53f851c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

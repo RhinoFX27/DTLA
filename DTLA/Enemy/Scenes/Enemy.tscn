@@ -1,32 +1,39 @@
 [gd_scene format=3 uid="uid://bdj6r5jufijx5"]
 
 [ext_resource type="Texture2D" uid="uid://smxpdhxjlvkg" path="res://Enemy/Sprites/bothimg.png" id="1_tvk16"]
-[ext_resource type="Script" uid="uid://jwfo1hepcgcr" path="res://Enemy/Scenes/enamy.gd" id="2_13luo"]
+[ext_resource type="Material" uid="uid://brlk72ut4ywfp" path="res://Game Management/dither_wavy_material.tres" id="2_4g484"]
+[ext_resource type="Script" uid="uid://jwfo1hepcgcr" path="res://Enemy/Scripts/Enemy.gd" id="2_13luo"]
 [ext_resource type="Texture2D" uid="uid://bgr2g21c057wa" path="res://UI/Sprites/SanityBarUnder.png" id="3_4t328"]
 [ext_resource type="Texture2D" uid="uid://b40lkd8ccntsb" path="res://UI/Sprites/SanityBarOver.png" id="4_y50tm"]
 [ext_resource type="Texture2D" uid="uid://bqx1dkil5olh0" path="res://UI/Sprites/SanityBarFill.png" id="5_4g484"]
+[ext_resource type="Script" uid="uid://r2h8k6tspngq" path="res://Enemy/Scripts/healthbar.gd" id="6_y50tm"]
+[ext_resource type="FontFile" uid="uid://ci4slnng28qq6" path="res://Game Management/ProtestRevolution-Regular.ttf" id="8_ohtqw"]
+[ext_resource type="Texture2D" uid="uid://4m442jpnr71q" path="res://Enemy/Sprites/Resistance_Icon.png" id="9_8i1fc"]
+[ext_resource type="Texture2D" uid="uid://ds0slttljve7p" path="res://Enemy/Sprites/Weakness_Icon.png" id="10_x0slw"]
+[ext_resource type="Texture2D" uid="uid://eubr0thweqgc" path="res://Enemy/Sprites/Sleepy_Icon.png" id="11_6y2hv"]
 
 [sub_resource type="Animation" id="Animation_13luo"]
-length = 0.001
+length = 0.16666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("animation/Bothimg:frame")
+tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [1]
 }
 
 [sub_resource type="Animation" id="Animation_1qfle"]
 resource_name = "hit"
+length = 0.8333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("animation/Bothimg:frame")
+tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -42,34 +49,107 @@ _data = {
 &"hit": SubResource("Animation_1qfle")
 }
 
-[node name="Enemy" type="Node2D" unique_id=2063182741]
+[sub_resource type="CanvasTexture" id="CanvasTexture_1ieaa"]
+
+[node name="Enemy" type="Node2D" unique_id=2063182741 groups=["Enemy"]]
 script = ExtResource("2_13luo")
 
-[node name="animation" type="Node" parent="." unique_id=902609094]
-
-[node name="Bothimg" type="Sprite2D" parent="animation" unique_id=391358906]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=391358906]
 texture_filter = 1
+material = ExtResource("2_4g484")
 texture = ExtResource("1_tvk16")
 hframes = 2
+frame = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="animation/Bothimg" unique_id=1519469985]
-root_node = NodePath("../../..")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=1519469985]
+root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_iqnon")
 speed_scale = 2.5
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1293920436]
-visible = false
-
-[node name="healthbar" type="Node" parent="." unique_id=87831499]
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="healthbar" unique_id=1648112336]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1648112336]
 anchors_preset = -1
 offset_left = 112.0
 offset_top = -152.0
 offset_right = 162.0
 offset_bottom = 148.0
-value = 100.0
-fill_mode = 2
+fill_mode = 3
 texture_under = ExtResource("3_4t328")
 texture_over = ExtResource("4_y50tm")
 texture_progress = ExtResource("5_4g484")
+script = ExtResource("6_y50tm")
+
+[node name="ValueLabel" type="Label" parent="TextureProgressBar" unique_id=1892612922]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_ohtqw")
+text = "Curr"
+horizontal_alignment = 1
+
+[node name="MaxValueLabel" type="Label" parent="TextureProgressBar" unique_id=1741167128]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -41.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_ohtqw")
+text = "Max"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureProgressBar" unique_id=1711388287]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 260.0
+offset_right = 43.0
+offset_bottom = 261.0
+texture = SubResource("CanvasTexture_1ieaa")
+
+[node name="ResistanceIcon" type="Control" parent="." unique_id=500352531]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -104.0
+offset_top = 152.0
+offset_right = -40.0
+offset_bottom = 216.0
+
+[node name="Sprite2D" type="Sprite2D" parent="ResistanceIcon" unique_id=193631769]
+texture = ExtResource("9_8i1fc")
+centered = false
+
+[node name="WeaknessIcon" type="Control" parent="." unique_id=1194216722]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 152.0
+offset_right = 104.0
+offset_bottom = 216.0
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaknessIcon" unique_id=443303274]
+texture = ExtResource("10_x0slw")
+centered = false
+
+[node name="SleepyIcon" type="Control" parent="." unique_id=548799907]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -32.0
+offset_top = 152.0
+offset_right = 32.0
+offset_bottom = 216.0
+
+[node name="Sprite2D" type="Sprite2D" parent="SleepyIcon" unique_id=1462340799]
+texture = ExtResource("11_6y2hv")
+centered = false

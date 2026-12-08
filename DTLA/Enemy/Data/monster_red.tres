@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://bcvuivtdsacv1"]
+
+[ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_mentn"]
+[ext_resource type="Texture2D" uid="uid://b6lr2rwemj67s" path="res://Enemy/Sprites/monster_red.png" id="2_mentn"]
+
+[resource]
+script = ExtResource("1_mentn")
+monster_name = "Red"
+sprite_texture = ExtResource("2_mentn")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/red/red_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/red/red_angry.png"
+max_hp = 130
+weaknesses = Array[String](["heart", "diamond"])
+resistances = Array[String](["spade", "club"])
+vulnerable_stacks = 4
+weakened_stacks = 2
+metadata/_custom_type_script = "uid://c2qkc8nwgnyjs"

@@ -1,4 +1,5 @@
 [
-	{"name": "Cabrini", "side": "left", "line": "I'm really not doing well..."},
-	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "I'll fight to my last breath!"}
+	{"name": "Cabrini", "side": "left", "line": "I don't feel so good granma..."},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "...we only got one more shot, though."},
+	{"name": "Cabrini", "side": "left", "line": "I'll keep pushin, I can save at least one more person!"},
 ]

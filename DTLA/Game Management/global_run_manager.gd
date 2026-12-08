@@ -5,6 +5,7 @@ signal sanity_lost(amount: int)
 signal task_change(task, state)
 
 const BASE_MAX_SANITY = 100
+const MONSTER_POOL = preload("res://Enemy/Scripts/monster_database.gd")
 
 # Player inventory for the current run
 var owned_charms: Array[String] = []
@@ -25,6 +26,7 @@ var player_current_sanity: int = BASE_MAX_SANITY:
 		player_current_sanity = value
 		_check_charms_activate_from_damage()
 		sanity_changed.emit()
+
 
 # Tutorial Related fields
 enum TUTORIAL_TASK_STATE {NOT_YET, READY, INTRODUCED, COMPLETED}
@@ -91,13 +93,25 @@ func _on_player_event_tutorial(event: String):
 	#if event == "select_charm":
 		#set_tutorial_task_state_if_introduced(TUTORIAL_TASKS.SELECT_CHARM, TUTORIAL_TASK_STATE.COMPLETED)
 
+var current_monster: MonsterData = null
+
+func select_standard_monster():
+	current_monster = MONSTER_POOL.get_random_standard()
+
+func select_elite_monster():
+	current_monster = MONSTER_POOL.get_random_elite()
+
+
 
 # Reset to game start
 func reset_run() -> void:
 	owned_charms = []
+
 	reset_all_tutorial_tasks()
 	tutorial_active = true
 	
+	current_monster = null
+
 	player_max_sanity = BASE_MAX_SANITY
 	player_current_sanity = BASE_MAX_SANITY
 	SecretStrikeCharm.is_used = false
