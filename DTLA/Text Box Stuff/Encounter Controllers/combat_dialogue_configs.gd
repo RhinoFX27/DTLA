@@ -1,6 +1,9 @@
 extends Resource
 class_name CombatDialogueConfig
 
+@export_group("Art Assets")
+@export_file("*.png") var scene_background: String = ""
+
 @export_group("Standard Triggers")
 @export_file("*.json") var low_sanity_dialogue: String = ""
 @export_file("*.json") var enemy_hurt_dialogue: String = ""

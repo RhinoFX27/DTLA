@@ -6,6 +6,7 @@ signal encounter_finished
 
 @onready var fight_scene = $Main_v2
 @onready var dialogue_player = $DialoguePlayer
+@onready var scene_background: Sprite2D = $SceneBackground
 
 var playing_dialogue: bool = false
 var is_game_over_sequence_active: bool = false
@@ -28,6 +29,7 @@ func _ready():
 		
 		if controller_script.get_path().get_file() == "event_controller.gd":
 			fight_scene.visible = false
+			scene_background.texture = load(dialogue_config.scene_background)
 		
 		add_child(encounter_behavior)
 	else:

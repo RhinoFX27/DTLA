@@ -600,6 +600,7 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 		RType.EVENT:
 			config.completion_reward = CombatDialogueConfig.RewardType.STANDARD_CHARM
 			config.instant_event_dialogue = "res://Text Box Stuff/Dialogue Files/test1.json"
+			config.scene_background = "res://Card Stuff/Sprites/Backgrounds/Convo_background.png"
 		RType.BOSS:
 			config.completion_reward = CombatDialogueConfig.RewardType.BOSS_REWARD
 	return config

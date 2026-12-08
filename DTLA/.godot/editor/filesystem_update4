@@ -15,3 +15,7 @@ res://Enemy/Data/monster_guy.tres
 res://Enemy/Data/monster_insane_neme.tres
 res://Card Stuff/Player Deck/Scripts/card_manager.gd
 res://Card Stuff/Player Deck/Scenes/card_slot.tscn
+res://test_first_scene.tscn
+res://Text Box Stuff/Encounter Controllers/combat_dialogue_configs.gd
+res://test_first_scene.gd
+res://Map Stuff/Scripts/map_master.gd
