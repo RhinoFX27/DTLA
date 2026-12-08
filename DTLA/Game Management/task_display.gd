@@ -33,7 +33,7 @@ func _task_to_text(task: GlobalRunManager.TUTORIAL_TASKS) -> String:
 		GlobalRunManager.TUTORIAL_TASKS.PLAY_ROW:
 			return "Click a button on the side to play a card in that row."
 		GlobalRunManager.TUTORIAL_TASKS.PLAY_COL:
-			return "Click a button on the side to play a card in that column."
+			return "Click a button on the top to play a card in that column."
 		GlobalRunManager.TUTORIAL_TASKS.HURT_ENEMY:
 			return "Score another blackjack to keep damaging the enemy."
 		GlobalRunManager.TUTORIAL_TASKS.PLAYER_HURT:

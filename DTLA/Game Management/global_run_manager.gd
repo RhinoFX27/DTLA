@@ -50,6 +50,7 @@ var tutorial_task_journal = {
 	TUTORIAL_TASKS.SELECT_CHARM: TUTORIAL_TASK_STATE.NOT_YET,
 }
 var tutorial_active := false
+var tutorial_setting := false
 
 func set_tutorial_task_state(task: TUTORIAL_TASKS, state: TUTORIAL_TASK_STATE):
 	tutorial_task_journal[task] = state
@@ -108,7 +109,7 @@ func reset_run() -> void:
 	owned_charms = []
 
 	reset_all_tutorial_tasks()
-	tutorial_active = true
+	tutorial_active = tutorial_setting
 	
 	current_monster = null
 

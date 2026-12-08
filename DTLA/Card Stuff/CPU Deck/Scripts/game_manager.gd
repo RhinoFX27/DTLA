@@ -301,7 +301,6 @@ func deal_damage_to_enemy(damage, line_scored):
 				charm.flash_activation()
 			enemy_recieve_damage += modifier_damage
 	enemy.take_damage(enemy_recieve_damage)
-	$SFX/enemy_takes_damage.play()
 	
 	if GlobalRunManager.tutorial_active:
 		if !GlobalRunManager.ready_for_tutorial_to_conclude():
