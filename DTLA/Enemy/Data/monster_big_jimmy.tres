@@ -7,7 +7,9 @@
 script = ExtResource("1_8xkos")
 monster_name = "Big Jimmy"
 sprite_texture = ExtResource("2_8xkos")
-max_hp = 500
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/big_jimmy/big_jimmy_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/big_jimmy/big_jimmy_angry.png"
+max_hp = 270
 weaknesses = Array[String](["2", "4", "6", "8", "10"])
 resistances = Array[String](["A", "3", "5", "7", "9"])
 bust_damage = 35

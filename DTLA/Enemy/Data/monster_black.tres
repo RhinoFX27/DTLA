@@ -7,6 +7,8 @@
 script = ExtResource("1_hcw17")
 monster_name = "Black"
 sprite_texture = ExtResource("2_hcw17")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/black/black_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/black/black_angry.png"
 max_hp = 130
 weaknesses = Array[String](["spade", "club"])
 resistances = Array[String](["heart", "diamond"])

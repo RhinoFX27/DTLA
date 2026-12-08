@@ -1,10 +1,10 @@
 [
 	{"name": "Cabrini", "side": "left", "line": "Ready to move into this room?"},
-	{"name": "NPC", "side": "right", "line": "Uhh...."},
-	{"name": "NPC", "side": "right", "line": "Can you go first..?"},
+	{"name": "Neme", "side": "right", "line": "Uhh...."},
+	{"name": "Neme", "side": "right", "line": "Can you go first..?"},
 	{"name": "Cabrini", "side": "left", "line": "Ugh, fine. You better stay right behind me!"},
 	{"name": "Monster", "side": "right", "line": "I CAN'T REMEMBER WHO I AM"},
-	{"name": "NPC", "side": "right", "mood": "neutral", "line": "Move Cabrini, I can't see - "},
-	{"name": "NPC", "side": "right", "mood": "angry", "line": "EEEEK! What is that!?"},
+	{"name": "Neme", "side": "right", "mood": "neutral", "line": "Move Cabrini, I can't see - "},
+	{"name": "Neme", "side": "right", "mood": "angry", "line": "EEEEK! What is that!?"},
 	{"name": "Cabrini", "side": "left", "line": "I don't know, but I'm going to do something about it!"}
 ]

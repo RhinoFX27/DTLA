@@ -1,6 +1,9 @@
 [
-	{"name": "Monster", "side": "right", "line": "I WAS INVITED TO CLAIM THIS WORLD."},
-	{"name": "Monster", "side": "right", "mood": "angry", "line": "HOW DID YOU STOP ME!?"},
-	{"name": "Cabrini", "side": "left", "line": "Just natural talent."},
-	{"name": "NPC", "side": "right", "line": "Thank you!"}
+	{"name": "Context", "side": "right", "line": "[The loud snapping of bones and droning of otherworldly voices come from the foe.]"},
+	{"name": "Monster", "side": "right","line": "Your room- IS READY- You Should- die!! - For - Low Low Price of - help me..."},
+	{"name": "Context", "side": "right", "line": "[As it babbles, bits and pieces of its body stretch and disappear into the air.]"},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "Take that!"},
+	{"name": "Cabrini", "side": "left", "mood": "happy", "line": "Okay, I think it's gone now. How you doin' pops? All alright?"},
+	{"name": "Carlos", "side": "right", "line": "Yeah, thank you so much mija!"},
+	{"name": "Cabrini", "side": "left", "mood": "neutral", "line": "There's more to save. Let's get goin'!"},
 ]

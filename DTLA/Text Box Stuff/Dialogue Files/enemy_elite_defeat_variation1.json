@@ -1,5 +1,11 @@
 [
-	{"name": "NPC", "side": "right", "mood": "insane", "line": "I RELEASE HER, BUT AM NOT DEFEATED..."},
-	{"name": "Cabrini", "side": "left", "line": "Are you okay?"},
-	{"name": "NPC", "side": "right", "line": "I've been better... but thank you."}
+	{"name": "Context", "side": "right", "line": "[The form settles, and turns back into who Cabrini once knew.]"},
+	{"name": "Neme", "side": "right", "line": "Uugh... my head hurts... ~_~..."},
+	{"name": "Cabrini", "side": "left", "line": "Damn Neme, you okay?"},
+	{"name": "Neme", "side": "right", "line": "Better now. I feel, so much better... :')..."},
+	{"name": "Cabrini", "side": "left", "line": "Stay that way. We got so much more to do."},
+	{"name": "Neme", "side": "right", "line": "But, before we go, I have something that might be of use to you! :)...."},
+	{"name": "Context", "side": "right", "line": "[Neme hands over a glittery keychain, with a logo on it.]"},
+	{"name": "Neme", "side": "right", "line": "Thank you, again. Now, let's go! >:D."},
+	{"name": "Cabrini", "side": "left", "line": "Yeah!"},
 ]

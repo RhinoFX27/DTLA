@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://cl86s7d0v8o7p"]
+
+[ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_m5chg"]
+[ext_resource type="Texture2D" uid="uid://2bwpc3dtfp03" path="res://Enemy/Sprites/monster_insane_neme.png" id="2_m5chg"]
+
+[resource]
+script = ExtResource("1_m5chg")
+monster_name = "Insane Neme"
+sprite_texture = ExtResource("2_m5chg")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/insane_neme/insane_neme_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/insane_neme/insane_neme_angry.png"
+max_hp = 350
+weaknesses = Array[String](["A", "2", "3", "4", "8", "9", "10"])
+resistances = Array[String](["5", "6", "7", "J", "Q", "K"])
+bust_damage = 15
+vulnerable_stacks = 3
+weakened_stacks = 4
+metadata/_custom_type_script = "uid://c2qkc8nwgnyjs"

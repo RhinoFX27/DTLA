@@ -10,7 +10,8 @@ const STANDARD_MONSTERS = [
 const ELITE_MONSTERS = [
 	preload("res://Enemy/Data/monster_big_jimmy.tres"),
 	preload("res://Enemy/Data/monster_big_terry.tres"),
-	preload("res://Enemy/Data/monster_guy.tres")
+	preload("res://Enemy/Data/monster_guy.tres"),
+	preload("res://Enemy/Data/monster_insane_neme.tres")
 ]
 
 static func get_random_standard() -> MonsterData:

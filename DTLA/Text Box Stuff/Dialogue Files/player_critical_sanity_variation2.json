@@ -1,5 +1,5 @@
 [
-	{"name": "NPC", "side": "right", "line": "Cabrini, are you doing okay?"},
+	{"name": "Neme", "side": "right", "line": "Cabrini, are you doing okay?"},
 	{"name": "Cabrini", "side": "left", "line": "No... I'm really not."},
-	{"name": "NPC", "side": "right", "line": "Hang in there, we have to pull through."},
+	{"name": "Neme", "side": "right", "line": "Hang in there, we have to pull through."},
 ]

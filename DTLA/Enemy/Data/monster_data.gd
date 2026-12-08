@@ -3,6 +3,8 @@ extends Resource
 
 @export var monster_name: String = "MonsterName"
 @export var sprite_texture: Texture2D
+@export var neutral_dialogue_sprite: String = ""
+@export var angry_dialogue_sprite: String = ""
 @export_range(1,1000) var max_hp: int = 100
 
 @export_group("Card Modifiers")

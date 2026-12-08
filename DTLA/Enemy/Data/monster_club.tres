@@ -7,6 +7,8 @@
 script = ExtResource("1_n8lgk")
 monster_name = "Club"
 sprite_texture = ExtResource("2_n8lgk")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/club/club_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/club/club_angry.png"
 max_hp = 150
 weaknesses = Array[String](["club"])
 resistances = Array[String](["spade", "diamond", "heart"])

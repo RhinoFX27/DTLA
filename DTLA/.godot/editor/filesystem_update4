@@ -1,6 +1,3 @@
-res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn
-res://Game Management/dither_wavy_shader.gdshader
+res://Text Box Stuff/Scripts/dialogue_manager.gd
 res://Game Management/dither_shader.gdshader
-res://Card Stuff/CPU Deck/Scripts/cpu_card.gd
-res://Card Stuff/Player Deck/Scripts/input_manager.gd
-res://Map Stuff/Scenes/map_room.tscn
+res://Game Management/dither_wavy_shader.gdshader

@@ -3,7 +3,7 @@
 	{"name": "Monster", "side": "right", "mood": "angry", "line": "I WOULD HAVE BEATEN YOU IF I HAD HANDS..."},
 	{"name": "Cabrini", "side": "left", "line": "Well, you didn't."},
 	{"name": "Cabrini", "side": "left", "line": "Now back off!"},
-	{"name": "NPC", "side": "right", "line": "Is this what is going to happen to everyone?"},
+	{"name": "Neme", "side": "right", "line": "Is this what is going to happen to everyone?"},
 	{"name": "Cabrini", "side": "left", "line": "If we don't make it to the top and put an end to this..."},
 	{"name": "Cabrini", "side": "left", "line": "Then I'm afraid it might be."}
 ]

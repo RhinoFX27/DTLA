@@ -1,4 +1,6 @@
 [
-	{"name": "Monster", "side": "right", "line": "YOUCH!!"},
-	{"name": "Cabrini", "side": "left", "line": "Don't make this too easy!"}
+	{"name": "Context", "side": "right", "line": "[An abyssal groan could be heard from the monsters... throat?]"},
+	{"name": "Monster", "side": "right", "line": "Take the take the take out the- take..."},
+	{"name": "Context", "side": "right", "line": "[It seems to be hurt, gurgling out the same phrases.]"},
+	{"name": "Cabrini", "side": "left", "line": "It's workin'!"}
 ]

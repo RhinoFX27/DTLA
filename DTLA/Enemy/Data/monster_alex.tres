@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="MonsterData" format=3 uid="uid://du4cvpsu1ejv"]
 
 [ext_resource type="Script" uid="uid://c2qkc8nwgnyjs" path="res://Enemy/Data/monster_data.gd" id="1_elldj"]
-[ext_resource type="Texture2D" uid="uid://smxpdhxjlvkg" path="res://Enemy/Sprites/bothimg.png" id="2_jyvwr"]
+[ext_resource type="Texture2D" uid="uid://c1rqyqluqm8i1" path="res://Enemy/Sprites/monster_alex.png" id="2_jyvwr"]
 
 [resource]
 script = ExtResource("1_elldj")
 monster_name = "Alex"
 sprite_texture = ExtResource("2_jyvwr")
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/alex/alex_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/alex/alex_angry.png"
 max_hp = 220
 weaknesses = Array[String](["A", "2", "3", "4", "5"])
 resistances = Array[String](["6", "7", "8", "9", "10"])
