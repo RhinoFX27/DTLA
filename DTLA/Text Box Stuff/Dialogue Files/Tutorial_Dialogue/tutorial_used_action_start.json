@@ -1,6 +1,6 @@
 [
-	{"name": "NPC", "side": "right", "line": "You have more cards up your sleeve!"},
+	{"name": "Grandma", "side": "right", "line": "You have more cards up your sleeve!"},
 	{"name": "Cabrini", "side": "left", "line": "Woah, how did these get here?"},
-	{"name": "NPC", "side": "right", "line": "Sleight of hand! Try using these cards to gain an advantage."},
-	{"name": "NPC", "side": "right", "line": "Some play straight onto the board, some play on a row or column. Some you can just activate by dropping them anywhere."}
+	{"name": "Grandma", "side": "right", "line": "Sleight of hand! Try using these cards to gain an advantage."},
+	{"name": "Grandma", "side": "right", "line": "Some play straight onto the board, some play on a row or column. Some you can just activate by dropping them anywhere."}
 ]

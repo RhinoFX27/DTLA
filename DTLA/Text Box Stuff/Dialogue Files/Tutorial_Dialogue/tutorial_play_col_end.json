@@ -1,5 +1,5 @@
 [
-	{"name": "NPC", "side": "right", "line": "Great! Did you notice any of the numbers change?"},
+	{"name": "Grandma", "side": "right", "line": "Great! Did you notice any of the numbers change?"},
 	{"name": "Cabrini", "side": "left", "line": "Looks like they are adding up."},
-	{"name": "NPC", "side": "right", "line": "That's the key. Each row and column have their own sum."}
+	{"name": "Grandma", "side": "right", "line": "That's the key. Each row and column have their own sum."}
 ]

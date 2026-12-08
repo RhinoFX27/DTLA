@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 	_process_completed_tasks()
 	
 	
-	if should_trigger("has_player_won", config.player_won_tutorial_dialouge, fight_scene.enemy_health <= 0):
+	if should_trigger("has_player_won", config.player_won_tutorial_dialouge, fight_scene.enemy.current_hp <= 0):
 		trigger_dialogue(config.player_won_tutorial_dialouge, "has_player_won")
 		get_parent().is_game_over_sequence_active = true
 

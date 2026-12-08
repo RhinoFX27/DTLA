@@ -293,16 +293,16 @@ func deal_damage_to_enemy(damage, line_scored):
 			var modifier_damage = charm.ability_script.trigger_ability(line_scored)
 			if modifier_damage != 0:
 				charm.flash_activation()
-# TODO: FIX ME
-#	if GlobalRunManager.tutorial_active:
-#		if !GlobalRunManager.ready_for_tutorial_to_conclude():
-#			if enemy < 1:
-#				enemy_health = 1
-#	player_event_tutorial.emit("enemy_hurt")
+			enemy_recieve_damage += modifier_damage
+	enemy.take_damage(enemy_recieve_damage)
+	$SFX/enemy_takes_damage.play()
+	
+	if GlobalRunManager.tutorial_active:
+		if !GlobalRunManager.ready_for_tutorial_to_conclude():
+			if enemy.current_hp < 1:
+				enemy.current_hp = 1
+	player_event_tutorial.emit("enemy_hurt")
 #
-#	enemy_recieve_damage += modifier_damage
-#	enemy.take_damage(enemy_recieve_damage)
-#	$SFX/enemy_takes_damage.play()
 
 
 func deal_damage_to_enemy_direct(damage):

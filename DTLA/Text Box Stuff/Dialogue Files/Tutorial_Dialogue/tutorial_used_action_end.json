@@ -1,5 +1,5 @@
 [
 	{"name": "Cabrini", "side": "left", "line": "That was useful!"},
-	{"name": "NPC", "side": "right", "line": "You'll find more as you help people out and fight these monsters."},
-	{"name": "NPC", "side": "right", "line": "There's no harm in using them, you'll keep getting them back as you cast your board."}
+	{"name": "Grandma", "side": "right", "line": "You'll find more as you help people out and fight these monsters."},
+	{"name": "Grandma", "side": "right", "line": "There's no harm in using them, you'll keep getting them back as you cast your board."}
 ]

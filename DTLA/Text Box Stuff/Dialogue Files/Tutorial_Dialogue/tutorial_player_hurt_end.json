@@ -1,4 +1,5 @@
 [
 	{"name": "Cabrini", "side": "left", "line": "*sigh* Yep, felt like I bit into a battery."},
-	{"name": "NPC", "side": "right", "line": "I'm afraid that with what kind of monster this little creature is, you'll be dealing with creeps and freaks that will hurt much worse than this."},
+	{"name": "Grandma", "side": "right", "line": "I'm afraid that with what kind of monster this little creature is, you'll be dealing with creeps and freaks that will hurt much worse than this."},
+	{"name": "Grandma", "side": "right", "line": "The longer you fight, the more likely you'll end up hurtin'. Take a look at the resistances and weakeness on the enemy. Hit 'em where it hurts!"},
 ]

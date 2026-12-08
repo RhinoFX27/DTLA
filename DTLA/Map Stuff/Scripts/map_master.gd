@@ -1,16 +1,15 @@
 extends Node2D
 class_name MapMaster
 
-# Room Type, if more room types are added, make sure that BOSS and EXPLORED tags stay in the rightmost space
-# the NONE room type must remain at index 0
+# Room Types
 enum RType {NONE, COMBAT, E_COMBAT, EVENT, TUTORIAL, BOSS, INFECTED, EXPLORED}
-
 
 # Icon Preloads
 const ICONS: Dictionary[RType, Resource] = {
 	RType.COMBAT: preload("res://Map Stuff/Sprites/Icons/combat_icon.svg"),
 	RType.E_COMBAT: preload("res://Map Stuff/Sprites/Icons/elite_icon.svg"),
 	RType.EVENT: preload("res://Map Stuff/Sprites/Icons/event_icon.svg"),
+	RType.TUTORIAL: preload("res://Map Stuff/Sprites/tutorial_icon.svg"),
 	RType.BOSS: preload("res://Map Stuff/Sprites/Icons/boss_icon.svg"),
 	RType.INFECTED: preload("res://Map Stuff/Sprites/Icons/infected_icon.svg"),
 	RType.EXPLORED: preload("res://Map Stuff/Sprites/Icons/explored_icon.svg"),
@@ -132,74 +131,21 @@ func spawnLayout(floor_id: int) -> void:
 	player_star.curr_apex = init_apex
 	player_star.visible = true
 	
+	#Sets one room to tutorial if it is still needed
+	var needs_set_tutorial_room = false
+	if GlobalRunManager.tutorial_active:
+		needs_set_tutorial_room = true
 	# Randomly asign room types to existing rooms, scales to added types automatically
-
-#	var needs_set_tutorial_room = false
-#	if GlobalRunManager.tutorial_active:
-#		needs_set_tutorial_room = true
-#	for child in sprite.get_children():
-#		if child.room_type == RType.NONE:
-#			if needs_set_tutorial_room:
-#				child.room_type = RType.TUTORIAL
-#				needs_set_tutorial_room = false
-#			else:
-#				child.room_type = get_room()
-#			
-#		update_room_visuals(child)
-#		child.room_name = child.get_name()
-#		child.roomClicked.connect(_on_room_clicked)
-#		
-#		
-#	control_lock = false
-#
-## Updates icon texture for a specified room based on assigned RType
-#func update_room_visuals(room: MapRoom) -> void:
-#	match room.room_type:
-#		RType.COMBAT:
-#			room.room_icon = load("res://Map Stuff/Sprites/combat_icon.svg")
-#		RType.E_COMBAT:
-#			room.room_icon = load("res://Map Stuff/Sprites/elite_icon.svg")
-#		RType.EVENT:
-#			room.room_icon = load("res://Map Stuff/Sprites/event_icon.svg")
-#		RType.BOSS:
-#			room.room_icon = load("res://Map Stuff/Sprites/boss_icon.svg")
-#		RType.EXPLORED:
-#			room.room_icon = load("res://Map Stuff/Sprites/explored_icon.svg")
-#		RType.TUTORIAL:
-#			room.room_icon = load("res://Map Stuff/Sprites/tutorial_icon.svg")
-#		_:
-#			room.room_icon = null
-#	
-#	room.icon_holder.texture = room.room_icon
-#	room.icon_holder.scale = Vector2(3,3)
-#	
-## Helper function to assign RTypes
-#func get_room() -> RType:
-#	rng.randomize()
-#	
-#	var weighted_sum: int = 0
-#	
-#	for n in layout_weights:
-#		weighted_sum += layout_weights[n]
-#	
-#	var type := rng.randi_range(0, weighted_sum)
-#	
-#	for n in layout_weights:
-#		if type <= layout_weights[n]:
-#			return n
-#		type -= layout_weights[n]
-#	
-#	return RType.NONE
-#
-## Reciving Function for layout rooms being clicked; Adjust function as needed (Scene shifts, etc.)
-#func _on_room_clicked(room: MapRoom, room_type: RType, apex: ApexNode) -> void:
-
 	for room: MapRoom in get_all_rooms():
 		room.roomClicked.connect(_on_room_clicked)
 		room.type_changed.connect(update_room_icon)
 		
 		if room.room_type == RType.NONE:
-			room.room_type = get_room()
+			if needs_set_tutorial_room and len(room.room_properties) == 0:
+				room.room_type = RType.TUTORIAL
+				needs_set_tutorial_room = false
+			else:
+				room.room_type = get_room()
 		
 		update_room_icon(room)
 	
@@ -214,6 +160,7 @@ func spawnLayout(floor_id: int) -> void:
 # Reciving Function for layout rooms being clicked; Checked if room is Linked beofre procceding
 # Calls on_linked_confrimed/cancled if link exists
 func _on_room_clicked(room: MapRoom, room_type: RType) -> void:
+
 	if control_lock:
 		return
 	
@@ -277,7 +224,7 @@ func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoo
 		RType.EVENT:
 			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/event_controller.gd")
 		RType.BOSS:
-			label.text = "The boss is me! Rawr >:3"
+			pass
 		RType.TUTORIAL:
 			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/tutorial_controller.gd")
 
@@ -626,6 +573,7 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 	match (type):
 		RType.TUTORIAL:
 			config = load("res://Text Box Stuff/StoryRoomConfigs/TutorialConfig.tres")
+			GlobalRunManager.select_standard_monster()
 		RType.COMBAT:
 			GlobalRunManager.select_standard_monster()
 			config.completion_reward = CombatDialogueConfig.RewardType.NONE

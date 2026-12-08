@@ -1,6 +1,6 @@
 [
-	{"name": "NPC", "side": "right", "line": "Not every hand is a winner though... and not every line is going to make this magic work in your favor."},
-	{"name": "NPC", "side": "right", "line": "If you cast the board while you have any lines above 21, the magic will backlash and hurt you... a lot."},
+	{"name": "Grandma", "side": "right", "line": "Not every hand is a winner though... and not every line is going to make this magic work in your favor."},
+	{"name": "Grandma", "side": "right", "line": "If you cast the board while you have any lines above 21, the magic will backlash and hurt you... a lot."},
 	{"name": "Cabrini", "side": "left", "line": "So I'm screwed if I get unlucky?"},
-	{"name": "NPC", "side": "right", "line": "You'll be able to push cards around to avoid busts, but give it a try... just this once."},
+	{"name": "Grandma", "side": "right", "line": "You'll be able to push cards around to avoid busts, but give it a try... just this once."},
 ]

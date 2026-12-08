@@ -1,5 +1,7 @@
 [
-	{"name": "NPC", "side": "right", "line": "Keep hitting this monster with blackjacks. It won't last long."},
+	{"name": "Grandma", "side": "right", "line": "Keep hitting this monster with blackjacks. It won't last long."},
 	{"name": "Cabrini", "side": "left", "line": "One at a time?"},
-	{"name": "NPC", "side": "right", "line": "If you're good enough to line up multiple lines, you can hit it harder!"}
+	{"name": "Grandma", "side": "right", "line": "If you're good enough to line up multiple lines, you can hit it harder!"},
+	{"name": "Grandma", "side": "right", "line": "You'll see that special blackjacks will be more powerful! Keep an eye out for blackjacks with only 2 cards, or all in the same suit!"}
+	
 ]
