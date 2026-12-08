@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://4m442jpnr71q" path="res://Enemy/Sprites/Resistance_Icon.png" id="9_8i1fc"]
 [ext_resource type="Texture2D" uid="uid://ds0slttljve7p" path="res://Enemy/Sprites/Weakness_Icon.png" id="10_x0slw"]
 [ext_resource type="Texture2D" uid="uid://eubr0thweqgc" path="res://Enemy/Sprites/Sleepy_Icon.png" id="11_6y2hv"]
+[ext_resource type="AudioStream" uid="uid://bijpy1aq4tfkv" path="res://Enemy/SFX/Enemy Takes Damage.mp3" id="12_x0slw"]
 
 [sub_resource type="Animation" id="Animation_13luo"]
 length = 0.16666667
@@ -153,3 +154,6 @@ offset_bottom = 216.0
 [node name="Sprite2D" type="Sprite2D" parent="SleepyIcon" unique_id=1462340799]
 texture = ExtResource("11_6y2hv")
 centered = false
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=870745597]
+stream = ExtResource("12_x0slw")

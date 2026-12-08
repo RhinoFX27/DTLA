@@ -30,7 +30,6 @@
 [ext_resource type="AudioStream" uid="uid://db7ltd02hvt0o" path="res://Card Stuff/SFX/Bust.mp3" id="27_uhsq6"]
 [ext_resource type="AudioStream" uid="uid://do5reapai0s4s" path="res://Card Stuff/SFX/Card Flick.mp3" id="28_45k0q"]
 [ext_resource type="AudioStream" uid="uid://bv4weyn0xqacb" path="res://Card Stuff/SFX/Card Push.mp3" id="29_7r4fd"]
-[ext_resource type="AudioStream" uid="uid://bijpy1aq4tfkv" path="res://Card Stuff/SFX/Enemy Takes Damage.mp3" id="30_p5gty"]
 [ext_resource type="AudioStream" uid="uid://c0pww40hgg2yy" path="res://Card Stuff/SFX/Hover.mp3" id="31_4ixiy"]
 [ext_resource type="AudioStream" uid="uid://cqeod82dt1tkg" path="res://Card Stuff/SFX/Select.mp3" id="32_3aoel"]
 
@@ -589,9 +588,7 @@ stream = ExtResource("28_45k0q")
 
 [node name="card_push" type="AudioStreamPlayer" parent="SFX" unique_id=2028362810]
 stream = ExtResource("29_7r4fd")
-
-[node name="enemy_takes_damage" type="AudioStreamPlayer" parent="SFX" unique_id=1159888979]
-stream = ExtResource("30_p5gty")
+volume_db = -1.0
 
 [node name="hover" type="AudioStreamPlayer" parent="SFX" unique_id=765191113]
 stream = ExtResource("31_4ixiy")

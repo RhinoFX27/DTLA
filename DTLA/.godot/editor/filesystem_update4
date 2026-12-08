@@ -1,26 +1,6 @@
-res://Main Menu/Main_Menu.tscn
-res://Game Management/dither_shader.gdshader
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn
 res://Game Management/dither_wavy_shader.gdshader
-res://Map Stuff/Scripts/map_master.gd
-res://Text Box Stuff/Encounter Controllers/tutorial_controller.gd
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_enemy_hurt_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_enemy_hurt_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_game_introduced.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_blackjack_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_blackjack_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_bust_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_hit_bust_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_player_hurt_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_player_hurt_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_player_won.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_col_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_col_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_row_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_play_row_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_pushed_edge_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_pushed_edge_start.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_selected_charm.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_used_action_end.json
-res://Text Box Stuff/Dialogue Files/Tutorial_Dialogue/tutorial_used_action_start.json
+res://Game Management/dither_shader.gdshader
 res://Card Stuff/CPU Deck/Scripts/game_manager.gd
-res://Game Management/global_run_manager.gd
+res://Enemy/Scripts/Enemy.gd
+res://Enemy/Scenes/Enemy.tscn

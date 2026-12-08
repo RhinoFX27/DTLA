@@ -241,11 +241,17 @@ func score_blackjacks():
 		elif calculate_line_score(line) > 21:
 			damage_delt += enemy.get_bust_damage()
 			lines_to_clear.append(line)
+
 			player_event_tutorial.emit("hit_bust")
-	deal_damage_to_player(damage_delt)
+
+	if damage_delt > 0:
+		deal_damage_to_player(damage_delt)
+		$SFX/player_takes_damage.play()
+		await start_timer(1.0)
 	
 	if blackjacks_scored.size() != 0:
 		$SFX/blackjack_scored.play()
+		await start_timer(1.0)
 	
 	for line in blackjacks_scored:
 		deal_damage_to_enemy(DAMAGE_FOR_BLACKJACK, line)
@@ -302,12 +308,11 @@ func deal_damage_to_enemy(damage, line_scored):
 			if enemy.current_hp < 1:
 				enemy.current_hp = 1
 	player_event_tutorial.emit("enemy_hurt")
-#
+
 
 
 func deal_damage_to_enemy_direct(damage):
 	enemy.take_damage(damage)
-	$SFX/enemy_takes_damage.play()
 
 # Changes the suit of a card to a new suit.
 func change_card_suit(card, new_suit):
@@ -347,6 +352,9 @@ func _on_pass_turn_pressed() -> void:
 	for i in range($"Player Objects/PlayerHand".player_hand.size()):
 		await start_timer(0.1)
 		$"Player Objects/PlayerHand".remove_card_from_hand($"Player Objects/PlayerHand".player_hand[0])
+	await start_timer(1.0)
+	
+	#Put enemy turn stuff here.
 	
 	await start_timer(1.0)
 	start_turn()
