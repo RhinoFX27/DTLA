@@ -118,7 +118,7 @@ func on_hovered_off_card(card):
 # Scales the card for the highlighting.
 func highlight_card(card, hovered):
 	if hovered:
-		card.scale = Vector2(0.55, 0.55)
+		card.scale = Vector2(0.85, 0.85)
 		card.z_index = 2
 	else:
 		card.scale = Vector2(0.5, 0.5)

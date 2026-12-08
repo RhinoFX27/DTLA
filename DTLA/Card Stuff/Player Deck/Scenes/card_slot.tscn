@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cooj2vxf2awq6" path="res://Card Stuff/Player Deck/Scripts/card_slot.gd" id="1_ooj43"]
 [ext_resource type="Texture2D" uid="uid://br717400hnrva" path="res://Card Stuff/Sprites/CardSlot.png" id="1_qx3y6"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(252, 351)
 
@@ -11,6 +10,7 @@ size = Vector2(252, 351)
 script = ExtResource("1_ooj43")
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=1738920964]
+visible = false
 texture = ExtResource("1_qx3y6")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1258589329]

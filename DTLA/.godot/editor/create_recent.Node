@@ -1,12 +1,12 @@
 Sprite2D
+TextureRect
+Node
 Button
 ColorRect
 Control
 AudioStreamPlayer
-Node
 AudioStreamPlayer2D
 Node2D
-TextureRect
 AnimatedSprite2D
 TextureProgressBar
 Camera2D

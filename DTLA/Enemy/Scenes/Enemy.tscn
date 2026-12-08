@@ -56,6 +56,7 @@ _data = {
 [sub_resource type="CanvasTexture" id="CanvasTexture_1ieaa"]
 
 [node name="Enemy" type="Node2D" unique_id=2063182741 groups=["Enemy"]]
+modulate = Color(1, 1, 1, 0.6862745)
 script = ExtResource("2_13luo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=391358906]

@@ -13,3 +13,5 @@ res://Enemy/Data/monster_big_jimmy.tres
 res://Enemy/Data/monster_big_terry.tres
 res://Enemy/Data/monster_guy.tres
 res://Enemy/Data/monster_insane_neme.tres
+res://Card Stuff/Player Deck/Scripts/card_manager.gd
+res://Card Stuff/Player Deck/Scenes/card_slot.tscn
