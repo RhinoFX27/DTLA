@@ -1,0 +1,7 @@
+[
+	{"name": "Context", "side": "right", "line": "[The impossibly immense creature seems to shrink, a little at first and then rapidly.]"},
+	{"name": "Monster", "side": "right","line": "THIS IS NOT THE LAST OF ME..."},
+	{"name": "Monster", "side": "right", "mood": "angry", "line": "WE ARE... ETERNAL..."},
+	{"name": "Cabrini", "side": "right", "mood": "angry", "line": "Keep comin' back and I'll keep smackin' you down."},
+	{"name": "Cabrini", "side": "right", "mood": "neutral", "line": "I think I have a long way to go..."},
+]

@@ -7,8 +7,8 @@
 script = ExtResource("1_0q4bn")
 monster_name = "Alex"
 sprite_texture = ExtResource("2_0q4bn")
-neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/alex/alex_neutral.png"
-angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/alex/alex_angry.png"
+neutral_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/michael/michael_neutral.png"
+angry_dialogue_sprite = "res://Text Box Stuff/Dialogue Sprites/Monsters/michael/michael_angry.png"
 max_hp = 350
 attack = 2
 attack_power = 20

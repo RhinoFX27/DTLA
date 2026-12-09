@@ -1,3 +1,15 @@
-res://Map Stuff/Scenes/layout_1.tscn
+res://Map Stuff/Scenes/map_master.tscn
 res://Game Management/dither_wavy_shader.gdshader
 res://Game Management/dither_shader.gdshader
+res://Game Management/global_run_manager.gd
+res://Map Stuff/Scripts/map_master.gd
+res://Text Box Stuff/Encounter Controllers/boss_combat_controller.gd
+res://Text Box Stuff/Dialogue Files/enemy_boss_introduction.json
+res://Text Box Stuff/Dialogue Files/player_low_sanity_variation_boss.json
+res://Text Box Stuff/Dialogue Files/enemy_basic_defeat_variation1.json
+res://Text Box Stuff/Dialogue Files/player_defeat_variation2.json
+res://Text Box Stuff/Dialogue Files/enemy_boss_defeat_variation1.json
+res://Map Stuff/Scenes/layout_1.tscn
+res://Enemy/Data/monster_michael_jordan.tres
+res://Main Menu/Main_Menu.tscn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn

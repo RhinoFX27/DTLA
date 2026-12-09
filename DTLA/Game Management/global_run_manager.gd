@@ -102,6 +102,9 @@ func select_standard_monster():
 func select_elite_monster():
 	current_monster = MONSTER_POOL.get_random_elite()
 
+func select_boss_monster():
+	current_monster = MONSTER_POOL.get_random_boss()
+
 
 
 # Reset to game start

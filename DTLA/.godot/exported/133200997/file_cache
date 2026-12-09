@@ -1,26 +1,42 @@
-res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn::00c33d0c59e15c356431b3359d2dfc23::1795570619::res://.godot/exported/133200997/export-421ffd7e5fe6064956eaaf8663dc11b4-cpu_card.scn
-res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn::2c383d9ec7eced83adc86e3745d3fa04::1795570619::res://.godot/exported/133200997/export-3ec82432b1ffda46c5278e1b6b1b1c9a-cpu_deck.scn
-res://Card Stuff/CPU Deck/Scenes/game_manager.tscn::ea59fb76d71d72a768fd47c7c356ad36::1795572183::res://.godot/exported/133200997/export-70242ddc9dc5c0fe537420f549d14f45-game_manager.scn
-res://Card Stuff/Player Deck/Scenes/card.tscn::e73a5c6a3efe7c912100b072c953f500::1793904052::res://.godot/exported/133200997/export-186ba9fe903a598f7eee9dece3000eaa-card.scn
-res://Card Stuff/Player Deck/Scenes/card_slot.tscn::b0e4dc8f7b69ffd887c2887941198202::1793745179::res://.godot/exported/133200997/export-47d1c6fffb0de9d957dd746b023f7e21-card_slot.scn
-res://Card Stuff/Player Deck/Scenes/deck.tscn::62947bee46494887171366681d1fa2f0::1793745179::res://.godot/exported/133200997/export-e898c2e2aa227a37bf38c576d00532b4-deck.scn
-res://Card Stuff/Player Deck/Scenes/Main.tscn::1a2d4f4326b9a01c6dd61e9089ada49d::1793745179::res://.godot/exported/133200997/export-6bfbd6901d164611f134a15046b19604-Main.scn
-res://test_first_scene.tscn::53f503bd0be55af1451f35e3488b9f55::1795455453::res://.godot/exported/133200997/export-f9671bb2b1c222cad6c454f9806d2af0-test_first_scene.scn
-res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn::ad29887295323d6fb4b6fd73f4c00842::1795572256::res://.godot/exported/133200997/export-83023ec0d1218683d24a4972b1e3b53c-column_identifier.scn
-res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn::d8452feccce10462af13216cf7131659::1795572286::res://.godot/exported/133200997/export-aaee29fb850d4ba9745116a2cd2f3b53-row_identifier.scn
-res://Game Management/custom_tooltip.tscn::7721295cd8ec489048452b8b3adc22a8::1794352813::res://.godot/exported/133200997/export-dced581c5f0c0f5e83444540fb34fa6f-custom_tooltip.scn
-res://Game Management/dither_material.tres::72e320f28f865407fa45892ae7dd048a::1795570619::res://.godot/exported/133200997/export-4ad88ff8a7a7de340b9812417b7019b6-dither_material.res
-res://Game Management/dither_wavy_material.tres::b0ee042f43141e063394efccf5cf91bd::1795570619::res://.godot/exported/133200997/export-e9071b3740e145bdc9ee54f085fd8b03-dither_wavy_material.res
-res://Game Management/dither_wavy_material_light.tres::fecd7880f83eec050ebe22aa24e3456f::1795570619::res://.godot/exported/133200997/export-a8af6df249397d2b1d585a0119607603-dither_wavy_material_light.res
-res://Keychains/Scenes/charm.tscn::39812558c4865f9f669ae9771328fb4d::1794352813::res://.godot/exported/133200997/export-010dd12e46519666b4755f437bc72ec0-charm.scn
-res://Keychains/Scenes/charm_reward_option.tscn::e4258724db5315274bedf6963b095436::1795570619::res://.godot/exported/133200997/export-d72903aa45fd8dce83434f762efa9f5f-charm_reward_option.scn
-res://Keychains/Scenes/charm_selection_screen.tscn::a244fc54b95a46e04124b54107499cfb::1794352813::res://.godot/exported/133200997/export-daa90f6d1629e1fd2e878daabe2f987a-charm_selection_screen.scn
-res://Main Menu/Main_Menu.tscn::afee36e17429d124845b39ed85a944f0::1795570619::res://.godot/exported/133200997/export-7fe7b576bc1ee77989a1352e813f35be-Main_Menu.scn
-res://Map Stuff/Scenes/map_master.tscn::05216f6660d456da348d617a97525c8f::1795570608::res://.godot/exported/133200997/export-0f42a45f936385a86d33ac57eaa493ab-map_master.scn
-res://Map Stuff/Scenes/playtest_layout.tscn::8ce9b7f546529c932498175d012ae4e0::1793745179::res://.godot/exported/133200997/export-ccceea551c2a4cbc023b4770e70d580f-playtest_layout.scn
-res://Map Stuff/Scenes/test_layout_1.tscn::12c0cf0cdee9d47fdc3a6b551f53f215::1793745179::res://.godot/exported/133200997/export-618f340cda336ce7f2c3a1bff431620f-test_layout_1.scn
-res://Text Box Stuff/Scenes/dialogue_manager.tscn::41c48b0385d190f1c7b773711e343552::1793745179::res://.godot/exported/133200997/export-6ae81941642f317dcb9a95e242d151e1-dialogue_manager.scn
-res://Text Box Stuff/Scenes/dialogue_player.tscn::486d6c197d62c2800d4f8495332cf18e::1795570619::res://.godot/exported/133200997/export-7124372feb4116f5e08bf2dd101d4f0e-dialogue_player.scn
-res://Text Box Stuff/Scenes/tester_for_dialogue.tscn::ce8c55b415af640f9f390bacbd33afd5::1793745179::res://.godot/exported/133200997/export-6c06f1a61a127a3ac489f3136c4c230b-tester_for_dialogue.scn
-res://Text Box Stuff/Scenes/the_text.tscn::ae20a3cf4f04ba6130f201b407fde6e6::1793745179::res://.godot/exported/133200997/export-c4c374d0f0f7dbef32ae3d918d8a7577-the_text.scn
-res://UI/Scenes/sanity_bar.tscn::4d82b0cc9926bf53f605791dd22a9249::1795554307::res://.godot/exported/133200997/export-ac46908954e5a11f8a5867e72a9f7416-sanity_bar.scn
+res://Card Stuff/CPU Deck/Scenes/cpu_card.tscn::37497fbf59e4a826f041c68a9acca2b1::1796677268::res://.godot/exported/133200997/export-421ffd7e5fe6064956eaaf8663dc11b4-cpu_card.scn
+res://Card Stuff/CPU Deck/Scenes/cpu_deck.tscn::2c383d9ec7eced83adc86e3745d3fa04::1796146530::res://.godot/exported/133200997/export-3ec82432b1ffda46c5278e1b6b1b1c9a-cpu_deck.scn
+res://Card Stuff/CPU Deck/Scenes/game_manager.tscn::8e004c9076437efe40ad86fcb74f72a0::1796783750::res://.godot/exported/133200997/export-70242ddc9dc5c0fe537420f549d14f45-game_manager.scn
+res://Card Stuff/Player Deck/Scenes/card.tscn::0a8c4fe536e1a9273a57ad9443296884::1796699340::res://.godot/exported/133200997/export-186ba9fe903a598f7eee9dece3000eaa-card.scn
+res://Card Stuff/Player Deck/Scenes/card_slot.tscn::740a4b861d55e07764ba263f6d2f633e::1796722854::res://.godot/exported/133200997/export-47d1c6fffb0de9d957dd746b023f7e21-card_slot.scn
+res://Card Stuff/Player Deck/Scenes/deck.tscn::f0f1f16d2b9f7d8ca14653dfb46dda2f::1796699340::res://.godot/exported/133200997/export-e898c2e2aa227a37bf38c576d00532b4-deck.scn
+res://Card Stuff/Player Deck/Scenes/Main.tscn::1a2d4f4326b9a01c6dd61e9089ada49d::1795493861::res://.godot/exported/133200997/export-6bfbd6901d164611f134a15046b19604-Main.scn
+res://test_first_scene.tscn::97493db74067d5af05e40e21ee313785::1796726316::res://.godot/exported/133200997/export-f9671bb2b1c222cad6c454f9806d2af0-test_first_scene.scn
+res://Card Stuff/CPU Deck/Scenes/column_identifier.tscn::6a5dfccd0e4b47ae766e4e5467e31919::1796457293::res://.godot/exported/133200997/export-83023ec0d1218683d24a4972b1e3b53c-column_identifier.scn
+res://Card Stuff/CPU Deck/Scenes/row_identifier.tscn::6668561b9810c6e95e75883cbf8555a1::1796457293::res://.godot/exported/133200997/export-aaee29fb850d4ba9745116a2cd2f3b53-row_identifier.scn
+res://Game Management/custom_tooltip.tscn::7721295cd8ec489048452b8b3adc22a8::1795493861::res://.godot/exported/133200997/export-dced581c5f0c0f5e83444540fb34fa6f-custom_tooltip.scn
+res://Game Management/dither_material.tres::72e320f28f865407fa45892ae7dd048a::1796146530::res://.godot/exported/133200997/export-4ad88ff8a7a7de340b9812417b7019b6-dither_material.res
+res://Game Management/dither_wavy_material.tres::b0ee042f43141e063394efccf5cf91bd::1796146530::res://.godot/exported/133200997/export-e9071b3740e145bdc9ee54f085fd8b03-dither_wavy_material.res
+res://Game Management/dither_wavy_material_light.tres::ded9bce0f2d17899b17e31d6cbf31614::1796343095::res://.godot/exported/133200997/export-a8af6df249397d2b1d585a0119607603-dither_wavy_material_light.res
+res://Keychains/Scenes/charm.tscn::39812558c4865f9f669ae9771328fb4d::1795493861::res://.godot/exported/133200997/export-010dd12e46519666b4755f437bc72ec0-charm.scn
+res://Keychains/Scenes/charm_reward_option.tscn::100ab00c50ef4b82929eda87c2637f3b::1796699340::res://.godot/exported/133200997/export-d72903aa45fd8dce83434f762efa9f5f-charm_reward_option.scn
+res://Keychains/Scenes/charm_selection_screen.tscn::a7db149fb922744a63ddaa152dab7f55::1796699340::res://.godot/exported/133200997/export-daa90f6d1629e1fd2e878daabe2f987a-charm_selection_screen.scn
+res://Main Menu/Main_Menu.tscn::29abc6dc7ee8f0c13d019c8fcd5aa599::1796783753::res://.godot/exported/133200997/export-7fe7b576bc1ee77989a1352e813f35be-Main_Menu.scn
+res://Map Stuff/Scenes/map_master.tscn::25e6d7dc5e4b3def499cf9a0724cbadd::1796783013::res://.godot/exported/133200997/export-0f42a45f936385a86d33ac57eaa493ab-map_master.scn
+res://Map Stuff/Scenes/playtest_layout.tscn::8ce9b7f546529c932498175d012ae4e0::1795493861::res://.godot/exported/133200997/export-ccceea551c2a4cbc023b4770e70d580f-playtest_layout.scn
+res://Map Stuff/Scenes/test_layout_1.tscn::12c0cf0cdee9d47fdc3a6b551f53f215::1795493861::res://.godot/exported/133200997/export-618f340cda336ce7f2c3a1bff431620f-test_layout_1.scn
+res://Text Box Stuff/Scenes/dialogue_manager.tscn::e6fa6bcfd0499751c5e3d8ea41b1babf::1796699340::res://.godot/exported/133200997/export-6ae81941642f317dcb9a95e242d151e1-dialogue_manager.scn
+res://Text Box Stuff/Scenes/dialogue_player.tscn::51baba2ce3eef997b0bc047eebc5c515::1796699340::res://.godot/exported/133200997/export-7124372feb4116f5e08bf2dd101d4f0e-dialogue_player.scn
+res://Text Box Stuff/Scenes/tester_for_dialogue.tscn::ce8c55b415af640f9f390bacbd33afd5::1795493861::res://.godot/exported/133200997/export-6c06f1a61a127a3ac489f3136c4c230b-tester_for_dialogue.scn
+res://Text Box Stuff/Scenes/the_text.tscn::ae20a3cf4f04ba6130f201b407fde6e6::1795493861::res://.godot/exported/133200997/export-c4c374d0f0f7dbef32ae3d918d8a7577-the_text.scn
+res://UI/Scenes/sanity_bar.tscn::2438bc45832e08314fab1059d9b31a30::1795503258::res://.godot/exported/133200997/export-ac46908954e5a11f8a5867e72a9f7416-sanity_bar.scn
+res://Enemy/Data/monster_alex.tres::bf428d9cef6dd725815a2a55511fff5d::1796714036::res://.godot/exported/133200997/export-4b5cb3d8c009b039124aeb191f95da8a-monster_alex.res
+res://Enemy/Data/monster_big_jimmy.tres::994dd0fec13965b630c67d0ec3f9150d::1796714036::res://.godot/exported/133200997/export-492743b5e244f4e428d13c2673f1a4a4-monster_big_jimmy.res
+res://Enemy/Data/monster_big_terry.tres::da862ade766bcf7445d8daa1ee669d96::1796714969::res://.godot/exported/133200997/export-c5fbdf01767620d79fcad3d53a24dc0c-monster_big_terry.res
+res://Enemy/Data/monster_black.tres::bed8720b66084b78d152942d8c9426d1::1796714036::res://.godot/exported/133200997/export-cc5379f98d6edd3986d28e818be5f06e-monster_black.res
+res://Enemy/Data/monster_club.tres::b6aa88a48392f04140f573f56b77d908::1796713339::res://.godot/exported/133200997/export-ce46edf317ed6216e69e8c31bbe59613-monster_club.res
+res://Enemy/Data/monster_guy.tres::3bd75848a925e85d247bcee7cc9de302::1796714036::res://.godot/exported/133200997/export-478caf9fd6ea986aad5067d7d9a0378c-monster_guy.res
+res://Enemy/Data/monster_insane_neme.tres::38392c973a42da42b0951bef3ae47524::1796714036::res://.godot/exported/133200997/export-16afe11ed348e82a1d73577538f29ae0-monster_insane_neme.res
+res://Enemy/Data/monster_michael_jordan.tres::dca2ec723f42354e3590642f3b33352b::1796783278::res://.godot/exported/133200997/export-df5614369480625c575bbac46e63638a-monster_michael_jordan.res
+res://Enemy/Data/monster_red.tres::da66641181b23c379010e7b65b2d3f61::1796713823::res://.godot/exported/133200997/export-2e2a5d2e44bbe71673b49b6713d9ade4-monster_red.res
+res://Enemy/Scenes/Enemy.tscn::1697e96ffa98456e2d53be7d8dcfb52b::1796722992::res://.godot/exported/133200997/export-9ef82b1008c3cac837ba0262c6cea525-Enemy.scn
+res://Game Management/task_display.tscn::3acd6806177eae7098583e9c80369ff3::1796707248::res://.godot/exported/133200997/export-ace365ee16a710b1f295fc73faa684e0-task_display.scn
+res://Keychains/Scenes/Overlay/creepy_hands_overlay.tscn::2d250bee2fbd93b24e8238bf5c59bc68::1796699340::res://.godot/exported/133200997/export-a967d90a90f85215da09a2420461ab64-creepy_hands_overlay.scn
+res://Map Stuff/Scenes/Backgrounds/map_background_1.tscn::465a7a629faededda28e09936891f485::1796699340::res://.godot/exported/133200997/export-f859b37077bafe57fd7c7cbcc0954fcd-map_background_1.scn
+res://Map Stuff/Scenes/layout_1.tscn::0144cb854ec2bb2b8687a4176ebb64b9::1796783278::res://.godot/exported/133200997/export-9783b2d59e3a5323e574a43b195f6260-layout_1.scn
+res://Map Stuff/Scenes/map_room.tscn::ad9b6e663720a7462433357335abcac3::1796699340::res://.godot/exported/133200997/export-84dcf64aa8efb9a9d13176aced91af28-map_room.scn
+res://Text Box Stuff/StoryRoomConfigs/TutorialConfig.tres::da4a4dca3f8ebf2d1237ef3fb30e28e1::1796707248::res://.godot/exported/133200997/export-5de7e142a1205ca81eb1ece0716bbe4e-TutorialConfig.res

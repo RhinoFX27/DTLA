@@ -1,0 +1,6 @@
+[
+	{"name": "Monster", "side": "right","line": "Y O U"},
+	{"name": "Monster", "side": "right", "mood": "angry", "line": "MY RETCHED CREATIONS HAVE BEEN SLAUGHTERED BY YOU..."},
+	{"name": "Cabrini", "side": "left", "mood": "neutral", "line": "So you know what's comin' to ya!"},
+	{"name": "Monster", "side": "right","line": "YOUR DOOM WILL REPEAT - REPEAT - REPEAT FOR ETERNITY!"},
+]

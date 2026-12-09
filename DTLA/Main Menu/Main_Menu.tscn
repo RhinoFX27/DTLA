@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://c1o23soeacb34" path="res://Main Menu/Sprites/mouthTop.png" id="12_n1tvn"]
 [ext_resource type="Script" uid="uid://18jpha11ws4n" path="res://Main Menu/Scripts/vignette.gd" id="13_hgebd"]
 [ext_resource type="Texture2D" uid="uid://dixkfvbgsjuut" path="res://Main Menu/Sprites/QuickVignette.png" id="14_p6aow"]
+[ext_resource type="AudioStream" uid="uid://djsd65ixyuv1a" path="res://Main Menu/SFX/DTLAMenu1.mp3" id="18_p6aow"]
 
 [node name="MainMenu" type="Node2D" unique_id=1658442767]
 script = ExtResource("1_fnyx7")
@@ -201,3 +202,8 @@ animation_time = 5.0
 
 [node name="VignetteSprite" type="Sprite2D" parent="Vignette" unique_id=1273770727]
 texture = ExtResource("14_p6aow")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=12439716]
+stream = ExtResource("18_p6aow")
+autoplay = true
+parameters/looping = true

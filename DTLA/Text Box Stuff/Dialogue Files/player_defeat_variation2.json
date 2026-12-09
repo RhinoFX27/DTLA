@@ -1,4 +1,4 @@
 [
-	{"name": "Cabrini", "side": "left", "line": "I can't breath..."},
-	{"name": "Monster", "side": "right", "line": "JUST AS YOUR FRIEND, YOU FALL!!"},
+	{"name": "Cabrini", "side": "left", "mood": "angry", "line": "I can't believe this!"},
+	{"name": "Monster", "side": "right", "line": "NO ONE WILL WEEP..."},
 ]

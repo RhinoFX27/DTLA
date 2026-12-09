@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djsd65ixyuv1a"
+path="res://.godot/imported/DTLAMenu1.mp3-7325c90517f0525860219f07d9c2f1c9.mp3str"
+
+[deps]
+
+source_file="res://Main Menu/SFX/DTLAMenu1.mp3"
+dest_files=["res://.godot/imported/DTLAMenu1.mp3-7325c90517f0525860219f07d9c2f1c9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

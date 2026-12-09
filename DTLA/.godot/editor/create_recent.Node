@@ -1,10 +1,10 @@
+AudioStreamPlayer
 Sprite2D
 TextureRect
 Node
 Button
 ColorRect
 Control
-AudioStreamPlayer
 AudioStreamPlayer2D
 Node2D
 AnimatedSprite2D

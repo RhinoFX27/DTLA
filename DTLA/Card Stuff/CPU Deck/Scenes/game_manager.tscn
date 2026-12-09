@@ -33,6 +33,7 @@
 [ext_resource type="AudioStream" uid="uid://bv4weyn0xqacb" path="res://Card Stuff/SFX/Card Push.mp3" id="29_7r4fd"]
 [ext_resource type="AudioStream" uid="uid://c0pww40hgg2yy" path="res://Card Stuff/SFX/Hover.mp3" id="31_4ixiy"]
 [ext_resource type="AudioStream" uid="uid://cqeod82dt1tkg" path="res://Card Stuff/SFX/Select.mp3" id="32_3aoel"]
+[ext_resource type="AudioStream" uid="uid://djsd65ixyuv1a" path="res://Main Menu/SFX/DTLAMenu1.mp3" id="34_45k0q"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
 animations = [{
@@ -645,6 +646,13 @@ stream = ExtResource("31_4ixiy")
 
 [node name="select" type="AudioStreamPlayer" parent="SFX" unique_id=1412093954]
 stream = ExtResource("32_3aoel")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=771497052]
+process_mode = 3
+stream = ExtResource("34_45k0q")
+volume_db = -20.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="LINE_CARD_DRAGGED" from="CardManager" to="." method="_on_card_manager_line_card_dragged"]
 [connection signal="pressed" from="Buttons/Column1" to="." method="_on_column_1_pressed"]

@@ -224,7 +224,7 @@ func enter_room(room: MapRoom, forced_inner: bool = false, forced_parent: MapRoo
 		RType.EVENT:
 			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/event_controller.gd")
 		RType.BOSS:
-			pass
+			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/boss_combat_controller.gd")
 		RType.TUTORIAL:
 			inst.controller_script = preload("res://Text Box Stuff/Encounter Controllers/tutorial_controller.gd")
 
@@ -602,7 +602,12 @@ func get_random_config(type: RType) -> CombatDialogueConfig:
 			config.instant_event_dialogue = "res://Text Box Stuff/Dialogue Files/test1.json"
 			config.scene_background = "res://Card Stuff/Sprites/Backgrounds/Convo_background.png"
 		RType.BOSS:
+			GlobalRunManager.select_boss_monster()
 			config.completion_reward = CombatDialogueConfig.RewardType.BOSS_REWARD
+			config.enemy_first_time_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_boss_introduction.json"
+			config.low_sanity_dialogue = "res://Text Box Stuff/Dialogue Files/player_low_sanity_variation_boss.json"
+			config.player_dead_dialogue = "res://Text Box Stuff/Dialogue Files/player_defeat_variation_boss.json"
+			config.enemy_dead_dialogue = "res://Text Box Stuff/Dialogue Files/enemy_boss_defeat_variation1.json"
 	return config
 
 func _spawn_charm_reward_screen(options_count: int) -> void:
